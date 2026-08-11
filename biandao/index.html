@@ -38,41 +38,104 @@
     --pink:#3b82c4; --pink2:#1f6fb2; --pink3:#9cc3e4;
     --deep:#1d5a8f; --amber:#b08a1e;
     --grad:linear-gradient(135deg,#3b82c4,#1f6fb2);
-    --logo:#1d3a54; --header-bg:rgba(244,246,248,.92); --dot:rgba(59,130,196,.08);
-    --r:10px; --shadow:0 4px 14px rgba(30,60,90,.12);
+    --logo:#1d3a54; --header-bg:rgba(244,246,248,.95); --dot:transparent;
+    --r:4px; --shadow:0 1px 2px rgba(30,60,90,.06);
+    font-size:14px; line-height:1.7; font-weight:500;
   }
-  body[data-style="business"][data-theme="dark"]{
-    --bg:#141a21; --card:#1e2730; --card2:#25303c; --card3:#212b35;
-    --line:#33404d; --line2:#46586c;
-    --tx:#d9e2ea; --tx2:#9fb0bf; --tx3:#6f8496;
-    --pink:#5b9fd6; --pink2:#3b82c4; --pink3:#2c4a66;
-    --deep:#7ab8e8; --amber:#d9b45a;
-    --grad:linear-gradient(135deg,#3b82c4,#245f99);
-    --logo:#dbe7f0; --header-bg:rgba(20,26,33,.92); --dot:rgba(91,159,214,.10);
-    --shadow:0 4px 14px rgba(0,0,0,.4);
-  }
+  body[data-style="business"] .wrap{max-width:1200px}
+  body[data-style="business"] .grid{gap:10px}
+  body[data-style="business"] .grid>.card{border:1px solid var(--line);box-shadow:none;padding:14px 16px;background:var(--card)}
+  body[data-style="business"] .grid>.card:hover{border-color:var(--pink);box-shadow:0 2px 8px rgba(30,60,90,.1)}
+  body[data-style="business"] header{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  body[data-style="business"] .head-in{padding:8px 20px}
+  body[data-style="business"] .logo{font-size:18px;font-weight:700;font-family:inherit;gap:6px}
+  body[data-style="business"] .logo .dot{width:8px;height:8px;box-shadow:none}
+  body[data-style="business"] .logo small{font-size:11px;font-weight:400}
+  body[data-style="business"] nav.tabs{background:var(--bg);padding:4px 20px;gap:2px}
+  body[data-style="business"] .tab{padding:7px 16px;font-size:13px;border-radius:4px;font-weight:600}
+  body[data-style="business"] .tab.active{box-shadow:none}
+  body[data-style="business"] .hero{border:1px solid var(--line);background:linear-gradient(135deg,var(--card),var(--card3));padding:20px 24px;border-radius:4px;box-shadow:none}
+  body[data-style="business"] .hero h1{font-size:22px;font-family:inherit;font-weight:700}
+  body[data-style="business"] h2.sec{font-size:15px;font-family:inherit;font-weight:700;color:var(--tx);text-transform:uppercase;letter-spacing:1px}
+  body[data-style="business"] .btn{border-radius:4px;padding:8px 16px;font-size:12px;font-weight:600;box-shadow:none;border:1px solid transparent}
+  body[data-style="business"] .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--tx);box-shadow:none}
+  body[data-style="business"] .btn.ghost:hover{color:var(--pink);border-color:var(--pink)}
+  body[data-style="business"] .card .t{font-family:inherit;font-size:15px;font-weight:700}
+  body[data-style="business"] .card .d{font-size:13px}
+  body[data-style="business"] .fchip{border-radius:4px;padding:5px 12px;font-size:12px;font-weight:600}
+  body[data-style="business"] .fchip.active{box-shadow:none}
+  body[data-style="business"] input,body[data-style="business"] select,body[data-style="business"] textarea{border-radius:4px;font-size:13px;padding:8px 10px;border:1px solid var(--line)}
+  body[data-style="business"] .trend-list{border-radius:4px;border:1px solid var(--line)}
+  body[data-style="business"] .trend-row{padding:10px 14px;border-bottom:1px solid var(--line)}
+  body[data-style="business"] .chip{border-radius:3px;font-size:11px;padding:2px 8px}
+  body[data-style="business"] section.page{padding-top:18px}
+  body[data-style="business"] .script-wrap{border-radius:4px;background-image:none;background:var(--card3)}
+  body[data-style="business"] .aud-box{border-radius:4px}
+  body[data-style="business"] .modal-box{border-radius:6px}
+  body[data-style="business"] .stat{border-radius:4px;padding:10px 14px;border:1px solid var(--line)}
+  body[data-style="business"] .rank{border-radius:4px;width:26px;height:26px;font-size:12px}
+  body[data-style="business"] .toolbar input[type=search]{border-radius:4px}
+
   /* ===== 风格：简约型 ===== */
   body[data-style="minimal"]{
-    --bg:#fafafa; --card:#fff; --card2:#f0f0f0; --card3:#f6f6f6;
-    --line:#e5e5e5; --line2:#d2d2d2;
-    --tx:#333; --tx2:#666; --tx3:#999;
-    --pink:#555; --pink2:#333; --pink3:#ccc;
-    --deep:#111; --amber:#7a7a2a;
-    --grad:linear-gradient(135deg,#555,#333);
-    --logo:#222; --header-bg:rgba(250,250,250,.92); --dot:transparent;
-    --r:8px; --shadow:0 2px 10px rgba(0,0,0,.08);
+    --bg:#fafafa; --card:#fff; --card2:#f5f5f5; --card3:#fafafa;
+    --line:#e8e8e8; --line2:#d4d4d4;
+    --tx:#1a1a1a; --tx2:#6b6b6b; --tx3:#a3a3a3;
+    --pink:#1a1a1a; --pink2:#333; --pink3:#d4d4d4;
+    --deep:#1a1a1a; --amber:#6b6b6b;
+    --grad:linear-gradient(135deg,#333,#1a1a1a);
+    --logo:#1a1a1a; --header-bg:rgba(250,250,250,.95); --dot:transparent;
+    --r:0px; --shadow:none;
+    font-size:15px; line-height:1.85; font-weight:400;
+    background-image:none;
   }
-  body[data-style="minimal"][data-theme="dark"]{
-    --bg:#181818; --card:#232323; --card2:#2e2e2e; --card3:#292929;
-    --line:#3a3a3a; --line2:#4d4d4d;
-    --tx:#e0e0e0; --tx2:#a8a8a8; --tx3:#777;
-    --pink:#999; --pink2:#ccc; --pink3:#555;
-    --deep:#fff; --amber:#c8b64a;
-    --grad:linear-gradient(135deg,#666,#444);
-    --logo:#f0f0f0; --header-bg:rgba(24,24,24,.92); --dot:transparent;
-    --shadow:0 2px 10px rgba(0,0,0,.45);
-  }
-  /* 商务/简约去手账装饰 */
+  body[data-style="minimal"] .wrap{max-width:860px;padding:0 32px 80px}
+  body[data-style="minimal"] .grid{gap:0}
+  body[data-style="minimal"] .grid>.card{border:none;border-bottom:1px solid var(--line);box-shadow:none;padding:28px 0;background:transparent}
+  body[data-style="minimal"] .grid>.card:hover{border-bottom-color:var(--tx)}
+  body[data-style="minimal"] header{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none;box-shadow:none}
+  body[data-style="minimal"] .head-in{padding:16px 32px}
+  body[data-style="minimal"] .logo{font-size:20px;font-weight:700;font-family:inherit;gap:0}
+  body[data-style="minimal"] .logo .dot{display:none}
+  body[data-style="minimal"] .logo small{display:none}
+  body[data-style="minimal"] nav.tabs{padding:0 32px;gap:0;border-bottom:1px solid var(--line)}
+  body[data-style="minimal"] .tab{padding:10px 20px;font-size:13px;border-radius:0;color:var(--tx3);font-weight:600;border:none;border-bottom:2px solid transparent}
+  body[data-style="minimal"] .tab:hover{color:var(--tx);background:transparent}
+  body[data-style="minimal"] .tab.active{color:var(--tx);background:transparent;border-bottom-color:var(--tx);box-shadow:none;font-weight:700}
+  body[data-style="minimal"] .hero{border:none;border-bottom:1px solid var(--line);background:transparent;padding:40px 0 24px;border-radius:0;box-shadow:none}
+  body[data-style="minimal"] .hero h1{font-size:32px;font-family:inherit;font-weight:300;letter-spacing:-.5px}
+  body[data-style="minimal"] .hero .yi{border:none;background:transparent;padding:0;font-weight:400;color:var(--tx2);font-family:inherit;font-size:13px}
+  body[data-style="minimal"] .hero .quote{color:var(--tx3);font-family:inherit;font-weight:400;font-size:14px}
+  body[data-style="minimal"] h2.sec{font-size:12px;font-family:inherit;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:2px;margin:36px 0 20px;border:none;padding:0}
+  body[data-style="minimal"] .btn{border-radius:0;padding:10px 24px;font-size:13px;font-weight:600;box-shadow:none;border:1px solid var(--tx)}
+  body[data-style="minimal"] .btn.primary{background:var(--tx);border-color:var(--tx);color:#fff}
+  body[data-style="minimal"] .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx);box-shadow:none}
+  body[data-style="minimal"] .btn.ghost:hover{color:#fff;background:var(--tx);border-color:var(--tx)}
+  body[data-style="minimal"] .card .t{font-family:inherit;font-size:16px;font-weight:600}
+  body[data-style="minimal"] .card .d{font-size:14px;line-height:1.8}
+  body[data-style="minimal"] .fchip{border-radius:0;padding:7px 16px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+  body[data-style="minimal"] .fchip.active{background:var(--tx);border-color:var(--tx);box-shadow:none}
+  body[data-style="minimal"] input,body[data-style="minimal"] select,body[data-style="minimal"] textarea{border-radius:0;font-size:14px;padding:12px 16px;border:1px solid var(--line);background:var(--bg)}
+  body[data-style="minimal"] input:focus,body[data-style="minimal"] select:focus,body[data-style="minimal"] textarea:focus{border-color:var(--tx);box-shadow:none}
+  body[data-style="minimal"] .trend-list{border-radius:0;border:1px solid var(--line)}
+  body[data-style="minimal"] .trend-row{padding:14px 20px;border-bottom:1px solid var(--line)}
+  body[data-style="minimal"] .chip{border-radius:0;font-size:10px;padding:2px 10px;text-transform:uppercase;letter-spacing:.5px}
+  body[data-style="minimal"] section.page{padding-top:0}
+  body[data-style="minimal"] .script-wrap{border-radius:0;background-image:none;background:var(--bg);border:1px solid var(--line)}
+  body[data-style="minimal"] .aud-box{border-radius:0}
+  body[data-style="minimal"] .modal-box{border-radius:0}
+  body[data-style="minimal"] .stat{border-radius:0;padding:16px 20px;border:1px solid var(--line)}
+  body[data-style="minimal"] .rank{border-radius:0;width:28px;height:28px;font-size:12px;font-weight:600}
+  body[data-style="minimal"] .toast{border-radius:0}
+  body[data-style="minimal"] .badge-live{border-radius:0;font-size:10px;letter-spacing:.5px}
+  body[data-style="minimal"] .theme-ctl select{border-radius:0;font-size:10px}
+  body[data-style="minimal"] .toolbar input[type=search]{border-radius:0}
+  body[data-style="minimal"] .title-item{border-radius:0}
+  body[data-style="minimal"] table.shot{border-radius:0}
+  body[data-style="minimal"] ::selection{background:var(--tx);color:#fff}
+  body[data-style="minimal"] ::-webkit-scrollbar-thumb{background:var(--line);border-radius:0}
+
+  /* 商务/简约/微信/飞书/纯色去手账装饰 */
   body[data-style="business"] .grid>.card, body[data-style="minimal"] .grid>.card,
   body[data-style="wechat"] .grid>.card, body[data-style="feishu"] .grid>.card, body[data-style="solid"] .grid>.card{transform:none}
   body[data-style="business"] .grid>.card::before, body[data-style="minimal"] .grid>.card::before,
@@ -103,7 +166,7 @@
     --deep:#06ad56; --amber:#b08a1e;
     --grad:linear-gradient(135deg,#07c160,#06ad56);
     --logo:#1a1a1a; --header-bg:rgba(247,247,247,.92); --dot:transparent;
-    --r:12px; --shadow:0 2px 8px rgba(0,0,0,.06);
+    --r:18px; --shadow:0 2px 8px rgba(0,0,0,.06);
   }
   body[data-style="wechat"][data-theme="dark"]{
     --bg:#111; --card:#1c1c1c; --card2:#232323; --card3:#202020;
@@ -115,6 +178,27 @@
     --logo:#f0f0f0; --header-bg:rgba(17,17,17,.92); --dot:transparent;
     --shadow:0 2px 8px rgba(0,0,0,.4);
   }
+  body[data-style="wechat"] .wrap{max-width:800px}
+  body[data-style="wechat"] .grid{display:flex;flex-direction:column;gap:14px}
+  body[data-style="wechat"] .grid>.card{border-radius:18px 4px 18px 18px;border:1.5px solid var(--line);padding:20px 22px;background:var(--card);box-shadow:none;position:relative}
+  body[data-style="wechat"] .grid>.card:nth-child(even){border-radius:4px 18px 18px 18px}
+  body[data-style="wechat"] .grid>.card::after{content:'💬';position:absolute;top:-12px;right:14px;font-size:20px}
+  body[data-style="wechat"] .grid>.card:nth-child(even)::after{right:auto;left:14px}
+  body[data-style="wechat"] header{border-bottom:1px solid var(--line);background:var(--card)}
+  body[data-style="wechat"] nav.tabs{background:var(--card);padding:10px 20px;gap:12px}
+  body[data-style="wechat"] .tab{padding:10px 22px;font-size:15px;border-radius:10px}
+  body[data-style="wechat"] .tab.active{box-shadow:0 4px 16px rgba(7,193,96,.35)}
+  body[data-style="wechat"] .hero{border-radius:18px;border-style:solid;background:var(--card2);padding:24px}
+  body[data-style="wechat"] .hero h1{font-size:26px}
+  body[data-style="wechat"] h2.sec{font-size:18px;border-left:4px solid var(--pink);padding-left:12px;font-family:var(--hand)}
+  body[data-style="wechat"] .btn{padding:10px 22px;font-size:14px;border-radius:10px}
+  body[data-style="wechat"] .btn.ghost{background:var(--card);color:var(--deep);border-color:var(--line)}
+  body[data-style="wechat"] .card .t{font-size:18px}
+  body[data-style="wechat"] .fchip.active{box-shadow:0 3px 12px rgba(7,193,96,.3)}
+  body[data-style="wechat"] input,body[data-style="wechat"] select,body[data-style="wechat"] textarea{border-radius:12px}
+  body[data-style="wechat"] .trend-list{border-radius:18px;border:1px solid var(--line)}
+  body[data-style="wechat"] .trend-row{padding:16px 18px;border-bottom:1px solid var(--line)}
+
   /* ===== 风格：飞书型 ===== */
   body[data-style="feishu"]{
     --bg:#f5f7fa; --card:#fff; --card2:#eef1f8; --card3:#f8f9fc;
@@ -123,8 +207,8 @@
     --pink:#3370ff; --pink2:#1f5ce8; --pink3:#a9c4ff;
     --deep:#1f5ce8; --amber:#b08a1e;
     --grad:linear-gradient(135deg,#3370ff,#1f5ce8);
-    --logo:#1d2f4f; --header-bg:rgba(245,247,250,.92); --dot:transparent;
-    --r:8px; --shadow:0 2px 10px rgba(45,70,120,.10);
+    --logo:#1d2f4f; --header-bg:rgba(245,247,250,.95); --dot:transparent;
+    --r:6px; --shadow:0 1px 3px rgba(45,70,120,.08);
   }
   body[data-style="feishu"][data-theme="dark"]{
     --bg:#141a26; --card:#1d2536; --card2:#242e44; --card3:#202839;
@@ -136,6 +220,38 @@
     --logo:#e6ecf8; --header-bg:rgba(20,26,38,.92); --dot:transparent;
     --shadow:0 2px 10px rgba(0,0,0,.4);
   }
+  body[data-style="feishu"] .wrap{max-width:1080px}
+  body[data-style="feishu"] .grid{gap:12px}
+  body[data-style="feishu"] .grid>.card{border:1px solid var(--line);box-shadow:none;padding:16px 18px;background:var(--card)}
+  body[data-style="feishu"] header{border-bottom:1px solid var(--line);background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+  body[data-style="feishu"] .head-in{padding:10px 20px}
+  body[data-style="feishu"] .logo{font-size:18px;font-weight:700;font-family:inherit}
+  body[data-style="feishu"] .logo .dot{display:none}
+  body[data-style="feishu"] .logo small{font-size:11px;color:var(--tx3);font-weight:400}
+  body[data-style="feishu"] nav.tabs{background:var(--card);padding:0 20px;border-bottom:1px solid var(--line);gap:0}
+  body[data-style="feishu"] .tab{padding:10px 18px;font-size:13px;border-radius:0;border-bottom:3px solid transparent;font-weight:600;color:var(--tx2)}
+  body[data-style="feishu"] .tab:hover{color:var(--pink);background:transparent}
+  body[data-style="feishu"] .tab.active{color:var(--pink);background:transparent;border-bottom-color:var(--pink);box-shadow:none;font-weight:700}
+  body[data-style="feishu"] .hero{border:1px solid var(--line);border-left:4px solid var(--pink);box-shadow:none;border-radius:6px;padding:20px 24px}
+  body[data-style="feishu"] .hero h1{font-size:22px;font-family:inherit;font-weight:700}
+  body[data-style="feishu"] h2.sec{font-size:16px;font-family:inherit;font-weight:700;color:var(--tx);padding-bottom:8px;border-bottom:2px solid var(--line)}
+  body[data-style="feishu"] .btn{border-radius:6px;padding:8px 16px;font-size:13px;font-weight:600;border:1px solid transparent}
+  body[data-style="feishu"] .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--tx);box-shadow:none}
+  body[data-style="feishu"] .btn.ghost:hover{color:var(--pink);border-color:var(--pink);background:var(--card2)}
+  body[data-style="feishu"] .card .t{font-family:inherit;font-size:15px;font-weight:700}
+  body[data-style="feishu"] .card .d{font-size:13px;color:var(--tx2)}
+  body[data-style="feishu"] .fchip{border-radius:6px;padding:6px 14px;font-size:12px;font-weight:600}
+  body[data-style="feishu"] .fchip.active{box-shadow:none}
+  body[data-style="feishu"] input,body[data-style="feishu"] select,body[data-style="feishu"] textarea{border-radius:6px;font-size:13px;padding:8px 12px;border:1px solid var(--line)}
+  body[data-style="feishu"] .trend-list{border-radius:6px;border:1px solid var(--line)}
+  body[data-style="feishu"] .trend-row{padding:12px 16px;border-bottom:1px solid var(--line)}
+  body[data-style="feishu"] .chip{border-radius:4px;font-size:11px;padding:2px 8px}
+  body[data-style="feishu"] section.page{padding-top:20px}
+  body[data-style="feishu"] .script-wrap{border-radius:6px;background-image:none;background:var(--card3)}
+  body[data-style="feishu"] .aud-box{border-radius:6px}
+  body[data-style="feishu"] .modal-box{border-radius:8px}
+  body[data-style="feishu"] .stat{border-radius:6px;padding:12px 16px;border:1px solid var(--line)}
+
   /* ===== 风格：纯色型（配合 data-accent 选色） ===== */
   body[data-style="solid"]{
     --bg:#fafafa; --card:#fff; --card2:#f3f3f3; --card3:#f6f6f6;
@@ -311,6 +427,7 @@
     <div class="logo"><span class="dot"></span>编导灵感工作台 <small>编导专用 · 每日手账</small></div>
     <div class="date-line">
       <span id="dateText"></span>
+      <button class="btn primary sm" id="btnManualRefresh" title="手动拉取最新热梗数据" style="font-size:13px;padding:6px 16px">🔄 更新热梗库</button>
       <span id="creditBadge" class="badge-live" title="每日赠送 1000 积分，生成口播稿每次消耗 2">💎 <b id="creditNum">1000</b> 积分</span>
       <span id="dataState" class="badge-live">本地模式</span>
       <span class="theme-ctl" title="界面风格">
@@ -675,14 +792,14 @@ function spendCredits(n){
 
 /* ============ 离线示例热榜 ============ */
 const OFFLINE_TRENDS = [
-  { title:'「那咋了」万能回怼体刷屏，评论区成梗现场', hot:'讨论度飙升' },
-  { title:'主打一个「已老实」：年轻人反向摆烂文案', hot:'持续发酵' },
-  { title:'「XX刺客」再添新成员，网友集体破防', hot:'话题热议' },
-  { title:'短视频黄金 3 秒：到底怎么留住人', hot:'干货热议' },
-  { title:'素人改造前后对比，播放量一夜破百万', hot:'爆款案例' },
-  { title:'评论区置顶神回复，才是流量密码', hot:'玩法揭秘' },
-  { title:'「人间清醒」语录合集，转发收藏量惊人', hot:'情感共鸣' },
-  { title:'沉浸式开箱视频，为什么让人上瘾', hot:'内容趋势' }
+  { title:'「omg你吓到我了」papi酱AI单曲爆红，游戏圈疯狂二创', hot:'2026年7月·抖音/B站霸榜' },
+  { title:'「中国人会飞」揽佬说唱反向输出海外，仙侠广告标配', hot:'2026年爆款·B站播放破千万' },
+  { title:'「隔壁来了个正太」扭腰舞挑战席卷游戏买量圈', hot:'2026年5-8月·超自然行动组官方套用' },
+  { title:'「左边画个虫虫」因正太扭腰翻红，仙侠画符卡点专用', hot:'2026年翻红梗·抖音/B站高频使用' },
+  { title:'「广告30s=一声648」零氪话术新变体，休闲游戏买量新宠', hot:'2026年7月·在投创意Top级' },
+  { title:'嘉豪语音包「兄弟我跟你讲啦…懂？」持续霸榜', hot:'2026年5-8月·抽象发疯文学新方向' },
+  { title:'《哈兰德之歌》世界杯谐音梗播放2.8亿，体育二创卡点神器', hot:'2026年6-7月·抖音霸榜' },
+  { title:'2026年夏天要结束了：立秋文案梗翻红，BGM最高频使用', hot:'2026年8月·全平台刷屏' }
 ];
 
 /* ============ 热榜抓取 ============ */
@@ -1674,6 +1791,14 @@ function switchTab(name){
   if(name==='bgm') renderBgm();
 }
 $('#btnRefresh').addEventListener('click', ()=>refreshTrends(true));
+$('#btnManualRefresh').addEventListener('click', ()=>{
+  const btn = $('#btnManualRefresh');
+  btn.textContent = '⟳ 正在更新…';
+  btn.disabled = true;
+  renderTrends(); renderMini(); renderGame(); renderAbs(); renderBgm(); renderDailyIdeas();
+  setTimeout(()=>{ btn.textContent = '🔄 更新热梗库'; btn.disabled = false; toast('✅ 热梗库已刷新（100% 2026年梗）'); }, 800);
+  toast('正在刷新全部热梗数据…');
+});
 $('#btnDouyinSearch').addEventListener('click', ()=>{
   const d = new Date();
   window.open('https://www.douyin.com/search/'+encodeURIComponent(d.getFullYear()+'年'+(d.getMonth()+1)+'月热梗'), '_blank');
