@@ -704,6 +704,8 @@
             <button class="btn ghost" id="btnCopyAll">📋 复制全部</button>
             <button class="btn ghost" id="btnScriptSample" style="margin-left:auto">📖 看示例格式</button>
           </div>
+
+          <div id="srcBox" style="display:none;margin-top:16px;background:var(--card2);border:1.5px solid var(--line2);border-radius:14px;padding:14px;font-size:12.5px;line-height:1.9;color:var(--tx2)"></div>
         </div>
         <div class="card" id="scriptEmpty">
           <div class="empty">选好游戏类型，填上卖点，点「生成 3 个版本」<br><span style="font-size:12px">原生口播稿：活人感 · 无广告腔 · 短句分行 · 无标题 · 无分镜 · 创意方向随游戏类型变化</span></div>
@@ -1858,7 +1860,9 @@ const DIRECTION_LIB = {
     '说句公道话，{fill}，所以我才愿意来安利。',
     '不是吹，{product}这种手感，市面上真不多。',
     '身边朋友问我最近玩什么，我都是直接甩{product}。',
-    '你要问我值不值得下，我的答案就一个字：值。'
+    '你要问我值不值得下，我的答案就一个字：值。',
+    '据官方资料，{official}。',
+    '查了下官方信息，{official}，这是真的。',
   ]},
   meme:{ name:'抽象整活', openers:[
     '（开场玩梗：{meme}）本来以为这波是来搞笑的，结果玩上{product}出不去了。',
@@ -1876,7 +1880,8 @@ const DIRECTION_LIB = {
     '（高能画面）这波操作我给满分，{product}你是懂搞笑的。',
     '别人玩{product}：认真研究。我玩：{fill}，纯纯的节目效果。',
     '（画面：离谱操作混剪）别学我，但真的很好笑。',
-    '{hook}，这句话在{product}里我算是彻底体会到了。'
+    '{hook}，这句话在{product}里我算是彻底体会到了。',
+    '（画面：官方宣传图）官方都说了，{official}，这波不是吹的。',
   ]},
   tips:{ name:'干货攻略', openers:[
     '还有人没玩{product}吗？今天这条，给你盘明白了。',
@@ -1894,7 +1899,9 @@ const DIRECTION_LIB = {
     '按这个节奏来，{product}上手真的不难。',
     '这些都是我踩坑换来的经验，{fill}真的重要。',
     '别一上来就{fill}，先把这个机制摸透再说。',
-    '新手最大的敌人不是对面，是不熟悉机制。'
+    '新手最大的敌人不是对面，是不熟悉机制。',
+    '官方资料里写了：{official}，这个细节新手最容易忽略。',
+    '对了，官方信息显示{official}，玩之前知道这个很关键。',
   ]},
   contrast:{ name:'对比反差', openers:[
     '本来以为{product}就是个普通{audience}游戏，结果玩下来完全不是那么回事。',
@@ -1912,7 +1919,8 @@ const DIRECTION_LIB = {
     '一开始我是不信的，直到自己上手——{fill}，真香。',
     '它不跟你玩虚的，{fill}，就这一条就赢了。',
     '（对比画面：同类游戏 vs {product}）差距一下就出来了。',
-    '别的不说，{product}在{fill}这块是真的下了功夫。'
+    '别的不说，{product}在{fill}这块是真的下了功夫。',
+    '查了官方设定才知道，{official}，跟你想的不一样。',
   ]},
   emotion:{ name:'情感共鸣', openers:[
     '玩{product}的时候，有一个瞬间真的被戳中了——不是因为炫，是因为太真实。',
@@ -1930,7 +1938,8 @@ const DIRECTION_LIB = {
     '如果你也曾在游戏里找到过归属感，你会懂我说什么。',
     '{hook}，这句话放到{product}里，一下就戳到我了。',
     '它不靠花活，就靠{fill}，把人留住了。',
-    '玩到某个节点你会发现，这不只是个游戏。'
+    '玩到某个节点你会发现，这不只是个游戏。',
+    '看到官方资料里那句「{official}」，一下就戳到了。',
   ]},
   social:{ name:'社交邀请', openers:[
     '一个人玩没意思？来{product}，人多才好玩。',
@@ -1948,7 +1957,8 @@ const DIRECTION_LIB = {
     '一个人玩是单机，几个人玩才是{product}。',
     '上周拉了退游半年的兄弟回来，他现在比我还肝。',
     '{hook}，在{product}里这句话是真能实现的。',
-    '游戏好不好玩，看公会聊天记录就知道了。'
+    '游戏好不好玩，看公会聊天记录就知道了。',
+    '官方公告里说了，{official}，正好拉上朋友一起。',
   ]},
   blaze:{ name:'燃向混剪', openers:[
     '（开场：高能混剪——满屏数值/爆装/击杀）这才是更适合{audience}的中式爽游啊。',
@@ -1966,7 +1976,8 @@ const DIRECTION_LIB = {
     '（卡点：爆装/击杀瞬间）就这一下，值了。',
     '（画面：连招快剪）这操作练了多久？三个月，但值。',
     '{hook}，在{product}里你也能做到。',
-    '（转场：大场面）这游戏的上限，比你想的高得多。'
+    '（转场：大场面）这游戏的上限，比你想的高得多。',
+    '（画面：官方CG）{official}，就冲这个也值了。',
   ]},
   nostalgia:{ name:'情怀回忆', openers:[
     '还记得当年守在电脑前打{product}的日子吗？那时候没有花哨的特效，但快乐是真的。',
@@ -1984,7 +1995,8 @@ const DIRECTION_LIB = {
     '现在手机就能玩，但当年那份快乐一点没变。',
     '{fill}，还是那个味，不掺水。',
     '（画面：老界面 vs 新版本）变的是画质，不变的是热血。',
-    '不为别的，就为当年那个自己，也值得回来看看。'
+    '不为别的，就为当年那个自己，也值得回来看看。',
+    '翻官方资料的时候看到{official}，老玩家直接破防。',
   ]},
   pet:{ name:'轻松被宠', openers:[
     '别人穿越当勇者，你穿越成一只萌宠。在{product}里，你才是被围着的那个。',
@@ -2002,7 +2014,8 @@ const DIRECTION_LIB = {
     '{fill}，主打一个轻松，不累。',
     '{hook}，但在{product}里，你只需要负责开心。',
     '（画面：被队友带飞）躺赢的感觉，真的会上瘾。',
-    '上线看看自己的小家园，心情都好了。'
+    '上线看看自己的小家园，心情都好了。',
+    '官方设定里写{official}，这游戏是真宠玩家。',
   ]},
   drama:{ name:'剧情对话', openers:[
     '（内录制作：两个角色对话）A：不好了！隔壁服转来一个高手，吸走了好多玩家！B：可我早就退游了……A：你队友还在！B：快帮我取回我的账号！',
@@ -2020,7 +2033,8 @@ const DIRECTION_LIB = {
     '（画面：高能画面）看到没，就是这么香。',
     '（对话）A：{hook}。B：那你还不赶紧上号？',
     '（画面：名场面回放）这段对话，{product}玩家都懂。',
-    '别光看戏，自己上号演一把。'
+    '别光看戏，自己上号演一把。',
+    '（画面：官方剧情截图）B：你没看官方公告吗？{official}。',
   ]},
   bgm:{ name:'BGM改词', openers:[
     '（BGM起：{meme}）把原词改成{product}版本——{product}能飞，{product}能飞！',
@@ -2038,7 +2052,8 @@ const DIRECTION_LIB = {
     '（画面：高能卡点）这波节奏，踩得刚刚好。',
     '{fill}，这歌词改得，{product}玩家狂喜。',
     '（画面：混剪）一首歌的时间，带你重新认识{product}。',
-    '{hook}，唱出来就完事了。'
+    '{hook}，唱出来就完事了。',
+    '（画面：官方宣传片BGM）官方片子里那句{official}，循环播放。',
   ]},
   marketing:{ name:'营销号口播', openers:[
     '当你以为{product}只是又一款普通手游……',
@@ -2056,7 +2071,9 @@ const DIRECTION_LIB = {
     '{hook}，这句话放在{product}身上，一点不夸张。',
     '（画面：对比）差距不是一点半点。',
     '你以为这就完了？还有更狠的——{fill}。',
-    '（画面：数据/评分）看到没，玩家的眼睛是雪亮的。'
+    '（画面：数据/评分）看到没，玩家的眼睛是雪亮的。',
+    '官方最新公告：{official}，这波信息量很大。',
+    '看官方资料才发现，{official}，之前真没人提。',
   ]}
 };
 
@@ -2171,9 +2188,12 @@ function pickFrameworks(genre){
   return picked;
 }
 
-function buildScript(fw, product, points, P, target, userMeme, audience){
+function buildScript(fw, product, points, P, target, userMeme, audience, officialFacts){
   // 素材：用户热梗 > 类型梗池
   const meme = userMeme || P.memes[Math.floor(Math.random()*P.memes.length)];
+  // 官方事实：清理噪音后取 1-2 条，作为 {official} 占位符注入正文（不照搬案例）
+  const of = (officialFacts||[]).map(f=>String(f).replace(/&ensp;[^&]*?&ensp;/g,' ').replace(/&#\d+;/g,'').trim()).filter(f=>f.length>=8 && f.length<=80);
+  const officialBit = of.length ? of[Math.floor(Math.random()*of.length)] : '';
   // 方向库兜底：类型专属框架缺 lines 时从 DIRECTION_LIB 取同 id 的句式
   // 专属框架 id（suspense/scale/trade…）不在方向库时，映射到相近方向取句式（同类型内尽量分散，避免正文重复）
   const FALLBACK_MAP = { suspense:'drama', scale:'blaze', trade:'marketing', risk:'blaze', tactics:'marketing', team:'social', relax:'emotion', cute:'pet', time:'tips', challenge:'contrast', share:'social', fantasy:'native', visual:'blaze', growth:'tips', idle:'pet', collect:'blaze', longtail:'emotion', gunplay:'native', rank:'blaze', fair:'contrast', boss:'drama', world:'blaze' };
@@ -2204,7 +2224,8 @@ function buildScript(fw, product, points, P, target, userMeme, audience){
     .replace(/\{product\}/g, product).replace(/\{meme\}/g, meme).replace(/\{audience\}/g, audience||'')
     .replace(/\{fill\}/g, ()=>pick(fills))
     .replace(/\{hook\}/g, ()=>pick(hooks))
-    .replace(/\{point\}/g, ()=>sp.length ? pick(sp) : pick(fills));
+    .replace(/\{point\}/g, ()=>sp.length ? pick(sp) : pick(fills))
+    .replace(/\{official\}/g, ()=>officialBit ? officialBit : pick(fills));
   const L = [opener];
   // 随机抽 5-7 条方向专属正文句式，不重复
   const shuffled = [...lines].sort(()=>Math.random()-0.5);
@@ -2231,7 +2252,7 @@ function scrubSensitive(speech){
   return { text: speech, n };
 }
 
-function genScript(){
+async function genScript(){
   if(!spendCredits(2)) return;
   const product = $('#sProduct').value.trim() || '这游戏';
   const points = $('#sPoints').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);
@@ -2242,12 +2263,28 @@ function genScript(){
   const audience = aud || P.pic;
   const userMeme = $('#sMeme').value.trim() || null;
 
+  // 硬性铁律：生成前强制查询官方资料（尽力而为，超时/失败则降级标注）
+  const srcBox = $('#srcBox');
+  srcBox.style.display = 'block';
+  srcBox.innerHTML = '⟳ 正在检索「'+product+'」官方资料（官网/公告/版本/角色）…';
+  let official = null;
+  try{
+    const ctl = new AbortController();
+    const timer = setTimeout(()=>ctl.abort(), 9000);
+    const resp = await fetch('http://127.0.0.1:9876/official?game='+encodeURIComponent(product), {signal: ctl.signal});
+    clearTimeout(timer);
+    if(resp.ok) official = await resp.json();
+  }catch(e){ official = null; }
+
+  // 官方事实注入：查到的 facts 作为素材补充，正文不抄任何案例原文
+  const officialFacts = (official && official.facts && official.facts.length) ? official.facts.slice(0,3) : [];
+
   // Pick 3 diverse creative directions from this genre's pool
   const frameworks = pickFrameworks(cat);
 
-  const v1 = buildScript(frameworks[0], product, points, P, target, userMeme, audience);
-  const v2 = buildScript(frameworks[1], product, points, P, target, userMeme, audience);
-  const v3 = buildScript(frameworks[2], product, points, P, target, userMeme, audience);
+  const v1 = buildScript(frameworks[0], product, points, P, target, userMeme, audience, officialFacts);
+  const v2 = buildScript(frameworks[1], product, points, P, target, userMeme, audience, officialFacts);
+  const v3 = buildScript(frameworks[2], product, points, P, target, userMeme, audience, officialFacts);
   const s1 = scrubSensitive(v1.speech), s2 = scrubSensitive(v2.speech), s3 = scrubSensitive(v3.speech);
   const totalScrub = s1.n + s2.n + s3.n;
 
@@ -2265,6 +2302,30 @@ function genScript(){
   $('#btnCopy1').textContent = '📋 复制「'+frameworks[0].name+'」';
   $('#btnCopy2').textContent = '📋 复制「'+frameworks[1].name+'」';
   $('#btnCopy3').textContent = '📋 复制「'+frameworks[2].name+'」';
+
+  // 【信息来源说明】——硬性铁律第 5 条
+  if(official && official.sources && official.sources.length){
+    const officialSrc = official.sources.filter(s=>s.kind!=='参考');
+    const refSrc = official.sources.filter(s=>s.kind==='参考');
+    let html = '<b>📌 信息来源说明</b><br>';
+    html += '本脚本为原创重构，未复制任何参考案例原文。以下为创作时检索到的资料：';
+    if(officialFacts.length){
+      html += '<div style="margin:8px 0 4px">✅ <b>官方信息要点</b>（已用于丰富正文）：</div>';
+      html += officialFacts.map(f=>'<div style="margin:2px 0 2px 14px">· '+f.replace(/&ensp;[^&]*?&ensp;/g,' ').replace(/&#\d+;/g,'')+'</div>').join('');
+    }
+    if(officialSrc.length){
+      html += '<div style="margin:8px 0 4px">🔗 <b>官方来源</b>（官网/公告优先）：</div>';
+      html += officialSrc.slice(0,4).map(s=>'<div style="margin:2px 0 2px 14px">· <a href="'+s.url+'" target="_blank" rel="noopener">'+s.title+'</a> <span style="color:var(--tx3)">['+s.kind+']</span></div>').join('');
+    }
+    if(refSrc.length){
+      html += '<div style="margin:8px 0 4px">📄 其他参考来源：</div>';
+      html += refSrc.slice(0,3).map(s=>'<div style="margin:2px 0 2px 14px">· <a href="'+s.url+'" target="_blank" rel="noopener">'+s.title+'</a></div>').join('');
+    }
+    html += '<div style="margin-top:8px;color:var(--tx3)">⚠️ 涉及具体数值/活动/上线时间，请以游戏官方最新公告为准。</div>';
+    srcBox.innerHTML = html;
+  } else {
+    srcBox.innerHTML = '<b>📌 信息来源说明</b><br>未能检索到「'+product+'」的官方公开资料（本地查询服务未运行或该游戏无公开官网信息）。<br>本脚本为通用创意重构，未复制任何参考案例原文；<b>涉及具体玩法、数值、版本的内容请务必以游戏官方为准，投放前核对</b>。';
+  }
 
   $('#scriptOut').style.display='block';
   $('#scriptEmpty').style.display='none';
@@ -2572,7 +2633,7 @@ document.addEventListener('click', e=>{
     toast('已取消，请手动选择游戏类型');
   }
 });
-$('#btnScriptSample').addEventListener('click', ()=>{
+$('#btnScriptSample').addEventListener('click', async ()=>{
   // 用当前游戏类型 + 方向库动态生成示例，不再硬编码“夜幕之下”
   const product = $('#sProduct').value.trim() || '示例游戏';
   const cat = $('#sCat').value || 'MMO';
@@ -2582,9 +2643,20 @@ $('#btnScriptSample').addEventListener('click', ()=>{
   const audience = aud || P.pic;
   const frameworks = pickFrameworks(cat);
   const pts = $('#sPoints').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);
-  const v1 = buildScript(frameworks[0], product, pts, P, target, null, audience).speech;
-  const v2 = buildScript(frameworks[1], product, pts, P, target, null, audience).speech;
-  const v3 = buildScript(frameworks[2], product, pts, P, target, null, audience).speech;
+  // 示例也走官方查询，保证一致性
+  let officialFacts = [];
+  if(product && product !== '示例游戏'){
+    try{
+      const ctl = new AbortController();
+      const timer = setTimeout(()=>ctl.abort(), 7000);
+      const resp = await fetch('http://127.0.0.1:9876/official?game='+encodeURIComponent(product), {signal: ctl.signal});
+      clearTimeout(timer);
+      if(resp.ok){ const o = await resp.json(); officialFacts = (o.facts||[]).slice(0,3); }
+    }catch(e){}
+  }
+  const v1 = buildScript(frameworks[0], product, pts, P, target, null, audience, officialFacts).speech;
+  const v2 = buildScript(frameworks[1], product, pts, P, target, null, audience, officialFacts).speech;
+  const v3 = buildScript(frameworks[2], product, pts, P, target, null, audience, officialFacts).speech;
   $('#scriptOut').style.display='block';
   $('#scriptEmpty').style.display='none';
   $('#audBox').style.display='none';
