@@ -633,9 +633,10 @@
           <div class="field"><label>游戏类型</label>
             <select id="sCat">
               <option>MMO</option><option>动作冒险</option><option>传奇国战</option><option>搜打撤</option>
-              <option>仙侠修仙</option><option>卡牌放置</option><option>休闲小游戏</option><option>FPS射击</option>
+              <option>仙侠修仙</option><option>卡牌放置</option><option>休闲小游戏</option><option>休闲竞技</option><option>FPS射击</option>
               <option>乙女女性向</option><option>MOBA</option><option>角色养成</option><option>策略战斗</option>
               <option>回合制RPG</option><option>模拟经营</option><option>开放世界</option>
+              <option>末日生存</option><option>竞速驾驶</option><option>跑酷闯关</option><option>塔防策略</option><option>音乐节奏</option>
             </select>
           </div>
           <div class="field"><label>口播稿字数</label>
@@ -901,6 +902,7 @@ function renderMini(){
       <div class="trend-main"><div class="trend-title">${esc(it.t)}</div><div style="font-size:11px;color:var(--tx3)">${esc(it.time||'')}</div></div>
       <div class="trend-ops">
         ${it.link?`<a class="btn ghost sm" href="${esc(it.link)}" target="_blank" rel="noopener" title="打开原链接">🔗</a><button class="btn ghost sm" data-copylink="${esc(it.link)}" title="复制链接">📋</button>`:''}
+        <button class="btn ghost sm" data-act="idea" data-title="${esc(it.t)}">✍ 写脚本</button>
         <button class="btn ghost sm" data-act="copy" data-title="${esc(it.t)}">📝</button>
       </div>
     </div>`).join('');
@@ -1154,7 +1156,8 @@ function renderGame(){
       <div class="vault-foot" style="margin-top:12px">
         ${m.link?`<a class="btn ghost sm" href="${esc(m.link)}" target="_blank" rel="noopener">🔗 ${esc(m.linkLabel||'原链接')}</a><button class="btn ghost sm" data-copylink="${esc(m.link)}">📋 复制</button>`:''}
         <button class="btn ghost sm" data-gact="copy" data-id="${m.id}">📋 复制梗</button>
-        <button class="btn primary sm" data-gact="save" data-id="${m.id}">⭐ 收藏</button>
+        <button class="btn primary sm" data-gact="write" data-id="${m.id}">✍ 用它写脚本</button>
+        <button class="btn ghost sm" data-gact="save" data-id="${m.id}">⭐ 收藏</button>
       </div>
     </div>`).join('');
 }
@@ -1320,7 +1323,8 @@ function renderAbs(){
       <div class="vault-foot" style="margin-top:12px">
         ${m.link?`<a class="btn ghost sm" href="${esc(m.link)}" target="_blank" rel="noopener">🔗 ${esc(m.linkLabel||'原链接')}</a><button class="btn ghost sm" data-copylink="${esc(m.link)}">📋 复制</button>`:''}
         <button class="btn ghost sm" data-gact="copy" data-list="abs" data-id="${m.id}">📋 复制梗</button>
-        <button class="btn primary sm" data-gact="save" data-list="abs" data-id="${m.id}">⭐ 收藏</button>
+        <button class="btn primary sm" data-gact="write" data-list="abs" data-id="${m.id}">✍ 用它写脚本</button>
+        <button class="btn ghost sm" data-gact="save" data-list="abs" data-id="${m.id}">⭐ 收藏</button>
       </div>
     </div>`).join('');
 }
@@ -1490,7 +1494,8 @@ function renderBgm(){
       <div class="vault-foot" style="margin-top:12px">
         ${m.link?`<a class="btn ghost sm" href="${esc(m.link)}" target="_blank" rel="noopener">🔗 ${esc(m.linkLabel||'原链接')}</a><button class="btn ghost sm" data-copylink="${esc(m.link)}">📋 复制</button>`:''}
         <button class="btn ghost sm" data-gact="copy" data-list="bgm" data-id="${m.id}">📋 复制歌名</button>
-        <button class="btn primary sm" data-gact="save" data-list="bgm" data-id="${m.id}">⭐ 收藏</button>
+        <button class="btn primary sm" data-gact="write" data-list="bgm" data-id="${m.id}">✍ 用它写脚本</button>
+        <button class="btn ghost sm" data-gact="save" data-list="bgm" data-id="${m.id}">⭐ 收藏</button>
       </div>
     </div>`).join('');
 }
@@ -1825,7 +1830,13 @@ const AUDIENCE_PROFILES = {
   '策略战斗': { pic:'20-40岁，SLG/自走棋/塔防受众，吃策略深度和配队博弈', loves:'配队、技能combo、PVP博弈、攻城略地', hates:'数值碾压、无脑自动、逼氪', hooks:['配队配得好，越级也能打','策略这东西，真的上瘾','打架不靠氪，靠脑子'], memes:['渡劫全服围观','哇哦，这也太爽了吧'], fills:['阵容搭配千变万化','技能连招打出成吨伤害','PVP博弈，步步是心理战','不靠数值碾压，靠思路','研究配队能玩一下午','每场战斗都像在下棋'] },
   '回合制RPG': { pic:'18-35岁，日式RPG/阴阳师类受众，吃养成和战斗演出', loves:'回合制博弈、角色养成、剧情、收集', hates:'无脑自动、逼氪、剧情水', hooks:['回合制也能打得很爽','这战斗演出，真不是随便做的','角色养成有深度，不无聊'], memes:['哇哦，这也太爽了吧','回眸一笑'], fills:['回合制也有操作空间','技能演出拉满','养成线长，但都有盼头','阵容搭配有讲究','剧情能当番剧看','收集党狂喜'] },
   '模拟经营': { pic:'20-40岁，种田/经营/放置受众，吃放松感和建设成就感', loves:'种田、建造、养成、躺平', hates:'肝、强制社交、逼氪', hooks:['种田的快乐，谁懂啊','从零建起一座城','这游戏主打一个放松'], memes:['哇哦，这也太爽了吧'], fills:['越建越有成就感','种田一时爽，一直种一直爽','不肝不氪，慢慢经营','看着城市一点点变大','放松解压，适合下班玩','经营有深度，不无聊'] },
-  '开放世界': { pic:'18-30岁，探索型玩家，吃自由度、画质和探索惊喜', loves:'自由探索、画质、任务多样性、风景', hates:'空气墙、强制任务、内容空洞', hooks:['这地图，大到离谱','探索党狂喜','风景好到能当壁纸'], memes:['中国人会飞','哇哦，这也太爽了吧'], fills:['地图大，探索不重复','随便走走都是风景','支线比主线还精彩','自由度拉满，想干嘛干嘛','画质拉满，截图停不下来','每个角落都有惊喜'] }
+  '开放世界': { pic:'18-30岁，探索型玩家，吃自由度、画质和探索惊喜', loves:'自由探索、画质、任务多样性、风景', hates:'空气墙、强制任务、内容空洞', hooks:['这地图，大到离谱','探索党狂喜','风景好到能当壁纸'], memes:['中国人会飞','哇哦，这也太爽了吧'], fills:['地图大，探索不重复','随便走走都是风景','支线比主线还精彩','自由度拉满，想干嘛干嘛','画质拉满，截图停不下来','每个角落都有惊喜'] },
+  '休闲竞技': { pic:'全年龄，通勤/碎片时间玩家，吃上手快、对抗爽感和随时来一把', loves:'实时对战、上手简单、碎片时间、竞技快感', hates:'匹配坑、氪金影响平衡、等待久', hooks:['开局一把球，吃吃吃就能变强','这游戏上手三秒，上头一整晚','一把几分钟，通勤摸鱼神器'], memes:['哇哦，这也太爽了吧','omg你吓到我了'], fills:['简单上手但操作有深度','越玩越上头，停不下来','一把几分钟，随时来一局','全球玩家实时对战','不吃操作吃策略，老少皆宜','通勤路上来一把，快乐翻倍'] },
+  '末日生存': { pic:'18-35岁，生存建造玩家，吃废土氛围、家园建设和紧张刺激', loves:'末日氛围、建造家园、收集资源、多人守家', hates:'逼氪、氪金道具碾压、肝到爆', hooks:['末日废土，开局一把刀，装备全靠捡','捡垃圾变废为宝，生存感拉满','这游戏把末日氛围做绝了'], memes:['omg你吓到我了','哇哦，这也太爽了吧'], fills:['末日氛围拉满，压迫感十足','捡垃圾变废为宝，生存感真实','建造家园，越建越有安全感','多人联机一起守家，热闹','探索废土，每栋楼都有惊喜','生存压力刚刚好，不劝退'] },
+  '竞速驾驶': { pic:'16-35岁，赛车/竞速玩家，吃漂移手感、速度感和改装', loves:'漂移手感、速度感、改装、实时竞速', hates:'手感飘、氪金车碾压、地图少', hooks:['这漂移手感，一上手就回不去了','起步抬头那一刻，爽','改装一台车，比换女朋友还上瘾'], memes:['中国人会飞','哇哦，这也太爽了吧'], fills:['漂移手感丝滑，不飘','改装系统有深度，个性拉满','一把几分钟，随时来一局','实时竞速，匹配快','地图设计用心，每条赛道都有记忆点','氮气加速那一刻，肾上腺素飙升'] },
+  '跑酷闯关': { pic:'全年龄，休闲玩家，吃上手快、关卡巧思和碎片时间', loves:'上手简单、关卡设计、金币收集、挑战自我', hates:'广告轰炸、体力限制、难度断层', hooks:['上手三秒就会，但想跑远可不容易','这关卡设计，越玩越上头','摸鱼神器，一玩一下午'], memes:['哇哦，这也太爽了吧','omg你吓到我了'], fills:['上手简单，越跑越上头','关卡设计巧妙，不重复','碎片时间随时来一把','金币收集，爽感直接','难度曲线合理，不劝退','越往后越刺激，停不下来'] },
+  '塔防策略': { pic:'20-40岁，策略玩家，吃排兵布阵、关卡设计和脑力博弈', loves:'排兵布阵、技能搭配、关卡挑战、PVP', hates:'数值碾压、无脑自动、逼氪', hooks:['排兵布阵，一步错满盘输','这塔防设计，真的烧脑','不靠氪金靠脑子，越级也能打'], memes:['哇哦，这也太爽了吧'], fills:['排兵布阵，策略有深度','不靠数值碾压，靠思路','关卡丰富不重复','技能搭配千变万化','越级挑战，成就感拉满','一关接一关，根本停不下来'] },
+  '音乐节奏': { pic:'16-30岁，音游/偶像玩家，吃打歌手感、曲库和演出', loves:'打歌手感、曲库丰富、偶像养成、演出效果', hates:'判定飘、曲库少、逼氪抽卡', hooks:['这打歌手感，判定舒服到哭','曲库丰富，首首能打','视听双重享受，偶像养成'], memes:['哇哦，这也太爽了吧'], fills:['打歌手感丝滑，判定舒服','曲库丰富，风格多样','偶像养成，越养越上头','演出效果拉满，视觉盛宴','一把几分钟，随时来一局','音游人的快乐，谁懂啊'] }
 };
 
 /* ============ 创意方向池：每类游戏独立框架，拒绝套模板 ============ */
@@ -2168,6 +2179,12 @@ document.addEventListener('click', e=>{
         toast('已收藏到灵感库'); renderVault();
       }
       if(ga.dataset.gact==='copy'){ copyText(gitem.name+'｜'+(gitem.origin||gitem.usage)); }
+      if(ga.dataset.gact==='write'){
+        // 「用它写脚本」：填入热梗栏并跳转脚本工坊，不覆盖游戏名
+        $('#sMeme').value = gitem.name.replace(/^《|》$/g,'').trim();
+        switchTab('script');
+        toast('热梗「'+gitem.name+'」已填入脚本工坊，选好游戏后点生成');
+      }
     }
     return;
   }
@@ -2249,7 +2266,7 @@ $('#btnSearchGame').addEventListener('click', async ()=>{
     const data = await resp.json();
     if(data.category){
       // Store result, show confirmation UI
-      window.__pendingQuery = { kw, category: data.category, confidence: data.confidence||'medium', sellingPoints: (data.sellingPoints||[]).map(s=>String(s).trim()).filter(Boolean) };
+      window.__pendingQuery = { kw, category: data.category, confidence: data.confidence||'medium', sellingPoints: (data.sellingPoints||[]).map(s=>String(s).trim()).filter(Boolean), isCustom: !!data.isCustom };
       const P = AUDIENCE_PROFILES[data.category] || AUDIENCE_PROFILES['MMO'];
       confirmArea.innerHTML = '<b>🔍 查询结果：</b>「'+kw+'」→ <b style="color:var(--deep)">'+data.category+'</b> ('+(data.confidence==='high'?'高置信度':data.confidence==='medium'?'中等置信度':'低置信度')+')<br><span style="font-size:12px;color:var(--tx3)">受众：'+P.pic+' · 爽点：'+P.loves+' · 雷区：'+P.hates+'</span><br><div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary sm" id="btnQueryOk">✅ 正确，填入</button><button class="btn ghost sm" id="btnQueryNo">❌ 不对，我手动选</button></div>';
       confirmArea.style.display = 'block';
@@ -2270,12 +2287,29 @@ document.addEventListener('click', e=>{
     const q = window.__pendingQuery; if(!q) return;
     const sel = $('#sCat');
     const opts = Array.from(sel.options).map(o=>o.value);
-    if(opts.includes(q.category)){ sel.value = q.category; sel.dispatchEvent(new Event('change')); }
+    if(!opts.includes(q.category)){
+      // 动态新增类型（百科/搜索识别出的新类型）
+      const opt = document.createElement('option');
+      opt.value = q.category; opt.textContent = q.category;
+      sel.appendChild(opt);
+      if(!AUDIENCE_PROFILES[q.category]){
+        AUDIENCE_PROFILES[q.category] = {
+          pic:'该类型玩家 · 用「查游戏信息」确认后按此类型画像生成',
+          loves:'游戏核心玩法特色',
+          hates:'换皮/逼氪/假广告',
+          hooks:['这游戏玩起来真的不一样','同类游戏里的一股清流','上手就懂，不用多解释'],
+          memes:['哇哦，这也太爽了吧'],
+          fills:['玩法有自己的味道','不是换皮，值得认真玩','上手简单但有深度']
+        };
+      }
+    }
+    sel.value = q.category;
+    sel.dispatchEvent(new Event('change'));
     if(q.sellingPoints.length>0){
       $('#sPoints').value = q.sellingPoints.slice(0,4).join('\n');
     }
     const P = AUDIENCE_PROFILES[q.category] || AUDIENCE_PROFILES['MMO'];
-    $('#audPreview').innerHTML = '🎯 <b>'+q.category+'</b> ('+q.confidence+'置信度) — '+P.pic+'；爽点：'+P.loves+'；雷区：'+P.hates+'。可点击「生成3个版本」写稿。';
+    $('#audPreview').innerHTML = '🎯 <b>'+q.category+'</b> ('+q.confidence+'置信度'+(q.isCustom?' · 新识别类型':'')+') — '+P.pic+'；爽点：'+P.loves+'；雷区：'+P.hates+'。可点击「生成3个版本」写稿。';
     $('#queryConfirm').style.display = 'none';
     toast('✅ 已填入：'+q.category+(q.sellingPoints.length>0?' + '+q.sellingPoints.length+'条卖点':''));
   }
