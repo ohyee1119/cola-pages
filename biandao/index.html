@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>编导灵感工作台 · 每日灵感 / 热梗 / 脚本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{
+    --bg:#FCF9F7; --card:#FFFFFF; --card2:#FFE8ED; --card3:#FFFCF9;
+    --line:#FFDCE8; --line2:#FFC4D8;
+    --tx:#6b4e4e; --tx2:#a57f7f; --tx3:#c9a0a0;
+    --pink:#ff8fab; --pink2:#ff6b9d; --pink3:#ffb8cd;
+    --deep:#e0406b; --amber:#b08a1e;
+    --grad:linear-gradient(135deg,#ffb3c6,#ff6b9d);
+    --r:18px; --shadow:0 6px 18px rgba(255,143,171,.20);
+    --logo:#7a4a4a; --header-bg:rgba(252,249,247,.9); --dot:rgba(255,150,180,.15);
+    --hand:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif;
+  }
+  /* ===== 深色外观 ===== */
+  body[data-theme="dark"]{
+    --bg:#221a20; --card:#2d232b; --card2:#3a2a33; --card3:#332830;
+    --line:#493540; --line2:#5c4450;
+    --tx:#e9d6dc; --tx2:#c9a9b2; --tx3:#9d7d88;
+    --pink:#ff8fab; --pink2:#ff6b9d; --pink3:#a05a70;
+    --deep:#ff9db8; --amber:#d9b45a;
+    --grad:linear-gradient(135deg,#ff6b9d,#d94a7d);
+    --logo:#f6dde4; --header-bg:rgba(34,26,32,.92); --dot:rgba(255,143,171,.10);
+    --shadow:0 6px 18px rgba(0,0,0,.35);
+  }
+  /* ===== 风格：商务型 ===== */
+  body[data-style="business"]{
+    --bg:#f4f6f8; --card:#fff; --card2:#e8edf2; --card3:#f2f5f8;
+    --line:#d8dfe6; --line2:#b9c4cf;
+    --tx:#2c3a47; --tx2:#5f6f7e; --tx3:#93a1ae;
+    --pink:#3b82c4; --pink2:#1f6fb2; --pink3:#9cc3e4;
+    --deep:#1d5a8f; --amber:#b08a1e;
+    --grad:linear-gradient(135deg,#3b82c4,#1f6fb2);
+    --logo:#1d3a54; --header-bg:rgba(244,246,248,.92); --dot:rgba(59,130,196,.08);
+    --r:10px; --shadow:0 4px 14px rgba(30,60,90,.12);
+  }
+  body[data-style="business"][data-theme="dark"]{
+    --bg:#141a21; --card:#1e2730; --card2:#25303c; --card3:#212b35;
+    --line:#33404d; --line2:#46586c;
+    --tx:#d9e2ea; --tx2:#9fb0bf; --tx3:#6f8496;
+    --pink:#5b9fd6; --pink2:#3b82c4; --pink3:#2c4a66;
+    --deep:#7ab8e8; --amber:#d9b45a;
+    --grad:linear-gradient(135deg,#3b82c4,#245f99);
+    --logo:#dbe7f0; --header-bg:rgba(20,26,33,.92); --dot:rgba(91,159,214,.10);
+    --shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  /* ===== 风格：简约型 ===== */
+  body[data-style="minimal"]{
+    --bg:#fafafa; --card:#fff; --card2:#f0f0f0; --card3:#f6f6f6;
+    --line:#e5e5e5; --line2:#d2d2d2;
+    --tx:#333; --tx2:#666; --tx3:#999;
+    --pink:#555; --pink2:#333; --pink3:#ccc;
+    --deep:#111; --amber:#7a7a2a;
+    --grad:linear-gradient(135deg,#555,#333);
+    --logo:#222; --header-bg:rgba(250,250,250,.92); --dot:transparent;
+    --r:8px; --shadow:0 2px 10px rgba(0,0,0,.08);
+  }
+  body[data-style="minimal"][data-theme="dark"]{
+    --bg:#181818; --card:#232323; --card2:#2e2e2e; --card3:#292929;
+    --line:#3a3a3a; --line2:#4d4d4d;
+    --tx:#e0e0e0; --tx2:#a8a8a8; --tx3:#777;
+    --pink:#999; --pink2:#ccc; --pink3:#555;
+    --deep:#fff; --amber:#c8b64a;
+    --grad:linear-gradient(135deg,#666,#444);
+    --logo:#f0f0f0; --header-bg:rgba(24,24,24,.92); --dot:transparent;
+    --shadow:0 2px 10px rgba(0,0,0,.45);
+  }
+  /* 商务/简约去手账装饰 */
+  body[data-style="business"] .grid>.card, body[data-style="minimal"] .grid>.card,
+  body[data-style="wechat"] .grid>.card, body[data-style="feishu"] .grid>.card, body[data-style="solid"] .grid>.card{transform:none}
+  body[data-style="business"] .grid>.card::before, body[data-style="minimal"] .grid>.card::before,
+  body[data-style="wechat"] .grid>.card::before, body[data-style="feishu"] .grid>.card::before, body[data-style="solid"] .grid>.card::before{display:none}
+  body[data-style="business"] .hero, body[data-style="minimal"] .hero,
+  body[data-style="wechat"] .hero, body[data-style="feishu"] .hero, body[data-style="solid"] .hero{transform:none;border-style:solid}
+  body[data-style="business"] .hero::before, body[data-style="minimal"] .hero::before,
+  body[data-style="business"] .hero::after, body[data-style="minimal"] .hero::after,
+  body[data-style="wechat"] .hero::before, body[data-style="feishu"] .hero::before, body[data-style="solid"] .hero::before,
+  body[data-style="wechat"] .hero::after, body[data-style="feishu"] .hero::after, body[data-style="solid"] .hero::after{display:none}
+  body[data-style="business"] header, body[data-style="minimal"] header,
+  body[data-style="wechat"] header, body[data-style="feishu"] header, body[data-style="solid"] header{border-bottom-style:solid}
+  body[data-style="business"] h2.sec::after, body[data-style="minimal"] h2.sec::after,
+  body[data-style="business"] h2.sec .bar, body[data-style="minimal"] h2.sec .bar,
+  body[data-style="wechat"] h2.sec::after, body[data-style="feishu"] h2.sec::after, body[data-style="solid"] h2.sec::after,
+  body[data-style="wechat"] h2.sec .bar, body[data-style="feishu"] h2.sec .bar, body[data-style="solid"] h2.sec .bar{display:none}
+  body[data-style="business"] .trend-row, body[data-style="minimal"] .trend-row,
+  body[data-style="wechat"] .trend-row, body[data-style="feishu"] .trend-row, body[data-style="solid"] .trend-row{border-bottom-style:solid}
+  body[data-style="business"] .tab, body[data-style="minimal"] .tab,
+  body[data-style="wechat"] .tab, body[data-style="feishu"] .tab, body[data-style="solid"] .tab{border-radius:8px}
+  body[data-style="minimal"] .btn, body[data-style="minimal"] .fchip.active, body[data-style="minimal"] .tab.active{border-radius:4px}
+  /* ===== 风格：微信型 ===== */
+  body[data-style="wechat"]{
+    --bg:#f7f7f7; --card:#fff; --card2:#f0f6f2; --card3:#fafafa;
+    --line:#e5e5e5; --line2:#d4d4d4;
+    --tx:#333; --tx2:#666; --tx3:#999;
+    --pink:#07c160; --pink2:#06ad56; --pink3:#a8e6c3;
+    --deep:#06ad56; --amber:#b08a1e;
+    --grad:linear-gradient(135deg,#07c160,#06ad56);
+    --logo:#1a1a1a; --header-bg:rgba(247,247,247,.92); --dot:transparent;
+    --r:12px; --shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  body[data-style="wechat"][data-theme="dark"]{
+    --bg:#111; --card:#1c1c1c; --card2:#232323; --card3:#202020;
+    --line:#2e2e2e; --line2:#3f3f3f;
+    --tx:#e5e5e5; --tx2:#a0a0a0; --tx3:#6f6f6f;
+    --pink:#07c160; --pink2:#06ad56; --pink3:#1f5c3d;
+    --deep:#2fd081; --amber:#c8b64a;
+    --grad:linear-gradient(135deg,#07c160,#06ad56);
+    --logo:#f0f0f0; --header-bg:rgba(17,17,17,.92); --dot:transparent;
+    --shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  /* ===== 风格：飞书型 ===== */
+  body[data-style="feishu"]{
+    --bg:#f5f7fa; --card:#fff; --card2:#eef1f8; --card3:#f8f9fc;
+    --line:#dfe4ee; --line2:#c6cfdf;
+    --tx:#2b3a52; --tx2:#5d6b85; --tx3:#93a0b8;
+    --pink:#3370ff; --pink2:#1f5ce8; --pink3:#a9c4ff;
+    --deep:#1f5ce8; --amber:#b08a1e;
+    --grad:linear-gradient(135deg,#3370ff,#1f5ce8);
+    --logo:#1d2f4f; --header-bg:rgba(245,247,250,.92); --dot:transparent;
+    --r:8px; --shadow:0 2px 10px rgba(45,70,120,.10);
+  }
+  body[data-style="feishu"][data-theme="dark"]{
+    --bg:#141a26; --card:#1d2536; --card2:#242e44; --card3:#202839;
+    --line:#2f3a52; --line2:#41506e;
+    --tx:#dbe3f2; --tx2:#9fadc8; --tx3:#6c7b99;
+    --pink:#4a82ff; --pink2:#3370ff; --pink3:#27437a;
+    --deep:#7ba4ff; --amber:#c8b64a;
+    --grad:linear-gradient(135deg,#4a82ff,#1f5ce8);
+    --logo:#e6ecf8; --header-bg:rgba(20,26,38,.92); --dot:transparent;
+    --shadow:0 2px 10px rgba(0,0,0,.4);
+  }
+  /* ===== 风格：纯色型（配合 data-accent 选色） ===== */
+  body[data-style="solid"]{
+    --bg:#fafafa; --card:#fff; --card2:#f3f3f3; --card3:#f6f6f6;
+    --line:#e6e6e6; --line2:#d8d8d8;
+    --tx:#333; --tx2:#666; --tx3:#999;
+    --pink:var(--accent); --pink2:var(--accent2); --pink3:var(--accent3);
+    --deep:var(--accent2); --amber:var(--accent2);
+    --grad:linear-gradient(135deg,var(--accent),var(--accent2));
+    --logo:#222; --header-bg:rgba(250,250,250,.92); --dot:transparent;
+    --r:10px; --shadow:0 3px 12px rgba(0,0,0,.08);
+  }
+  body[data-style="solid"][data-theme="dark"]{
+    --bg:#191919; --card:#242424; --card2:#2e2e2e; --card3:#292929;
+    --line:#3a3a3a; --line2:#4d4d4d;
+    --tx:#e6e6e6; --tx2:#aaa; --tx3:#777;
+    --logo:#f0f0f0; --header-bg:rgba(25,25,25,.92); --dot:transparent;
+    --shadow:0 3px 12px rgba(0,0,0,.4);
+  }
+  body[data-accent="pink"]{--accent:#ff5c8a; --accent2:#e0406b; --accent3:#ffb3c6}
+  body[data-accent="orange"]{--accent:#ff8c42; --accent2:#f26b1d; --accent3:#ffc9a3}
+  body[data-accent="yellow"]{--accent:#f0b429; --accent2:#d99a1b; --accent3:#ffe9a8}
+  body[data-accent="green"]{--accent:#2fb380; --accent2:#1e9e6a; --accent3:#b5e8d2}
+  body[data-accent="blue"]{--accent:#3b82c4; --accent2:#1f6fb2; --accent3:#9cc3e4}
+  body[data-accent="purple"]{--accent:#8b5cf6; --accent2:#6d3fd4; --accent3:#cfc3f7}
+  body[data-accent="cyan"]{--accent:#12b5c9; --accent2:#0a9db0; --accent3:#b0e9f0}
+  /* 深色下 chip/badge 微调 */
+  body[data-theme="dark"] .chip.red{background:rgba(224,64,107,.15)}
+  body[data-theme="dark"] .chip.cyan{background:rgba(90,125,158,.18)}
+  body[data-theme="dark"] .chip.yellow{background:rgba(176,138,30,.15)}
+  body[data-theme="dark"] .chip.green{background:rgba(62,156,125,.15)}
+  body[data-theme="dark"] .badge-live.on{background:rgba(62,156,125,.15)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--tx);font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif;font-size:15px;line-height:1.8;font-weight:600}
+  body{background-image:radial-gradient(var(--dot) 1.6px, transparent 1.6px);background-size:24px 24px}
+  ::selection{background:rgba(255,179,198,.55)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:var(--pink3);border-radius:99px;border:2px solid var(--bg)}
+  ::-webkit-scrollbar-track{background:transparent}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+  header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:2px dashed var(--line2)}
+  .head-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-size:23px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:9px;color:var(--logo);font-family:var(--hand)}
+  .logo .dot{width:13px;height:13px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px rgba(255,107,157,.7);transform:rotate(-8deg)}
+  .logo small{font-weight:500;color:var(--tx3);font-size:12px}
+  .date-line{margin-left:auto;color:var(--tx2);font-size:13.5px;display:flex;align-items:center;gap:10px}
+  .date-line b{color:var(--deep);font-weight:700}
+  .theme-ctl select{font-size:12px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--line2);background:var(--card);color:var(--tx2);font-family:inherit;cursor:pointer;outline:none}
+  .theme-ctl select:hover{border-color:var(--pink2)}
+  .badge-live{font-size:11.5px;padding:3px 12px;border-radius:99px;border:1.5px solid var(--line2);color:var(--tx2);background:var(--card)}
+  .badge-live.on{color:#3e9c7d;border-color:#b8e8d2;background:#f0fbf5}
+
+  nav.tabs{display:flex;gap:6px;padding:0 20px;max-width:1180px;margin:0 auto;overflow-x:auto}
+  .tab{padding:8px 20px;font-size:14px;color:var(--tx2);cursor:pointer;border-radius:999px;white-space:nowrap;user-select:none;transition:.18s;border:2px solid transparent}
+  .tab:hover{color:var(--pink2);background:#fff}
+  .tab.active{color:#fff;background:var(--grad);border-color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(255,107,157,.4)}
+
+  section.page{display:none;padding-top:26px}
+  section.page.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h2.sec{font-size:20px;font-weight:800;margin:26px 0 14px;display:flex;align-items:center;gap:10px;color:var(--logo);font-family:var(--hand);letter-spacing:.5px}
+  h2.sec::after{content:'';flex:0 0 auto;width:58px;height:10px;border-radius:99px;background:rgba(255,214,10,.45);transform:rotate(-2deg)}
+  h2.sec .bar{width:26px;height:14px;border-radius:4px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 7px,rgba(255,143,171,.75) 7px 14px);transform:rotate(-6deg);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  h2.sec:first-child{margin-top:0}
+  .sub{color:var(--tx3);font-size:12.5px;margin-top:2px;font-weight:400}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+
+  .card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:18px 18px;box-shadow:var(--shadow);position:relative;transition:.18s}
+  .grid>.card:nth-child(odd){transform:rotate(-.5deg)}
+  .grid>.card:nth-child(even){transform:rotate(.5deg)}
+  .grid>.card:hover{transform:rotate(0deg) translateY(-2px);border-color:var(--line2);box-shadow:0 10px 24px rgba(255,143,171,.28)}
+  .grid>.card::before{content:'';position:absolute;top:-9px;left:18px;width:66px;height:20px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.65) 0 8px,rgba(255,179,198,.85) 8px 16px);border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.07);transform:rotate(-3deg)}
+  .grid>.card:nth-child(even)::before{left:auto;right:18px;transform:rotate(3deg)}
+  .card .t{font-weight:800;font-size:17px;margin-bottom:5px;color:var(--logo);font-family:var(--hand);letter-spacing:.3px}
+  .card .d{color:var(--tx2);font-size:14px}
+  .card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:11.5px;padding:2px 12px;border-radius:99px;background:var(--card);color:var(--tx2);border:1.5px solid var(--line2)}
+  .chip.red{color:#e0406b;border-color:#ff9db8;background:#fff0f5}
+  .chip.cyan{color:#5a7d9e;border-color:#bcd7f5;background:#f2f8ff}
+  .chip.yellow{color:var(--amber);border-color:#ffe29a;background:#fffbe8}
+  .chip.green{color:#3e9c7d;border-color:#b8e8d2;background:#f0fbf5}
+
+  .hero{background:var(--card);border:2px dashed var(--line2);border-radius:22px;padding:26px 26px 22px;margin-bottom:22px;box-shadow:var(--shadow);position:relative;transform:rotate(-.4deg)}
+  .hero::before{content:'';position:absolute;top:-11px;left:28px;width:76px;height:22px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 9px,rgba(255,179,198,.8) 9px 18px);border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.08);transform:rotate(-2deg)}
+  .hero::after{content:'📌';position:absolute;top:-14px;right:26px;font-size:26px;transform:rotate(14deg)}
+  .hero h1{font-size:30px;font-weight:800;margin-bottom:8px;color:var(--logo);font-family:var(--hand);letter-spacing:1px}
+  .hero .yi{display:inline-block;margin-top:8px;font-size:15px;color:var(--deep);background:rgba(255,77,109,.06);border:3px double var(--deep);border-radius:10px;padding:5px 16px;transform:rotate(-2deg);font-family:var(--hand);letter-spacing:1px;font-weight:700}
+  .hero .quote{margin-top:12px;color:var(--tx2);font-size:16px;font-family:var(--hand);font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;font-size:13px;font-weight:700;border-radius:999px;padding:9px 18px;transition:.15s;color:#fff;background:var(--grad);box-shadow:0 4px 12px rgba(255,107,157,.35);border:2px solid #fff;font-family:inherit;text-decoration:none}
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn.primary{background:var(--grad)}
+  .btn.ghost{background:#fff;border:2px solid var(--line2);color:#d96a8e;box-shadow:none}
+  .btn.ghost:hover{color:var(--deep);border-color:var(--pink2);background:#fff7fa}
+  .btn.sm{padding:5px 12px;font-size:12px;border-radius:999px}
+  .btn:disabled{opacity:.5;cursor:not-allowed;filter:none;transform:none}
+
+  /* trend */
+  .trend-row{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:2px dashed var(--line)}
+  .trend-row:last-child{border-bottom:none}
+  .rank{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:800;font-size:13px;background:#fff;border:2px solid var(--line2);color:var(--tx2)}
+  .rank.top3{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 3px 8px rgba(255,107,157,.4)}
+  .trend-main{flex:1;min-width:0}
+  .trend-title{font-size:14.5px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trend-hot{font-size:12px;color:var(--tx3);margin-top:1px}
+  .trend-ops{display:flex;gap:8px;flex:none}
+
+  /* form */
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;color:var(--tx2);margin-bottom:6px;font-weight:700}
+  .field input,.field select,.field textarea{width:100%;background:var(--card3);border:2px solid var(--line);border-radius:12px;color:var(--tx);padding:10px 13px;font-size:14px;font-family:inherit;outline:none;transition:.15s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(255,143,171,.18)}
+  .field input::placeholder,.field textarea::placeholder{color:var(--tx3)}
+  .field textarea{resize:vertical;min-height:70px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* script output */
+  .out-title{margin-top:8px;margin-bottom:8px}
+  .title-item{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--card3);border:1.5px solid var(--line);border-left:5px solid var(--pink2);border-radius:12px;margin-bottom:8px;font-size:13.5px}
+  .title-item .num{color:var(--deep);font-weight:800;flex:none;font-family:var(--hand)}
+  .title-item .txt{flex:1}
+  table.shot{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin-top:8px;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+  table.shot th{background:var(--card2);color:var(--tx2);font-weight:700;text-align:left;padding:9px 11px;border-bottom:2px solid var(--line);border-right:1.5px solid var(--line);font-size:12px;white-space:nowrap}
+  table.shot th:last-child{border-right:none}
+  table.shot td{padding:9px 11px;border-bottom:1.5px solid var(--line);border-right:1.5px solid var(--line);vertical-align:top;color:var(--tx2)}
+  table.shot td:last-child{border-right:none}
+  table.shot tr:last-child td{border-bottom:none}
+  table.shot td b{color:var(--deep);font-weight:700}
+  .script-wrap{background:var(--card3);border:2px solid var(--line);border-radius:14px;padding:14px 20px 20px;white-space:pre-wrap;font-size:14px;line-height:31px;margin-top:8px;color:var(--tx);background-image:repeating-linear-gradient(transparent,transparent 30px,rgba(255,143,171,.22) 30px,rgba(255,143,171,.22) 31px);background-position:0 9px}
+  .aud-box{background:var(--card2);border:1.5px dashed var(--line2);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--tx2);line-height:1.8;margin-bottom:14px}
+
+  /* vault */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .toolbar input[type=search]{flex:1;min-width:200px;background:#fff;border:2px solid var(--line);border-radius:999px;color:var(--tx);padding:9px 16px;font-size:13.5px;outline:none}
+  .toolbar input[type=search]:focus{border-color:var(--pink2)}
+  .fchip{padding:7px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--tx2);font-size:13px;cursor:pointer;transition:.15s;font-family:inherit}
+  .fchip:hover{color:var(--pink2)}
+  .fchip.active{background:var(--grad);color:#fff;border-color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(255,107,157,.35)}
+  .vault-card .d{white-space:pre-wrap;max-height:150px;overflow:auto}
+  .vault-foot{display:flex;gap:8px;margin-top:12px;align-items:center}
+  .vault-foot .time{font-size:11.5px;color:var(--tx3);margin-right:auto}
+
+  .empty{text-align:center;color:var(--tx3);padding:50px 0;font-size:14px}
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--grad);color:#fff;padding:11px 24px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(255,107,157,.45);border:2px solid #fff}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal{position:fixed;inset:0;background:rgba(107,78,78,.4);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+  .modal.show{display:flex}
+  .modal-box{background:var(--card);border:2px solid var(--line);border-radius:22px;width:100%;max-width:520px;padding:24px;max-height:86vh;overflow:auto;box-shadow:var(--shadow)}
+  .modal-box h3{margin-bottom:16px;font-size:19px;color:#7a4a4a;font-family:var(--hand);font-weight:800}
+  .modal-ops{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+  .stat-line{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .stat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 20px;font-size:12.5px;color:var(--tx2);box-shadow:var(--shadow)}
+  .stat b{font-size:20px;color:var(--deep);display:block;font-family:var(--hand);font-weight:800}
+  .state-badge{font-size:11.5px;padding:3px 12px;border-radius:99px;border:1.5px solid var(--line2);color:var(--tx2);background:#fff}
+  .state-badge.ok{color:#3e9c7d;border-color:#b8e8d2;background:#f0fbf5}
+  .state-badge.off{color:var(--amber);border-color:#ffe29a;background:#fffbe8}
+  .trend-list{background:var(--card);border:2px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  @media (max-width:640px){
+    .row2{grid-template-columns:1fr}
+    .date-line{width:100%;margin-left:0}
+    .trend-ops .btn span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="logo"><span class="dot"></span>编导灵感工作台 <small>编导专用 · 每日手账</small></div>
+    <div class="date-line">
+      <span id="dateText"></span>
+      <span id="creditBadge" class="badge-live" title="每日赠送 30 积分，生成口播稿每次消耗 2">💎 <b id="creditNum">30</b> 积分</span>
+      <span id="dataState" class="badge-live">本地模式</span>
+      <span class="theme-ctl" title="界面风格">
+        <select id="styleSel"><option value="cute">可爱型</option><option value="business">商务型</option><option value="minimal">简约型</option><option value="wechat">微信型</option><option value="feishu">飞书型</option><option value="solid">纯色型</option></select>
+      </span>
+      <span class="theme-ctl" id="accentCtl" title="纯色主色" style="display:none">
+        <select id="accentSel"><option value="pink">珊瑚粉</option><option value="orange">蜜桃橙</option><option value="yellow">柠檬黄</option><option value="green">薄荷绿</option><option value="blue">天空蓝</option><option value="purple">薰衣草紫</option><option value="cyan">青碧色</option></select>
+      </span>
+      <span class="theme-ctl" title="明暗外观">
+        <select id="themeSel"><option value="light">浅色</option><option value="dark">深色</option><option value="system">跟随系统</option></select>
+      </span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <div class="tab active" data-tab="daily">今日灵感</div>
+    <div class="tab" data-tab="trend">热梗雷达</div>
+    <div class="tab" data-tab="game">游戏热梗</div>
+    <div class="tab" data-tab="abstract">抽象热梗</div>
+    <div class="tab" data-tab="bgm">热门BGM</div>
+    <div class="tab" data-tab="check">敏感词筛查</div>
+    <div class="tab" data-tab="script">脚本工坊</div>
+    <div class="tab" data-tab="vault">灵感库</div>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 今日灵感 ============ -->
+  <section class="page active" id="page-daily">
+    <div class="hero">
+      <h1 id="greet">编导，今天也要写出爆款。</h1>
+      <span class="yi" id="todayYi"></span>
+      <div class="quote" id="todayQuote"></div>
+    </div>
+
+    <h2 class="sec"><span class="bar"></span>今日选题角度 <span class="sub">游戏广告可用梗选题，点卡片可直接去写脚本</span></h2>
+    <div class="grid g2" id="dailyIdeas"></div>
+
+    <h2 class="sec"><span class="bar"></span>灵感卡片 <span class="sub">每日轮换，值得反复琢磨的爆款思路</span></h2>
+    <div class="grid g3" id="dailyCards"></div>
+
+    <h2 class="sec"><span class="bar"></span>今日热梗速览 <span class="sub">最新游戏/抽象热梗速览，🔗 直达原帖，完整榜在「热梗雷达」</span></h2>
+    <div class="card" id="miniTrends"></div>
+  </section>
+
+  <!-- ============ 热梗雷达 ============ -->
+  <section class="page" id="page-trend">
+    <h2 class="sec"><span class="bar"></span>游戏梗雷达 <span class="sub">游戏广告可用梗总览：口播句式 / 抽象梗 / 创意模板，全部来自抖音 / 小红书 / B站 原素材，每日定时更新</span></h2>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn primary" id="btnRefresh">⟳ 刷新梗库</button>
+      <span class="state-badge off" id="trendState">等待同步</span>
+      <span style="font-size:12px;color:var(--tx3)" id="trendTime"></span>
+      <button class="btn ghost" id="btnDouyinSearch" style="margin-left:auto">🔍 抖音搜「游戏广告梗」</button>
+    </div>
+    <div class="grid" style="grid-template-columns:2fr 1fr;align-items:start">
+      <div>
+        <div class="trend-list" id="trendList"></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="t">手动收录梗</div>
+          <div class="d" style="margin-bottom:12px">刷到游戏广告好梗、口播句式、同行素材，随手记下来。</div>
+          <div class="field"><input id="memeTitle" placeholder="梗 / 口播句式 / 广告文案，例如：omg你吓到我了"></div>
+          <div class="field"><input id="memeTag" placeholder="标签（可留空），例如：仙侠/口播"></div>
+          <button class="btn primary" id="btnAddMeme" style="width:100%;justify-content:center">＋ 存进灵感库</button>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="t">用法提示</div>
+          <div class="d" style="font-size:13px;line-height:2">
+            · 点「🔗」= 跳转抖音/B站/小红书原帖<br>
+            · 点「📋」= 复制原链接<br>
+            · 点「💡选题」= 变成一条拍摄角度<br>
+            · 点「⭐收藏」= 存入灵感库
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 游戏热梗 ============ -->
+  <section class="page" id="page-game">
+    <h2 class="sec"><span class="bar"></span>游戏广告可用梗 <span class="sub">口播句式 / 抽象梗 / 创意模板，直接套进你的游戏广告；素材来自抖音 / 小红书 / B站 原帖，拒绝资讯搬运</span></h2>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+      <span class="state-badge ok" id="gameState">今日已更新</span>
+      <span style="font-size:12px;color:var(--tx3)" id="gameTime"></span>
+      <span style="font-size:12px;color:var(--tx3);margin-left:auto">来源：抖音 / 小红书 / B站 原素材，每天定时抓取更新</span>
+    </div>
+    <div class="toolbar" style="margin-bottom:16px">
+      <span class="fchip active" data-gf="fresh">仅看本月新梗</span>
+      <span class="fchip" data-gf="all">全部</span>
+      <span class="fchip" data-gf="talk">口播句式</span>
+      <span class="fchip" data-gf="voice">配音梗</span>
+      <span class="fchip" data-gf="tpl">创意模板</span>
+    </div>
+    <div class="grid" id="gameList"></div>
+    <div class="card" style="margin-top:16px">
+      <div class="t">怎么用这批梗</div>
+      <div class="d" style="font-size:13px;line-height:2">
+        · 每条都是游戏广告圈真实在用的素材：口播句式可直接配音，抽象梗可做字幕/标题/二创<br>
+        · 用梗前先到原帖看语境和热评，理解玩法再套用，别硬蹭<br>
+        · 原链接一律指向抖音 / 小红书 / B站 原帖，点「🔗」直达、点「📋」复制
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 抽象热梗 ============ -->
+  <section class="page" id="page-abstract">
+    <h2 class="sec"><span class="bar"></span>抽象热梗 <span class="sub">只收 2026 年新出抽象梗/发疯文学/句式梗，每条标注出现时间；旧梗自动排除</span></h2>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+      <span class="state-badge ok" id="absState">今日已更新</span>
+      <span style="font-size:12px;color:var(--tx3)" id="absTime"></span>
+      <span style="font-size:12px;color:var(--tx3);margin-left:auto">来源：抖音/B站/微博/知乎热梗库，参考小红书博主整理风格</span>
+    </div>
+    <div class="toolbar" style="margin-bottom:16px">
+      <span class="fchip active" data-af="fresh">仅看 2026-07/08 新梗</span>
+      <span class="fchip" data-af="all">全部 2026 新梗</span>
+    </div>
+    <div class="grid g2" id="absList"></div>
+  </section>
+
+  <!-- ============ 热门BGM ============ -->
+  <section class="page" id="page-bgm">
+    <h2 class="sec"><span class="bar"></span>热门 BGM <span class="sub">2026 年抖音热歌/卡点神曲/抽象梗BGM，每条标注热度时间与适用场景；抽象梗BGM 可套梗创意剪辑，不只是当配乐</span></h2>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+      <span class="state-badge ok" id="bgmState">今日已更新</span>
+      <span style="font-size:12px;color:var(--tx3)" id="bgmTime"></span>
+      <span style="font-size:12px;color:var(--tx3);margin-left:auto">来源：抖音热歌榜/酷狗/KKBOX/YouTube 热歌合集</span>
+    </div>
+    <div class="toolbar" style="margin-bottom:16px">
+      <span class="fchip active" data-bf="all">全部</span>
+      <span class="fchip" data-bf="情感向">情感向</span>
+      <span class="fchip" data-bf="卡点">卡点/洗脑</span>
+      <span class="fchip" data-bf="治愈">治愈</span>
+      <span class="fchip" data-bf="甜蜜">甜蜜</span>
+      <span class="fchip" data-bf="抽象梗">抽象梗BGM</span>
+    </div>
+    <div class="grid g2" id="bgmList"></div>
+  </section>
+
+  <!-- ============ 敏感词筛查 ============ -->
+  <section class="page" id="page-check">
+    <h2 class="sec"><span class="bar"></span>信息流广告敏感词筛查 <span class="sub">把脚本/标题/口播稿贴进来，自动匹配广告法违禁词与平台红线</span></h2>
+    <div class="grid" style="grid-template-columns:1.4fr 1fr;align-items:start">
+      <div class="card">
+        <div class="t">待检测文案</div>
+        <div class="field" style="margin-top:10px"><textarea id="checkText" style="min-height:240px" placeholder="粘贴脚本 / 标题 / 口播稿 / 落地页文案…"></textarea></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" id="btnCheck">🔍 开始筛查</button>
+          <button class="btn ghost" id="btnCheckClear">清空</button>
+          <button class="btn ghost" id="btnCheckSample">载入示例脚本</button>
+        </div>
+        <div class="d" style="margin-top:12px;font-size:12px;color:var(--tx3)">内置词库按《广告法》违禁词与主流平台审核红线整理，仅供参考；正式投放前请以平台最新规则为准。</div>
+      </div>
+      <div>
+        <div class="card" id="checkResult" style="display:none">
+          <div class="t" id="checkSummary"></div>
+          <div id="checkList" style="margin-top:10px"></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="t">风险等级说明</div>
+          <div class="d" style="font-size:13px;line-height:2.2">
+            <span class="chip red">红 · 必删</span> 广告法明令禁止 / 平台红线<br>
+            <span class="chip yellow">橙 · 慎用</span> 夸大诱导，易被限流驳回<br>
+            <span class="chip green">绿 · 提示</span> 建议替换的更稳妥说法
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 脚本工坊 ============ -->
+  <section class="page" id="page-script">
+    <div class="grid" style="grid-template-columns:1fr 1.6fr;align-items:start">
+      <div class="card">
+        <div class="t" style="font-size:16px">脚本生成器</div>
+        <div class="d" style="margin-bottom:16px">填游戏名 → 发我确认类型 → 生成 <b>3 个版本</b>原生口播稿（活人感 · 无广告腔 · 短句分行）</div>
+        <div class="field"><label>游戏名</label><input id="sProduct" placeholder="例如：超自然行动组 / 三角洲行动"></div>
+        <button class="btn ghost" id="btnSearchGame" style="width:100%;justify-content:center;margin-bottom:10px">🔎 查游戏信息（我帮你确认类型，不用自己搜）</button>
+        <div class="row2">
+          <div class="field"><label>游戏类型</label>
+            <select id="sCat">
+              <option>MMO</option><option>动作冒险</option><option>传奇国战</option><option>搜打撤</option>
+              <option>仙侠修仙</option><option>卡牌放置</option><option>休闲小游戏</option><option>FPS射击</option>
+              <option>乙女女性向</option><option>MOBA</option><option>角色养成</option><option>策略战斗</option>
+              <option>回合制RPG</option><option>模拟经营</option><option>开放世界</option>
+            </select>
+          </div>
+          <div class="field"><label>口播稿字数</label>
+            <select id="sWords">
+              <option value="120">约 120 字</option>
+              <option value="180" selected>约 180 字</option>
+              <option value="240">约 240 字</option>
+              <option value="300">约 300 字</option>
+            </select>
+          </div>
+        </div>
+        <div class="aud-box" id="audPreview">🎯 类型受众分析：MMO — 20-35岁男为主，网游老玩家，重社交与长线养成，认口碑不认吹；爽点：多人同屏、公会战、自由交易；雷区：鬼服没人、无脑氪金。已根据此画像生成话术。</div>
+        <div class="field"><label>核心卖点（每行一条，最多 3 条，可留空用类型画像自动补）</label>
+          <textarea id="sPoints" placeholder="例如：&#10;离线挂机战力也涨&#10;大世界自由探索&#10;自由交易不逼氪"></textarea>
+        </div>
+        <div class="field"><label>目标人群（可留空，默认用类型画像）</label><input id="sAud" placeholder="例如：三角洲玩家 / 传奇老玩家"></div>
+        <button class="btn primary" id="btnGen" style="width:100%;justify-content:center;font-size:14px;padding:12px">⚡ 生成 3 个版本 <span style="opacity:.85">（消耗 2 积分）</span></button>
+        <div class="d" style="margin-top:10px;font-size:12.5px;color:var(--tx3)">每日赠送 30 积分 · 生成一次（3 个版本）扣 2 · 剩余 <b id="creditHint" style="color:var(--deep)">30</b> 积分（每天可写约 15 组）</div>
+        <button class="btn ghost" id="btnCheckScript" style="width:100%;justify-content:center;margin-top:10px">🚨 检测当前脚本敏感词</button>
+        <div class="d" style="margin-top:12px;font-size:12px;color:var(--tx3)">工作流：填好游戏名点「查游戏信息」→ 把复制的请求发我 → 我联网查好游戏类型和卖点、自动帮你定类型 → 你确认后我写稿（也可以自己在网站生成）。</div>
+      </div>
+
+      <div>
+        <div class="card" id="audBox" style="display:none;margin-bottom:14px">
+          <div class="t" style="font-size:15px">🎯 受众分析（已调用）</div>
+          <div class="d" id="audText" style="font-size:13px;line-height:1.9;margin-top:6px"></div>
+        </div>
+        <div class="card" id="scriptOut" style="display:none">
+          <div class="t" style="font-size:16px">生成结果 · 3 个版本任你选</div>
+          <div class="sub" style="margin-bottom:14px" id="outMeta"></div>
+
+          <div style="background:var(--card2);border:1.5px dashed var(--line2);border-radius:14px;padding:14px;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <b style="font-size:15px">版本一 · 原生安利</b>
+              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px">活人感 · 朋友式推荐 · 无广告腔</span>
+              <button class="btn ghost sm" data-copyver="1" style="margin-left:auto">📋 复制版本一</button>
+            </div>
+            <div class="script-wrap" id="outSpeech1" style="white-space:pre-wrap;font-size:14.5px;line-height:2"></div>
+          </div>
+
+          <div style="background:var(--card2);border:1.5px dashed var(--line2);border-radius:14px;padding:14px;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <b style="font-size:15px">版本二 · 抽象整活</b>
+              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px">热梗融合 · BGM卡点 · 反差搞笑</span>
+              <button class="btn ghost sm" data-copyver="2" style="margin-left:auto">📋 复制版本二</button>
+            </div>
+            <div class="script-wrap" id="outSpeech2" style="white-space:pre-wrap;font-size:14.5px;line-height:2"></div>
+          </div>
+
+          <div style="background:var(--card2);border:1.5px dashed var(--line2);border-radius:14px;padding:14px;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <b style="font-size:15px">版本三 · 干货攻略</b>
+              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px">教学向 · 有用信息 · 引导互动</span>
+              <button class="btn ghost sm" data-copyver="3" style="margin-left:auto">📋 复制版本三</button>
+            </div>
+            <div class="script-wrap" id="outSpeech3" style="white-space:pre-wrap;font-size:14.5px;line-height:2"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+            <button class="btn primary" id="btnSaveScript">💾 保存 3 个版本到灵感库</button>
+            <button class="btn ghost" id="btnCopyAll">📋 复制全部</button>
+            <button class="btn ghost" id="btnScriptSample" style="margin-left:auto">📖 看示例格式</button>
+          </div>
+        </div>
+        <div class="card" id="scriptEmpty">
+          <div class="empty">选好游戏类型，填上卖点，点「生成 3 个版本」<br><span style="font-size:12px">原生口播稿：活人感 · 无广告腔 · 短句分行 · 无标题 · 无分镜 · 每次生成随机换梗</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 灵感库 ============ -->
+  <section class="page" id="page-vault">
+    <div class="stat-line" id="stats"></div>
+    <div class="toolbar">
+      <input type="search" id="vSearch" placeholder="搜索标题 / 内容 / 标签…">
+      <div id="vFilters" style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="fchip active" data-f="all">全部</span>
+        <span class="fchip" data-f="idea">灵感</span>
+        <span class="fchip" data-f="meme">热梗</span>
+        <span class="fchip" data-f="script">脚本</span>
+        <span class="fchip" data-f="note">笔记</span>
+      </div>
+      <button class="btn ghost sm" id="btnExport">导出 JSON</button>
+      <button class="btn ghost sm" id="btnAddNote">＋ 记一条</button>
+    </div>
+    <div class="card" id="syncBox" style="margin-bottom:16px">
+      <div class="t" style="font-size:15px">☁️ 多人协同（云同步）</div>
+      <div class="d" style="margin-bottom:10px">把灵感库 / 热梗 / 脚本同步到云端，团队共用一个链接协同：<b>第一次点「上传」创建云端空间</b>，把生成的链接发给队友；队友打开链接点「拉取」拿数据，改动后点「上传」推送。数据存于公共存储服务，勿放机密。</div>
+      <div class="field" style="margin-bottom:8px"><input id="syncUrl" placeholder="云端链接（留空则上传时自动新建）"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn primary sm" id="btnSyncPush">⬆️ 上传到云端</button>
+        <button class="btn ghost sm" id="btnSyncPull">⬇️ 从云端拉取</button>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tx2);cursor:pointer">
+          <input type="checkbox" id="syncAuto"> 自动拉取（每 60 秒）
+        </label>
+        <span class="d" id="syncState" style="margin-left:auto;font-size:12px"></span>
+      </div>
+    </div>
+    <div class="grid g3" id="vaultList"></div>
+    <div class="empty" id="vaultEmpty" style="display:none">还没有内容。去「热梗雷达」收藏几条，或点右上角「＋ 记一条」。</div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="mTitle">编辑</h3>
+    <div class="field"><label>标题</label><input id="mName"></div>
+    <div class="field"><label>类型</label>
+      <select id="mType"><option value="idea">灵感</option><option value="meme">热梗</option><option value="script">脚本</option><option value="note">笔记</option></select>
+    </div>
+    <div class="field"><label>内容</label><textarea id="mBody" style="min-height:130px"></textarea></div>
+    <div class="field"><label>标签（逗号分隔）</label><input id="mTags" placeholder="口播, 带货, 剧情"></div>
+    <div class="modal-ops">
+      <button class="btn ghost" id="mCancel">取消</button>
+      <button class="btn primary" id="mSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ 工具 ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS_KEY = 'ou_vault_v1', LS_TREND = 'ou_trend_cache_v1';
+let toastTimer = null;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 1800); }
+async function copyText(txt){ try{ await navigator.clipboard.writeText(txt); toast('已复制'); }catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('已复制'); } }
+function seedOf(s){ let h = 0; for(let i=0;i<s.length;i++){ h = (h*31 + s.charCodeAt(i)) >>> 0; } return h; }
+function pickN(arr, n, seed){
+  const a = arr.slice();
+  let s = seed >>> 0;
+  for(let i=a.length-1;i>0;i--){ s = (s*1103515245+12345)>>>0; const j = s % (i+1); [a[i],a[j]] = [a[j],a[i]]; }
+  return a.slice(0, n);
+}
+function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const WEEK = ['日','一','二','三','四','五','六'];
+function fmtDate(d){ return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()]; }
+function timeAgo(ts){ if(!ts) return ''; const m = Math.floor((Date.now()-ts)/60000); if(m<1) return '刚刚'; if(m<60) return m+'分钟前'; const h = Math.floor(m/60); if(h<24) return h+'小时前'; return Math.floor(h/24)+'天前'; }
+
+/* ============ 数据 ============ */
+let vault = []; let trendCache = null; let customMemes = [];
+
+function loadStore(){
+  try{ vault = JSON.parse(localStorage.getItem(LS_KEY)) || []; }catch(e){ vault = []; }
+  try{ trendCache = JSON.parse(localStorage.getItem(LS_TREND)); }catch(e){ trendCache = null; }
+}
+function saveVault(){ localStorage.setItem(LS_KEY, JSON.stringify(vault)); }
+function saveTrendCache(){ if(trendCache) localStorage.setItem(LS_TREND, JSON.stringify(trendCache)); }
+function addItem(type, title, content, tags, source){
+  const it = { id: Date.now()+''+Math.floor(Math.random()*9999), type, title, content, tags: tags||[], source: source||'manual', createdAt: Date.now(), updatedAt: Date.now() };
+  vault.unshift(it); saveVault(); return it;
+}
+function removeItem(id){ vault = vault.filter(x=>x.id!==id); saveVault(); }
+
+/* ============ 积分系统（本地账本，每日赠送 30，可写 15 条口播稿） ============ */
+const LS_CREDIT = 'ou_credits_v2';
+let credits = 30;
+function loadCredits(){
+  let d = null; try{ d = JSON.parse(localStorage.getItem(LS_CREDIT)); }catch(e){}
+  if(!d || d.date !== todayStr()){ credits = 30; }
+  else { credits = (typeof d.bal==='number') ? d.bal : 10; }
+  saveCredits(); renderCredits();
+}
+function renderCredits(){
+  const cn = document.getElementById('creditNum'); if(cn) cn.textContent = credits;
+  const ch = document.getElementById('creditHint'); if(ch) ch.textContent = credits;
+}
+function saveCredits(){ try{ localStorage.setItem(LS_CREDIT, JSON.stringify({bal: credits, date: todayStr()})); }catch(e){} }
+function spendCredits(n){
+  if(credits < n){ toast('积分不足：本次需要 '+n+' 积分，明天 0 点自动恢复 30'); return false; }
+  credits -= n; saveCredits(); renderCredits(); return true;
+}
+
+/* ============ 离线示例热榜 ============ */
+const OFFLINE_TRENDS = [
+  { title:'「那咋了」万能回怼体刷屏，评论区成梗现场', hot:'讨论度飙升' },
+  { title:'主打一个「已老实」：年轻人反向摆烂文案', hot:'持续发酵' },
+  { title:'「XX刺客」再添新成员，网友集体破防', hot:'话题热议' },
+  { title:'短视频黄金 3 秒：到底怎么留住人', hot:'干货热议' },
+  { title:'素人改造前后对比，播放量一夜破百万', hot:'爆款案例' },
+  { title:'评论区置顶神回复，才是流量密码', hot:'玩法揭秘' },
+  { title:'「人间清醒」语录合集，转发收藏量惊人', hot:'情感共鸣' },
+  { title:'沉浸式开箱视频，为什么让人上瘾', hot:'内容趋势' }
+];
+
+/* ============ 热榜抓取 ============ */
+const API_SOURCES = [
+  { name:'抖音热榜(vvhan)', url:'https://api.vvhan.com/api/hotlist/douyinHot', parse: r => (r&&r.data||[]).map(x=>({title:x.title, hot:x.hot, url:x.url})) },
+  { name:'微博热榜(vvhan)', url:'https://api.vvhan.com/api/hotlist/wbHot', parse: r => (r&&r.data||[]).map(x=>({title:x.title, hot:x.hot, url:x.url})) },
+  { name:'百度热搜', url:'https://top.baidu.com/api/board?platform=wise&tab=realtime', parse: r => {
+      try{
+        const card = (r&&r.data&&r.data.cards||[]).find(c=>c.component==='tabTextList');
+        const arr = card ? JSON.parse(card.content||'[]') : [];
+        return arr.map(x=>({title:x.word||x.query||'', hot:x.hotScore?('热度 '+x.hotScore):''})).filter(x=>x.title);
+      }catch(e){ return []; }
+  } },
+  { name:'抖音热榜(52vmy)', url:'https://api.52vmy.cn/api/wl/hot/douyin', parse: r => (r&&r.data||[]).map(x=>({title:x.title, hot:x.hot})) }
+];
+async function fetchWithTimeout(url, ms){
+  const ctrl = new AbortController();
+  const t = setTimeout(()=>ctrl.abort(), ms);
+  try{
+    const res = await fetch(url, { signal: ctrl.signal });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.json();
+  } finally { clearTimeout(t); }
+}
+async function refreshTrends(manual){
+  renderTrends();
+  if(manual) toast('梗库已刷新（抖音/小红书/B站原素材由每日定时任务抓取更新）');
+  return true;
+}
+function currentTrends(){ return trendCache ? trendCache.list : OFFLINE_TRENDS.slice(); }
+
+function renderTrends(){
+  const el = $('#trendList');
+  const list = [
+    ...GAME_MEMES.map(m=>({ title:m.name, hot:('🕐 '+m.date+' · '+m.type+' · 游戏广告用：'+(m.usage||'').slice(0,56)), link:m.link, label:m.linkLabel })),
+    ...ABSTRACT_MEMES.map(m=>({ title:m.name, hot:('🕐 '+m.time+' · '+m.type), link:m.link, label:m.linkLabel }))
+  ];
+  $('#trendState').textContent = '梗库已同步';
+  $('#trendState').className = 'state-badge ok';
+  $('#trendTime').textContent = '抖音 / 小红书 / B站 原素材 · 每日定时更新';
+  $('#dataState').textContent = '游戏广告向';
+  $('#dataState').className = 'badge-live on';
+  if(!list.length){ el.innerHTML = '<div class="empty">暂无梗，等每日任务更新</div>'; return; }
+  el.innerHTML = list.map((t,i)=>`
+    <div class="trend-row">
+      <div class="rank ${i<3?'top3':''}">${i+1}</div>
+      <div class="trend-main">
+        <div class="trend-title" title="${esc(t.title)}">${esc(t.title)}</div>
+        <div class="trend-hot">${esc(t.hot||'')}</div>
+      </div>
+      <div class="trend-ops">
+        ${t.link?`<a class="btn ghost sm" href="${esc(t.link)}" target="_blank" rel="noopener" title="打开原帖">🔗</a><button class="btn ghost sm" data-copylink="${esc(t.link)}" title="复制链接">📋</button>`:''}
+        <button class="btn ghost sm" data-act="idea" data-title="${esc(t.title)}">💡<span> 选题</span></button>
+        <button class="btn ghost sm" data-act="copy" data-title="${esc(t.title)}">📋<span> 复制</span></button>
+      </div>
+    </div>`).join('');
+}
+function renderMini(){
+  const ym = new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
+  const memes = [
+    ...GAME_MEMES.filter(m=>m.date===ym).map(m=>({t:m.name, time:m.date, link:m.link, label:m.linkLabel})),
+    ...ABSTRACT_MEMES.filter(m=>m.mkey==='2026-08'||m.mkey==='2026-07').map(m=>({t:m.name, time:m.time, link:m.link, label:m.linkLabel}))
+  ].slice(0,5);
+  const list = memes.length ? memes : currentTrends().slice(0,5).map(t=>({t:t.title, time:'热榜'}));
+  $('#miniTrends').innerHTML = list.map((it,i)=>`
+    <div class="trend-row" style="padding:10px 6px">
+      <div class="rank ${i<3?'top3':''}">${i+1}</div>
+      <div class="trend-main"><div class="trend-title">${esc(it.t)}</div><div style="font-size:11px;color:var(--tx3)">${esc(it.time||'')}</div></div>
+      <div class="trend-ops">
+        ${it.link?`<a class="btn ghost sm" href="${esc(it.link)}" target="_blank" rel="noopener" title="打开原链接">🔗</a><button class="btn ghost sm" data-copylink="${esc(it.link)}" title="复制链接">📋</button>`:''}
+        <button class="btn ghost sm" data-act="copy" data-title="${esc(it.t)}">📝</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ============ 游戏热梗 ============ */
+/* 每日由 Cola 定时任务更新：只收游戏广告可用梗（口播句式/配音梗/创意模板），链接只给抖音/B站/小红书原帖，拒绝资讯站 */
+const GAME_MEMES = [
+  {
+    id:'g1', name:'「omg你吓到我了」', date:'2026-08', type:'口播句式',
+    source:'抖音/B站（原曲出自 papi酱 2026年7月 AI 单曲《生气了吗》副歌，全网爆红）',
+    origin:'papi酱 AI 单曲副歌「omg你吓到我了」2026年7月全网爆红，抖音/B站大量二创；游戏广告常用作角色被高能画面或爆率「吓到」时的夸张反应配音。',
+    usage:'角色/素材被高能画面、爆率、突袭「吓到」时喊「OMG你吓到我了！」，适合夸张反应开场或转场钩子，也能当爽点音效卡点。',
+    tags:['全品类','夸张反应','开场钩子'],
+    link:'https://www.bilibili.com/video/BV13FTJ68EzB/',
+    linkLabel:'B站·原曲纯享'
+  },
+  {
+    id:'g2', name:'「中国人会飞」（揽佬说唱）', date:'2026-08', type:'配音梗',
+    source:'抖音/B站（说唱歌手揽佬 SKAI ISYOURGOD《中国人能飞》2026 爆火）',
+    origin:'「中国人会飞」出自揽佬《中国人能飞》最出圈的一句，2026 年在抖音爆火并反向输出海外；游戏圈常配御剑飞行/渡劫升空画面。',
+    usage:'武侠/修仙/仙侠广告配角色御剑飞行、轻功、飞升画面，口播或字幕「中国人会飞！黄皮肤才对，讲中文才飞」；也可作开场 BGM。',
+    tags:['仙侠','武侠','飞行画面'],
+    link:'https://www.bilibili.com/video/BV1iKgv6HEgJ/',
+    linkLabel:'B站·原视频'
+  },
+  {
+    id:'g3', name:'「隔壁来了个正太」（正太扭腰）', date:'2026-08', type:'配音梗',
+    source:'抖音（原创标注 @wsn，2026年5-8月爆火；游戏《超自然行动组》官方买量素材已直接套用）',
+    origin:'2026年5-8月爆火的抖音舞蹈挑战梗：台词「听说隔壁班新转来了一个正太」+ 扭腰动作 + 《左边画个虫虫》BGM；已有游戏买量素材直接套用（超自然行动组「阿康扭腰」）。',
+    usage:'乙女/女性向/休闲小游戏广告：角色（正太/幼态）扭腰魔性卡点，台词「听说隔壁来了个正太，他靠扭腰吸引了很多妹子」；带#摸金就玩超自然#投放 tag。',
+    tags:['乙女','休闲','舞蹈挑战'],
+    link:'https://m.douyin.com/share/video/7666283725106201713',
+    linkLabel:'抖音·游戏广告实例'
+  },
+  {
+    id:'g4', name:'「左边画个虫虫右边画个龙龙」', date:'2026-08', type:'配音梗',
+    source:'抖音/B站（杨望舒 2019《左边画个虫虫》/《野狼disco》衍生，2026 因正太扭腰翻红成标配 BGM）',
+    origin:'2026 年因「正太扭腰」翻红成标配 BGM，台词「左边画个虫虫，右边画个龙龙，不要对我凶凶」；仙侠/武侠广告常用作画符、施法、御剑手势卡点。',
+    usage:'仙侠/武侠广告：画符/施法/御剑手势卡点配此 BGM；魔性洗脑，也适合整活二创结尾。',
+    tags:['仙侠','武侠','画符卡点'],
+    link:'https://www.bilibili.com/video/BV1iN4y1r7WW/',
+    linkLabel:'B站·原曲'
+  },
+  {
+    id:'g5', name:'「回眸一笑」', date:'2026-08', type:'创意模板',
+    source:'抖音（古风圈通用文案，出自《长恨歌》；古风游戏视频高频使用）',
+    origin:'「回眸一笑百媚生」古风通用文案梗，无单一爆款原帖；古风/仙侠/国风游戏广告高频使用，角色回眸 + 慢镜头 + 大字幕。',
+    usage:'古风/仙侠/女性向广告：角色回眸 + 慢镜 + 「回眸一笑百媚生」字幕，卡点变身；适合立绘展示、角色登场。',
+    tags:['古风','仙侠','角色登场'],
+    link:'https://www.douyin.com/video/7479088165504994619',
+    linkLabel:'抖音·古风游戏相关视频'
+  },
+  {
+    id:'g6', name:'「蜘蛛侠MJ」', date:'2026-08', type:'创意模板',
+    source:'抖音/B站（2026-08 抖音聊天输入「MJ」弹蜘蛛侠官方彩蛋，宣传电影《蜘蛛侠：崭新之日》；蜘蛛侠跳 MJ 舞步为长期梗）',
+    origin:'双线：A线 2026-08 抖音聊天输入「MJ」弹出蜘蛛侠官方彩蛋（电影宣传）；B线 蜘蛛侠角色跳迈克尔·杰克逊经典舞步（Beat It/抖肩舞）。',
+    usage:'动作/漫威类广告：角色（蜘蛛侠/紧身衣形象）跳 MJ 舞步整活；或广告开头「在抖音输入 MJ 有惊喜」式悬念彩蛋钩子。',
+    tags:['漫威','动作','整活'],
+    link:'https://www.douyin.com/video/7670002197161168174',
+    linkLabel:'抖音·官方彩蛋演示'
+  },
+  {
+    id:'g7', name:'「是兄弟就来砍我」（张家辉）', date:'2026-08', type:'口播句式',
+    source:'抖音（2026年2月张家辉再度代言贪玩《龙迹之城》重启语录梗「是兄弟就再来砍我一刀」）',
+    origin:'传奇广告经典代言梗「是兄弟就来砍我/我系渣渣辉」2026 年 2 月因张家辉再度代言《龙迹之城》重启，抖音评论区仍在玩梗；官方有专题合集。',
+    usage:'传奇/MMO/国战广告：直接复刻或玩梗「是兄弟就再来砍我一刀」；也可做「渣渣辉后悔接广告」反向叙事。',
+    tags:['传奇','MMO','代言梗'],
+    link:'https://www.douyin.com/zhuanti/7175601974598027296',
+    linkLabel:'抖音·渣渣辉一刀999专题'
+  },
+  {
+    id:'g8', name:'「一刀999」2026变体（1000%加速·1500%爆率·刀刀光柱）', date:'2026-08', type:'口播句式',
+    source:'抖音（贪玩蓝月「一刀999级广告词」站内搜索可看全套变体）',
+    origin:'数值碾压广告词的 2026 新变体：「1000%加速，1500%爆率，刀刀光柱」「装备全靠爆，交易自由」；广大大/DataEye 买量监测显示仍在投。',
+    usage:'传奇/仙侠/放置广告：数值碾压词库直接套，「一刀999」换成 2026 变体更有新鲜感；配合爆装画面卡点。',
+    tags:['传奇','仙侠','数值碾压'],
+    link:'https://www.douyin.com/search/%E8%B4%AA%E7%8E%A9%E8%93%9D%E6%9C%88%E4%B8%80%E5%88%80999%E7%BA%A7%E5%B9%BF%E5%91%8A%E8%AF%8D',
+    linkLabel:'抖音站内搜索·全套广告词'
+  },
+  {
+    id:'g9', name:'「0.1折」', date:'2026-08', type:'口播句式',
+    source:'抖音（2026 微信小游戏官方出新规打击该套路，说明仍在泛滥投放）',
+    origin:'「0.1折才是真爱！每笔充值都0.1折，无任何套路」「一分钱拿下诸葛亮」——2026 仍在泛滥投放的充值碾压话术，微信小游戏已出新规打击。',
+    usage:'三国/仙侠/卡牌/小游戏广告：充值话术「0.1折才是真爱」，配合首充界面特写；注意平台审核风险，投放前自查。',
+    tags:['三国','卡牌','充值话术'],
+    link:'https://www.douyin.com/video/7506069011138956556',
+    linkLabel:'抖音·0.1折推广原视频'
+  },
+  {
+    id:'g10', name:'「开局一把剑」', date:'2026-08', type:'口播句式',
+    source:'抖音（武侠小游戏推广素材，买量监测显示在投创意）',
+    origin:'「开局一把剑，无限火力，爆爽AOE，休闲又解压！」——买量监测（广大大/DataEye 类）确认在投的成长碾压口播；变体「开局一把剑，斩妖除魔、打坐练功，这修仙之路你能走多远？」',
+    usage:'仙侠/武侠/放置/小游戏广告：成长碾压开场口播，配合角色从弱到强的快剪；「开局一把剑」句式可套任何开局福利。',
+    tags:['仙侠','武侠','成长碾压'],
+    link:'https://m.douyin.com/share/video/7668491054198361354',
+    linkLabel:'抖音·推广素材原视频'
+  },
+  {
+    id:'g11', name:'「上厕所千万别玩」', date:'2026-08', type:'口播句式',
+    source:'抖音（买量监测显示为在投 Top 级创意文案）',
+    origin:'「上厕所千万别玩这款仙侠手游，腿都蹲麻了！」——反向劝退开场，买量监测显示为当前在投 Top 级创意文案；「千万别玩XX，否则…」是万能吊胃口句式。',
+    usage:'仙侠/放置/模拟广告：反向劝退开场「上厕所千万别玩」，用「蹲麻了/根本停不下来」制造好奇；万能开头公式。',
+    tags:['仙侠','放置','反向劝退'],
+    link:'https://m.douyin.com/share/video/7648624302652132614',
+    linkLabel:'抖音·相关素材'
+  },
+  {
+    id:'g12', name:'「广告30s=一声648」', date:'2026-08', type:'口播句式',
+    source:'抖音（2026-07 休闲小游戏推广原视频，5万赞）',
+    origin:'2026 新花样：把「看广告」自嘲成「充 648」——「广告30s=一声648，这游戏零氪也能当大佬！」；变体「上线30天648+永久VIP12，7天称霸」。',
+    usage:'休闲小游戏/放置/IAA 广告：把看广告自嘲成充648，配合「白嫖」心理；「零氪也能当大佬」是万能安抚话术。',
+    tags:['休闲','IAA','零氪'],
+    link:'https://www.douyin.com/video/7659907468465556777',
+    linkLabel:'抖音·推广原视频'
+  },
+  {
+    id:'g13', name:'「渡劫全服围观」（广告玩法真做进游戏）', date:'2026-08', type:'创意模板',
+    source:'抖音（《问剑长生》官方 2026-03 视频，官方 meta 自嘲）',
+    origin:'《问剑长生》官方把买量广告里的「渡劫全服围观」真做进游戏，广告文案直接写「太爆了！广告玩法真做进游戏，渡劫全服围观！」「跟着大佬蹲渡劫，人越多特效越猛」。',
+    usage:'仙侠/修仙广告：meta 自嘲创意——把广告里的夸张玩法真做进游戏当卖点；「广告玩法真做进游戏」是 2026 高传播模板。',
+    tags:['仙侠','meta自嘲','官方整活'],
+    link:'https://m.douyin.com/share/video/7623592277981662527',
+    linkLabel:'抖音·官方视频'
+  },
+  {
+    id:'g14', name:'「哇哦，这也太爽了吧」', date:'2026-08', type:'口播句式',
+    source:'抖音（蛋仔派对 bug 玩法视频 1109.5万赞 / 魔兽争霸3 25万赞）',
+    origin:'夸张反应口播「哇哦，这也太爽了吧」——高能画面后接爽点收尾，游戏内容视频高频使用（蛋仔派对/魔兽争霸等均有爆款）。',
+    usage:'全品类（爽游/放置/蛋仔类休闲）广告：高能画面后接「这也太爽了吧！」作爽点收尾；配合爆炸特效/爆装画面。',
+    tags:['全品类','爽点收尾','夸张反应'],
+    link:'https://www.douyin.com/video/7462272165140794684',
+    linkLabel:'抖音·蛋仔派对爆款原视频'
+  }
+];
+let gameFilter = 'fresh';
+function renderGame(){
+  const now = new Date();
+  const ym = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const list = GAME_MEMES.filter(m=>{
+    if(gameFilter==='all') return true;
+    if(gameFilter==='talk') return m.type==='口播句式';
+    if(gameFilter==='voice') return m.type==='配音梗';
+    if(gameFilter==='tpl') return m.type==='创意模板';
+    return m.date===ym;
+  });
+  $('#gameState').textContent = '今日已更新';
+  $('#gameState').className = 'state-badge ok';
+  $('#gameTime').textContent = '更新于 '+(now.getMonth()+1)+'月'+now.getDate()+'日 · 共 '+GAME_MEMES.length+' 条 · 当前展示 '+list.length+' 条';
+  if(!list.length){ $('#gameList').innerHTML = '<div class="empty">本月暂无新梗收录，明天再来看看～</div>'; return; }
+  $('#gameList').innerHTML = list.map(m=>`
+    <div class="card">
+      <div class="tags" style="margin-top:0">
+        <span class="chip red">🕐 ${esc(m.date)}</span>
+        <span class="chip cyan">${esc(m.type)}</span>
+        ${(m.tags||[]).slice(0,3).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}
+      </div>
+      <div class="t" style="margin-top:8px">${esc(m.name)}</div>
+      ${m.origin?`<div class="d" style="margin:6px 0"><b style="color:var(--tx)">🧩 梗点：</b>${esc(m.origin)}</div>`:''}
+      <div class="d" style="margin:6px 0"><b style="color:var(--tx)">🎯 游戏广告怎么用：</b>${esc(m.usage)}</div>
+      <div class="vault-foot" style="margin-top:12px">
+        ${m.link?`<a class="btn ghost sm" href="${esc(m.link)}" target="_blank" rel="noopener">🔗 ${esc(m.linkLabel||'原链接')}</a><button class="btn ghost sm" data-copylink="${esc(m.link)}">📋 复制</button>`:''}
+        <button class="btn ghost sm" data-gact="copy" data-id="${m.id}">📋 复制梗</button>
+        <button class="btn primary sm" data-gact="save" data-id="${m.id}">⭐ 收藏</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ============ 抽象热梗（2026 新梗，标注出现时间） ============ */
+const ABSTRACT_MEMES = [
+  { id:'a1', name:'嘉豪语音包「兄弟我跟你讲啦…懂？」', time:'2026年5-6月爆发·7月仍流行', mkey:'2026-06', type:'语音梗',
+    source:'抖音抽象语音包梗（36氪/新周刊 2026-05-21 溯源报道）',
+    origin:'出自名为「嘉豪」的语音包：兄弟我跟你講啦 ＋ 日常破防 ＋ 突然轉折 ＋ 結尾反問「懂？」。典型语录：「兄弟我跟你讲啦，昨天想早八结果睡到下午两点，被我妈用扫帚…懂？」',
+    usage:'抽象整活视频旁白、评论区对线句式；口播里突然转折加反问「懂？」制造荒诞感，适合搞笑向内容。', tags:['语音包','整活'],
+    link:'https://www.douyin.com/video/7625570414295576739', linkLabel:'抖音·嘉豪语音教程' },
+  { id:'a2', name:'「不知道，我的身材很曼妙」', time:'2026年1月', mkey:'2026-01', type:'句式梗',
+    source:'淘宝评论区神回复被重新打捞，2026 年初出圈（LingoAce 热梗库）',
+    origin:'买家问「显胯宽吗」，回复「不知道，我的身材很曼妙」，之后成为万能回避式回答：不会、不懂、不想回？直接「曼妙」一下。',
+    usage:'评论区互动万能句；产品问答里用反差自恋制造笑点，适合品牌号评论区运营。', tags:['评论区','反差点'],
+    link:'https://www.douyin.com/search/%E6%88%91%E7%9A%84%E8%BA%AB%E6%9D%90%E5%BE%88%E6%9B%BC%E5%A6%99', linkLabel:'抖音站内搜索·身材曼妙' },
+  { id:'a3', name:'「随橙想 / 反耳」', time:'2026年上半年', mkey:'', type:'空耳梗',
+    source:'乌兰图雅采访被网友空耳二创（LingoAce 热梗库）',
+    origin:'原话被听成「随橙想，这反耳给了我一些古力」，随后被大量模仿用于表情包配文。',
+    usage:'空耳二创、表情包配文；配音类内容的万能开头句。', tags:['空耳','二创'],
+    link:'https://www.douyin.com/video/7591803879232175467', linkLabel:'抖音·乌兰图雅原视频' },
+  { id:'a4', name:'「我去，不早说」', time:'2026年（近期再激活）', mkey:'', type:'反应梗',
+    source:'评论区反应梗，2026 年近一轮平台传播中被重新激活（LingoAce 热梗库）',
+    origin:'典型用法：「原来熬夜会困。」「我去，不早说。」',
+    usage:'评论区互动钩子；视频结尾抛槽点引导用户回复。', tags:['评论区','反应梗'],
+    link:'https://www.bilibili.com/video/BV16DaszTEvW/', linkLabel:'B站·评论区梗解析' },
+  { id:'a5', name:'「奶绿波」', time:'2026年（上半年盘点收录）', mkey:'', type:'刷屏梗',
+    source:'知乎《这里给你整理了100条2026最新热门梗》',
+    origin:'高速堵车/密集事物刷屏时使用的梗，形容密集视觉冲击。',
+    usage:'密集画面、堵车、信息轰炸场景的配文梗。', tags:['刷屏'],
+    link:'https://www.douyin.com/search/%E5%A5%B6%E7%BB%BF%E6%B3%A2', linkLabel:'抖音站内搜索·奶绿波' },
+  { id:'a6', name:'八月抽象热梗盘点（B站合集热播）', time:'2026年8月', mkey:'2026-08', type:'盘点',
+    source:'B站「乌啦解说」8月6日盘点视频（16万播放）等多家盘点号',
+    origin:'8 月初已诞生多批新抽象梗，B站盘点合集热播；具体梗名以盘点视频为准，每日任务持续补全。',
+    usage:'盘点类选题自带流量；跟进 B站/抖音盘点号掌握最新抽象梗。', tags:['盘点','待补全'],
+    link:'https://search.bilibili.com/all?keyword=%E5%85%AB%E6%9C%88%E5%9B%9B%E5%A4%A7%E6%8A%BD%E8%B1%A1%E7%83%AD%E6%A2%97', linkLabel:'B站站内搜索·八月抽象热梗' }
+];
+let absFilter = 'fresh';
+function renderAbs(){
+  const list = ABSTRACT_MEMES.filter(m=> absFilter==='all' || (m.mkey==='2026-08'||m.mkey==='2026-07'));
+  $('#absState').textContent = '今日已更新';
+  $('#absState').className = 'state-badge ok';
+  $('#absTime').textContent = '共 '+ABSTRACT_MEMES.length+' 条 · 当前展示 '+list.length+' 条';
+  if(!list.length){ $('#absList').innerHTML = '<div class="empty">暂无符合时效的抽象梗，明天再来～</div>'; return; }
+  $('#absList').innerHTML = list.map(m=>`
+    <div class="card">
+      <div class="tags" style="margin-top:0">
+        <span class="chip red">🕐 ${esc(m.time)}</span>
+        <span class="chip cyan">${esc(m.type)}</span>
+        ${m.tags.slice(0,3).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}
+      </div>
+      <div class="t" style="margin-top:8px">${esc(m.name)}</div>
+      <div class="d" style="margin:6px 0"><b style="color:var(--tx)">📎 来源：</b>${esc(m.source)}</div>
+      <div class="d" style="margin:6px 0"><b style="color:var(--tx)">🧩 梗点：</b>${esc(m.origin)}</div>
+      <div class="d" style="margin-top:6px"><b style="color:var(--tx)">🎯 信息流怎么用：</b>${esc(m.usage)}</div>
+      <div class="vault-foot" style="margin-top:12px">
+        ${m.link?`<a class="btn ghost sm" href="${esc(m.link)}" target="_blank" rel="noopener">🔗 ${esc(m.linkLabel||'原链接')}</a><button class="btn ghost sm" data-copylink="${esc(m.link)}">📋 复制</button>`:''}
+        <button class="btn ghost sm" data-gact="copy" data-list="abs" data-id="${m.id}">📋 复制梗</button>
+        <button class="btn primary sm" data-gact="save" data-list="abs" data-id="${m.id}">⭐ 收藏</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ============ 热门 BGM（标注热度时间与适用场景） ============ */
+const HOT_BGM = [
+  { id:'b1', name:'《沒能成為你的白馬》楊天一', time:'2026年7-8月', mkey:'2026-08', type:'情感向',
+    source:'2026抖音热歌 7月/8月合集（KKBOX/YouTube 收录）',
+    usage:'情感/遗憾向口播 BGM；慢节奏文案视频。', tags:['伤感','慢速'],
+    link:'https://www.kkbox.com/tw/tc/song/GrA2YuDik9ZkyxIFI3', linkLabel:'KKBOX 歌曲页' },
+  { id:'b2', name:'《座位》承桓', time:'2026年7-8月', mkey:'2026-08', type:'情感向',
+    source:'2026抖音热歌 7月/8月合集（百度百科/网易云收录）',
+    usage:'故事向、剧情向内容的配乐。', tags:['叙事'],
+    link:'https://music.163.com/song?id=2663425278', linkLabel:'网易云音乐' },
+  { id:'b3', name:'《爱错》胡睿', time:'2026年7-8月', mkey:'2026-08', type:'情感向',
+    source:'2026抖音热歌 7月/8月合集（Spotify/YouTube 收录）',
+    usage:'情感反转、遗憾场景卡点。', tags:['反转','情感'],
+    link:'https://www.youtube.com/watch?v=g8rcUX77ZVA', linkLabel:'YouTube 音源' },
+  { id:'b4', name:'《次次陷落》', time:'2026年7-8月', mkey:'2026-08', type:'情感向',
+    source:'2026抖音热歌合集（KKBOX/网易云收录）',
+    usage:'上头循环感强，适合情绪递进类视频。', tags:['洗脑','情绪'],
+    link:'https://www.kkbox.com/tw/tc/song/4m8MjFhXf387rwVUEy', linkLabel:'KKBOX 歌曲页' },
+  { id:'b5', name:'《No Batidão》ZXKAI', time:'2026年（热歌榜）', mkey:'', type:'卡点',
+    source:'2026 抖音热门歌曲推荐（hitpaw 榜单第1）',
+    usage:'快节奏卡点、变装、混剪，节奏感强。', tags:['卡点','律动'],
+    link:'https://www.youtube.com/watch?v=orOgilmiL_4', linkLabel:'YouTube 官方音源' },
+  { id:'b6', name:'《Montagem Nada Tropica》Eternxlkz', time:'2026年（热歌榜）', mkey:'', type:'卡点',
+    source:'2026 抖音热门歌曲推荐（hitpaw 榜单第4）',
+    usage:'魔性洗脑卡点，适合搞笑、整活内容。', tags:['洗脑','整活'],
+    link:'https://open.spotify.com/track/2x4vosoh0XbtWgD6cqCLgh', linkLabel:'Spotify' },
+  { id:'b7', name:'《這是你期盼的長大嗎》', time:'2026年7月', mkey:'2026-07', type:'治愈',
+    source:'【抖音破億神曲】七月熱門歌曲合集',
+    usage:'成长/治愈向文案；回忆杀混剪。', tags:['治愈','成长'] },
+  { id:'b8', name:'《兩個人的冰淇淋》龔芷葳', time:'2026年7-8月', mkey:'2026-08', type:'甜蜜',
+    source:'KKBOX 2026 抖音歌单（2026-07-27 上线新歌）',
+    usage:'甜蜜、情侣、日常 vlog 配乐。', tags:['甜蜜','日常'],
+    link:'https://www.kkbox.com/tw/tc/song/SnHykD782cLmyYcckZ', linkLabel:'KKBOX 歌曲页' },
+  { id:'b9', name:'《我们的夏天要结束了吧》MC新/米米/十二天宫', time:'2026年8月', mkey:'2026-08', type:'抽象梗',
+    source:'2026年8月初「2026年的夏天要结束了」立秋文案梗翻红，新浪财经 2026-08-07 盘点为最高频BGM',
+    usage:'绑定「夏天要结束了」立秋文案梗：结尾伤感向/回忆杀/「夏天再见」类视频卡点，套梗不套歌名。', tags:['立秋文案梗','伤感','翻红'],
+    link:'https://www.douyin.com/video/7670934244567697562', linkLabel:'抖音·立秋文案使用示例' },
+  { id:'b10', name:'《哈兰德之歌》（哈哈哈哈兰德，谐音改编《Moskau》）', time:'2026年6-7月', mkey:'2026-06', type:'抽象梗',
+    source:'2026 美加墨世界杯×哈兰德谐音梗，5月底爆火、世界杯期间（6-7月）霸榜，抖音播放 2.8 亿（ZAKER/哈兰德本人抖音）',
+    usage:'绑定「哈哈哈哈兰德」谐音梗：体育/搞笑/抽象二创卡点专用，跟哈兰德、世界杯、整活内容直接套用。', tags:['世界杯','谐音梗','二创'],
+    link:'https://m.douyin.com/share/video/7648151765308788020', linkLabel:'抖音·哈兰德本人回应视频' }
+];
+let bgmFilter = 'all';
+function renderBgm(){
+  const list = HOT_BGM.filter(m=> bgmFilter==='all' || m.type===bgmFilter);
+  $('#bgmState').textContent = '今日已更新';
+  $('#bgmState').className = 'state-badge ok';
+  $('#bgmTime').textContent = '共 '+HOT_BGM.length+' 首 · 当前展示 '+list.length+' 首';
+  if(!list.length){ $('#bgmList').innerHTML = '<div class="empty">该分类暂无收录</div>'; return; }
+  $('#bgmList').innerHTML = list.map(m=>`
+    <div class="card">
+      <div class="tags" style="margin-top:0">
+        <span class="chip red">🕐 ${esc(m.time)}</span>
+        <span class="chip yellow">🎵 ${esc(m.type)}</span>
+        ${m.tags.slice(0,3).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}
+      </div>
+      <div class="t" style="margin-top:8px">${esc(m.name)}</div>
+      <div class="d" style="margin:6px 0"><b style="color:var(--tx)">📎 来源：</b>${esc(m.source)}</div>
+      <div class="d" style="margin:6px 0"><b style="color:var(--tx)">🎬 适用场景：</b>${esc(m.usage)}</div>
+      <div class="vault-foot" style="margin-top:12px">
+        ${m.link?`<a class="btn ghost sm" href="${esc(m.link)}" target="_blank" rel="noopener">🔗 ${esc(m.linkLabel||'原链接')}</a><button class="btn ghost sm" data-copylink="${esc(m.link)}">📋 复制</button>`:''}
+        <button class="btn ghost sm" data-gact="copy" data-list="bgm" data-id="${m.id}">📋 复制歌名</button>
+        <button class="btn primary sm" data-gact="save" data-list="bgm" data-id="${m.id}">⭐ 收藏</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ============ 信息流敏感词筛查 ============ */
+const SENSITIVE_WORDS = [
+  {w:'最好', cat:'绝对化用语', lvl:'red', tip:'「最」字头广告法敏感，改为可证实的客观描述'},
+  {w:'最强', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'最低价', cat:'绝对化用语', lvl:'red', tip:'需平台比价证明'},
+  {w:'最便宜', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'最优质', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'最受欢迎', cat:'绝对化用语', lvl:'red', tip:'需数据支撑'},
+  {w:'全网第一', cat:'绝对化用语', lvl:'red', tip:'需权威平台证明'},
+  {w:'全国第一', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'销量第一', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'第一名', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'首个', cat:'绝对化用语', lvl:'red', tip:'首个/首家 需证明'},
+  {w:'第一家', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'顶级', cat:'绝对化用语', lvl:'red', tip:'顶级/顶级品牌 涉嫌绝对化'},
+  {w:'国家级', cat:'绝对化用语', lvl:'red', tip:'国家级/世界级 属绝对化用语'},
+  {w:'世界级', cat:'绝对化用语', lvl:'red', tip:'同左'},
+  {w:'唯一', cat:'绝对化用语', lvl:'red', tip:'唯一/仅此一家 需证明'},
+  {w:'独一无二', cat:'绝对化用语', lvl:'red', tip:'绝对化'},
+  {w:'极致', cat:'绝对化用语', lvl:'red', tip:'极致体验 属夸大'},
+  {w:'绝对', cat:'绝对化用语', lvl:'red', tip:'绝对安全/绝对有效 违禁'},
+  {w:'100%', cat:'绝对化用语', lvl:'red', tip:'100%有效/纯天然 需检测证明'},
+  {w:'百分百', cat:'绝对化用语', lvl:'red', tip:'同 100%'},
+  {w:'永久', cat:'绝对化用语', lvl:'red', tip:'永久有效 违禁'},
+  {w:'根治', cat:'医疗红线', lvl:'red', tip:'根治/治愈 涉医疗功效，普通商品禁用'},
+  {w:'治愈', cat:'医疗红线', lvl:'red', tip:'同左'},
+  {w:'药到病除', cat:'医疗红线', lvl:'red', tip:'医疗功效承诺'},
+  {w:'包治', cat:'医疗红线', lvl:'red', tip:'包治百病 违禁'},
+  {w:'疗效', cat:'医疗红线', lvl:'red', tip:'疗效/特效 需药械资质'},
+  {w:'特效', cat:'医疗红线', lvl:'red', tip:'同左'},
+  {w:'央视', cat:'身份冒用', lvl:'red', tip:'央视推荐/央视同款 冒用权威身份'},
+  {w:'人民日报', cat:'身份冒用', lvl:'red', tip:'冒用官方媒体'},
+  {w:'国家领导人', cat:'身份冒用', lvl:'red', tip:'严禁使用领导人形象/名义'},
+  {w:'解放军', cat:'身份冒用', lvl:'red', tip:'严禁军事形象营销'},
+  {w:'警察', cat:'身份冒用', lvl:'red', tip:'严禁制服/警务形象'},
+  {w:'731', cat:'敏感事件', lvl:'red', tip:'历史红线，严禁使用'},
+  {w:'杀妻', cat:'敏感事件', lvl:'red', tip:'涉真实恶性案件，严禁玩梗'},
+  {w:'稳赚', cat:'金融红线', lvl:'red', tip:'投资承诺收益 违禁'},
+  {w:'保本', cat:'金融红线', lvl:'red', tip:'保本保收益 违禁'},
+  {w:'零风险', cat:'金融红线', lvl:'red', tip:'零风险 违禁'},
+  {w:'高回报', cat:'金融红线', lvl:'red', tip:'承诺高回报 违禁'},
+  {w:'免费领取', cat:'虚假诱导', lvl:'orange', tip:'需真实活动，否则涉嫌虚假宣传'},
+  {w:'点击领奖', cat:'虚假诱导', lvl:'orange', tip:'诱导点击，易判违规'},
+  {w:'再不买', cat:'虚假诱导', lvl:'orange', tip:'虚假紧迫感'},
+  {w:'仅限今天', cat:'虚假诱导', lvl:'orange', tip:'限时限量需真实'},
+  {w:'限量', cat:'虚假诱导', lvl:'orange', tip:'限量需真实库存'},
+  {w:'错过后悔', cat:'虚假诱导', lvl:'orange', tip:'夸大损失焦虑'},
+  {w:'手慢无', cat:'虚假诱导', lvl:'orange', tip:'同左'},
+  {w:'立刻见效', cat:'夸大宣传', lvl:'orange', tip:'即时效果需检测证明'},
+  {w:'一用就灵', cat:'夸大宣传', lvl:'orange', tip:'同左'},
+  {w:'永不反弹', cat:'夸大宣传', lvl:'orange', tip:'绝对化效果'},
+  {w:'无副作用', cat:'医疗红线', lvl:'orange', tip:'需临床试验证明'},
+  {w:'纯天然', cat:'夸大宣传', lvl:'orange', tip:'需检测，易被审核放大镜盯上'},
+  {w:'专家推荐', cat:'身份冒用', lvl:'orange', tip:'需真实专家授权'},
+  {w:'明星同款', cat:'身份冒用', lvl:'orange', tip:'需授权，否则肖像/名誉风险'},
+  {w:'全网爆款', cat:'夸大宣传', lvl:'orange', tip:'需销量数据支撑'},
+  {w:'天花板', cat:'夸大宣传', lvl:'orange', tip:'最强语义，平台审核易驳回'},
+  {w:'无敌', cat:'夸大宣传', lvl:'orange', tip:'同左'},
+  {w:'独家', cat:'夸大宣传', lvl:'orange', tip:'独家/首发 需事实支撑'},
+  {w:'史无前例', cat:'绝对化用语', lvl:'orange', tip:'绝对化'},
+  {w:'空前绝后', cat:'绝对化用语', lvl:'orange', tip:'绝对化'},
+  {w:'高品质', cat:'模糊表述', lvl:'green', tip:'可用「通过XX检测」等具体描述替代'},
+  {w:'一流', cat:'模糊表述', lvl:'green', tip:'尽量给出可验证细节'},
+  {w:'划算', cat:'模糊表述', lvl:'green', tip:'用具体价格对比替代'},
+  {w:'好用', cat:'模糊表述', lvl:'green', tip:'用真实使用场景替代'},
+  {w:'全新升级', cat:'模糊表述', lvl:'green', tip:'需有明确升级点说明'},
+  {w:'全新上市', cat:'模糊表述', lvl:'green', tip:'用具体版本/时间替代'}
+];
+function runCheck(){
+  const text = $('#checkText').value;
+  if(!text.trim()){ toast('先粘贴要检测的文案'); return; }
+  const hits = [];
+  for(const s of SENSITIVE_WORDS){
+    if(text.includes(s.w)) hits.push(s);
+  }
+  const reds = hits.filter(h=>h.lvl==='red').length;
+  const oranges = hits.filter(h=>h.lvl==='orange').length;
+  const greens = hits.filter(h=>h.lvl==='green').length;
+  let verdict = '✅ 未发现明显敏感词';
+  if(reds) verdict = '🚨 有 '+reds+' 处必删风险词，投放前务必修改';
+  else if(oranges) verdict = '⚠️ 有 '+oranges+' 处慎用词，建议替换后再投';
+  else if(greens) verdict = '💡 仅少量提示级表述，可优化';
+  $('#checkSummary').textContent = '筛查结果：共命中 '+hits.length+' 处（红 '+reds+' · 橙 '+oranges+' · 绿 '+greens+'）';
+  $('#checkResult').style.display = 'block';
+  const LVL = {red:'chip red', orange:'chip yellow', green:'chip green'};
+  const LVLN = {red:'红·必删', orange:'橙·慎用', green:'绿·提示'};
+  const COL = {red:'#e0406b', orange:'#b08a1e', green:'#3e9c7d'};
+  $('#checkList').innerHTML = hits.length ? hits.map(h=>`
+    <div class="title-item" style="align-items:flex-start">
+      <span class="num" style="color:${COL[h.lvl]}">${LVLN[h.lvl]}</span>
+      <span class="txt"><b style="color:var(--tx)">「${esc(h.w)}」</b> · ${esc(h.cat)}<br><span style="color:var(--tx3);font-size:12px">${esc(h.tip)}</span></span>
+    </div>`).join('') : '<div class="empty" style="padding:20px 0">没有命中，挺干净 👍</div>';
+  toast(verdict);
+}
+
+/* ============ 今日灵感 ============ */
+const YI_POOL = ['剪名场面','开黑整活','蹭新版本','做二创','卡点混剪','写口播','玩梗','测新角色'];
+const GREET_POOL = [
+  '编导，今天的你，离暴富又近了一步。',
+  '编导，你的财运已经到楼下了，正在敲门，用脚本去接它。',
+  '编导，别人在看视频，你在印视频——钱就是这么分的。',
+  '编导，你的灵感正在银行里排队，等这条视频兑现。',
+  '编导，今日宜发财：你的每个创意都按帧计价。',
+  '编导，你的手指已经碰到财运了，点一下，钱就来了。',
+  '编导，这条视频一旦发出去，钱包就要开始膨胀了。',
+  '编导，恭喜你，今天离发财又近了一天，而且不止一天。'
+];
+const QUOTE_POOL = [
+  '前 3 秒决定划不划走，第 1 句话决定停不停下。',
+  '玩家不关心你的玩法有多牛，只关心自己爽不爽。',
+  '抽象不是乱来，是精准地让人上头。',
+  '梗是流量门票，游戏内容蹭对角度才是本事。',
+  '卖点讲三个，不如把第一个讲透。',
+  '先让玩家「对号入座」，再让他「坐不住」。',
+  '好二创是玩家替你说话，不是你说玩家好。',
+  '评论区吵起来，流量就来了。'
+];
+const GAME_ANGLE_POOL = [
+  { title:'抽象梗 × 游戏开场', desc:'把当月最火的抽象梗句式直接当视频第一句（如「闭嘴我要玩XX」「打腻了？来试试」），3 秒抛梗再切实机玩法，留住游戏玩家。', cats:['游戏创意','抽象梗'] },
+  { title:'名场面梗化二创', desc:'把游戏内随机事件/搞笑瞬间剪成抽象梗格式：大字报 + 语音包 + 卡点 BGM，越抽象越有梗，完播率拉满。', cats:['混剪','二创'] },
+  { title:'谐音梗活动名', desc:'用当月热梗给活动/赛季/关卡起名，名字自带传播点，玩家截图转发就是免费流量。', cats:['游戏创意','运营'] },
+  { title:'抽象梗BGM卡点', desc:'用抽象梗 BGM（哈兰德之歌/立秋文案曲）剪高燃或整活混剪，音乐自带梗语境，观众一秒入戏。', cats:['混剪','BGM'] },
+  { title:'组队整活实录', desc:'拉好友开黑录真实反应，剪成「翻车/逆风翻盘」切片，配合抽象梗字幕，适合直播切片赛道。', cats:['直播切片'] },
+  { title:'新版本蹭点', desc:'版本更新当天出「新内容盘点/新角色测评」，借官方流量窗口，标题直接带版本号。', cats:['资讯','测评'] }
+];
+const ANGLE_TEMPLATES = [
+  { title:'抽象梗 × 游戏开场', desc:'把当月最火的抽象梗句式直接当视频第一句（如「闭嘴我要玩XX」「打腻了？来试试」），3 秒抛梗再切实机玩法，留住游戏玩家。', cats:['游戏创意','抽象梗'] },
+  { title:'名场面梗化二创', desc:'把游戏内随机事件/搞笑瞬间剪成抽象梗格式：大字报 + 语音包 + 卡点 BGM，越抽象越有梗，完播率拉满。', cats:['混剪','二创'] },
+  { title:'谐音梗活动名', desc:'用当月热梗给活动/赛季/关卡起名，名字自带传播点，玩家截图转发就是免费流量。', cats:['游戏创意','运营'] },
+  { title:'抽象梗BGM卡点', desc:'用抽象梗 BGM（哈兰德之歌/立秋文案曲）剪高燃或整活混剪，音乐自带梗语境，观众一秒入戏。', cats:['混剪','BGM'] },
+  { title:'组队整活实录', desc:'拉好友开黑录真实反应，剪成「翻车/逆风翻盘」切片，配合抽象梗字幕，适合直播切片赛道。', cats:['直播切片'] },
+  { title:'新版本蹭点', desc:'版本更新当天出「新内容盘点/新角色测评」，借官方流量窗口，标题直接带版本号。', cats:['资讯','测评'] }
+];
+const IDEA_CARDS = [
+  { t:'实机开场 3 秒', d:'前 3 秒直接甩高能实机画面 + 抽象梗大字字幕，先留住玩家再讲玩法。' },
+  { t:'玩法三连讲', d:'一个玩法卖点一个镜头，快切卡点，30 秒讲清「这游戏到底怎么玩」。' },
+  { t:'名场面二创', d:'把游戏内随机事件/搞笑瞬间剪成抽象梗格式：大字报 + 语音包 + 卡点。' },
+  { t:'评论区养鱼', d:'留个「猜猜我第几把才赢」的槽点，置顶评论抛问题，让评论区替你涨热度。' },
+  { t:'组队整活实录', d:'拉好友开黑录真实反应，越抽象越有梗，顺手切成直播切片素材。' },
+  { t:'版本蹭点', d:'新版本/新角色上线当天出盘点或测评，标题带版本号，吃官方流量窗口。' }
+];
+
+function renderDaily(){
+  const seed = seedOf(todayStr());
+  const d = new Date();
+  const h = d.getHours();
+  $('#greet').textContent = (h<6?'夜深了，':h<12?'早上好，':h<18?'下午好，':'晚上好，') + pickN(GREET_POOL, 1, seed)[0];
+  $('#dateText').textContent = fmtDate(d);
+  $('#todayYi').textContent = '今日宜：' + pickN(YI_POOL, 2, seed).join(' · ');
+  $('#todayQuote').textContent = '「' + pickN(QUOTE_POOL, 1, seed)[0] + '」';
+  $('#dailyCards').innerHTML = pickN(IDEA_CARDS, 3, seed).map(c=>`
+    <div class="card">
+      <div class="t">${c.t}</div>
+      <div class="d">${c.d}</div>
+      <div class="tags"><span class="chip yellow">灵感卡片</span></div>
+    </div>`).join('');
+}
+function renderDailyIdeas(){
+  const seed = seedOf(todayStr());
+  const ym = new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
+  const pool = [
+    ...GAME_MEMES.filter(m=>m.date===ym),
+    ...ABSTRACT_MEMES.filter(m=>m.mkey==='2026-08'||m.mkey==='2026-07')
+  ].map(m=>({ title:m.name, desc:m.usage, cats:[m.type,'游戏制作向'], link:m.link, linkLabel:m.linkLabel }));
+  let angles = pool.length>=4 ? pickN(pool, 4, seed) : pickN(ANGLE_TEMPLATES, 4, seed).map(a=>({title:a.title, desc:a.desc, cats:a.cats}));
+  $('#dailyIdeas').innerHTML = angles.map((a,i)=>`
+    <div class="card">
+      <div class="t">${i+1}. ${esc(a.title)}</div>
+      <div class="d">${esc(a.desc)}</div>
+      <div class="tags">${(a.cats||[]).slice(0,3).map(c=>`<span class="chip cyan">${esc(c)}</span>`).join('')}
+        ${a.link?`<a class="btn ghost sm" style="padding:4px 12px" href="${esc(a.link)}" target="_blank" rel="noopener">🔗 原链接</a>`:''}
+        <span class="chip red" style="cursor:pointer" data-idea="${esc(a.title)}">✍ 用它写脚本</span>
+      </div>
+    </div>`).join('');
+}
+
+/* ============ 脚本工坊 ============ */
+const TMPL = {
+  hook:{
+    name:'黄金 3 秒钩子型',
+    rows:[
+      { s:'开场钩子', v:'怼脸/高能画面 + 动作停顿', l:'[人群]先别划走，这条视频能帮你避开[卖点1]的大坑。', sub:'大字标题 + 黄框强调', sf:'悬念鼓点' },
+      { s:'痛点共鸣', v:'日常痛点场景快剪（2-3 个）', l:'你是不是也这样——[痛点演绎：熬夜出油/踩坑/被坑钱]。', sub:'痛点字幕逐条弹出', sf:'快切音效' },
+      { s:'产品亮相', v:'产品特写 + 上手使用动作', l:'直到我用了[产品]，才知道什么叫[卖点1]。', sub:'产品名大字', sf:'提示音「叮」' },
+      { s:'卖点快闪', v:'三连镜头，每个 2 秒', l:'[卖点1]，[卖点2]，[卖点3]，一个都不少。', sub:'卖点逐条放大', sf:'卡点 BGM' },
+      { s:'信任背书', v:'前后对比 / 好评截图', l:'用过的人都在回购，评论区自己看。', sub:'「真实反馈」字样', sf:'轻快 BGM' },
+      { s:'行动指令', v:'手指屏幕下方 + 价格福利露出', l:'现在下单，[福利]，想要的评论区扣 1。', sub:'价格 + 福利 + 倒计时', sf:'冲刺音效' }
+    ]
+  },
+  pain:{
+    name:'痛点对比型',
+    rows:[
+      { s:'痛点开场', v:'真实痛点场景 1 条（越长越真实）', l:'[人群]最大的烦恼是不是[痛点]？忍了这么久，今天彻底解决。', sub:'痛点大字', sf:'低沉氛围音' },
+      { s:'用前状态', v:'「以前的我」：灰暗滤镜 + 慢动作', l:'以前的我：每天被[痛点]折磨，试过一堆办法都没用。', sub:'「以前的我」', sf:'丧丧的 BGM' },
+      { s:'转折', v:'画面一闪：产品入镜', l:'直到闺蜜/同事推荐了[产品]，半信半疑试了一次——', sub:'「转折来了」', sf:'变声/快门声' },
+      { s:'用后状态', v:'「现在的我」：明亮滤镜 + 快节奏', l:'现在的我：[卖点1]，[卖点2]，直接说结论——值。', sub:'「现在的我」', sf:'欢快卡点' },
+      { s:'卖点佐证', v:'成分/参数/实测特写', l:'为什么有效？[卖点3]，就凭这一点，回购率拉满。', sub:'卖点逐条展示', sf:'讲解音效' },
+      { s:'行动指令', v:'价格对比图 + 引导', l:'同样的效果，价格只有[对标]的零头。点下方链接，[福利]。', sub:'价格对比 + 优惠', sf:'冲刺音效' }
+    ]
+  },
+  twist:{
+    name:'剧情反转型',
+    rows:[
+      { s:'日常铺垫', v:'生活化场景，像拍 vlog', l:'（自然对话）今天本来只想随便逛逛，结果…', sub:'「事情没那么简单」', sf:'日常环境音' },
+      { s:'意外事件', v:'突然事件发生（摔倒/被搭讪/被围观）', l:'（震惊）等等，发生了什么？', sub:'「？？？」', sf:'音效炸点' },
+      { s:'反转揭示', v:'慢镜头：问题根源 = 产品', l:'原来让我被围观的，是[产品]的[卖点1]。', sub:'产品大字 + 感叹号', sf:'悬念解开音' },
+      { s:'产品展开', v:'产品使用细节 + 卖点讲解', l:'[卖点2]，[卖点3]，说真的，[人群]真的可以闭眼冲。', sub:'卖点快闪', sf:'讲解 BGM' },
+      { s:'金句收尾', v:'怼脸金句 + 定格', l:'人生处处是反转，好东西藏不住。', sub:'金句大字', sf:'收尾鼓点' },
+      { s:'行动指令', v:'引导点击', l:'链接放这了，[福利]，抢完就没。', sub:'链接 + 福利', sf:'冲刺音效' }
+    ]
+  },
+  talk:{
+    name:'素人口播型',
+    rows:[
+      { s:'问句开场', v:'怼脸口播，直视镜头', l:'[人群]，你是不是也在[痛点]？', sub:'问句大字', sf:'轻音乐' },
+      { s:'共鸣陈述', v:'边走边说/场景切换', l:'我跟你们说，我以前也被这个坑惨了，直到换了[产品]。', sub:'无', sf:'轻音乐' },
+      { s:'产品介绍', v:'产品特写 + 手上演示', l:'它厉害在哪？[卖点1]，[卖点2]，[卖点3]。都是我用出来的实话。', sub:'卖点字幕', sf:'轻音乐' },
+      { s:'诚恳推荐', v:'自然语气收尾', l:'我不是带货的，是真的觉得好用才说。', sub:'「真实分享」', sf:'轻音乐' },
+      { s:'行动指令', v:'指向屏幕', l:'链接放下面了，有需要的自己看，[福利]别忘了领。', sub:'链接提示', sf:'轻音乐' }
+    ]
+  },
+  review:{
+    name:'测评开箱型',
+    rows:[
+      { s:'开箱悬念', v:'快递盒入镜，慢慢拆', l:'网上吹爆的[产品]，到底值不值？今天实测给你看。', sub:'「全网吹爆？」', sf:'开箱音效' },
+      { s:'第一印象', v:'产品外观细节特写', l:'先说第一眼：包装质感[评价]，上手[评价]。', sub:'「第一印象」', sf:'轻快 BGM' },
+      { s:'逐点实测', v:'分三个场景实测（每个 3-5 秒）', l:'实测 1：[卖点1]。实测 2：[卖点2]。实测 3：[卖点3]。', sub:'实测标签逐条弹', sf:'卡点音效' },
+      { s:'诚实缺点', v:'缺点也说出来', l:'再说缺点：[缺点]，接受不了的就别买。', sub:'「真实测评」', sf:'平缓 BGM' },
+      { s:'总结推荐', v:'总结画面 + 打分', l:'总结：这个价位，[产品]我给[分数]分，[人群]可以入。', sub:'打分大字', sf:'收尾音' },
+      { s:'行动指令', v:'引导点击', l:'链接在下面，按需购买，理性消费。', sub:'链接', sf:'轻音乐' }
+    ]
+  }
+};
+
+/* ============ 外观：明暗 + 风格 ============ */
+const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+function applyThemeMode(mode){
+  localStorage.setItem('ou_theme', mode);
+  document.body.dataset.theme = (mode==='dark' || (mode==='system' && mqDark.matches)) ? 'dark' : 'light';
+}
+function applyStyleMode(style){
+  localStorage.setItem('ou_style', style);
+  document.body.dataset.style = style;
+  $('#accentCtl').style.display = (style==='solid') ? '' : 'none';
+}
+function applyAccent(accent){
+  localStorage.setItem('ou_accent', accent);
+  document.body.dataset.accent = accent;
+}
+$('#styleSel').addEventListener('change', e=>applyStyleMode(e.target.value));
+$('#themeSel').addEventListener('change', e=>applyThemeMode(e.target.value));
+$('#accentSel').addEventListener('change', e=>applyAccent(e.target.value));
+if(mqDark.addEventListener) mqDark.addEventListener('change', ()=>{
+  if((localStorage.getItem('ou_theme')||'light')==='system'){
+    document.body.dataset.theme = mqDark.matches ? 'dark' : 'light';
+  }
+});
+
+/* ============ 脚本生成器：游戏类型受众分析 + 三版本原生口播 ============ */
+const AUDIENCE_PROFILES = {
+  'MMO': { pic:'20-35岁男为主，网游老玩家，重社交与长线养成，认口碑不认吹', loves:'多人同屏、公会战、自由交易、组队副本', hates:'鬼服没人、无脑氪金、一条龙挂机', hooks:['一个人玩没意思，兄弟一起才叫玩','现在能留住人的手游不多了','大世界不鬼服，才敢放心玩'], memes:['是兄弟就来砍我','广告30s=一声648','0.1折'], fills:['兄弟喊一声，人就齐了','公会里天天有人唠嗑','地图大到你逛不完','交易自由，装备靠打','上线就是一群人','玩的就是热闹'] },
+  '动作冒险': { pic:'18-30岁，主机/单机玩家迁移，吃打击感、操作上限和剧情', loves:'爽快打击、连招、BOSS战、地图探索', hates:'假广告、数值卡关、操作缩水', hooks:['打击感这东西，一上手就骗不了人','还在找真正能打的？','这操作手感，谁玩谁知道'], memes:['哇哦，这也太爽了吧','回眸一笑','隔壁来了个正太'], fills:['每一刀都有反馈','连招搓出来是真爽','BOSS战不靠数值硬磨','地图里藏着不少东西','操作上限高，练起来有意思','帧率稳，打起来不飘'] },
+  '传奇国战': { pic:'25-45岁，端游传奇老玩家，情怀主力，认「原汁原味」', loves:'攻城战、爆装备、情怀还原、沙巴克', hates:'假广告、托、杀猪盘', hooks:['还记得当年通宵砍怪吗','老玩家集合，就等你了','沙巴克城门还认得吗'], memes:['是兄弟就来砍我','一刀999','渣渣辉'], fills:['当年一起攻沙的兄弟还在','装备全靠打，不玩虚的','原汁原味，不加花活','一键找回当年的热血','爆装那一下，心跳加速','情怀这东西，一碰就上头'] },
+  '搜打撤': { pic:'20-30岁，FPS战术玩家（三角洲/暗区受众），吃战术深度和撤离爽感', loves:'高风险高回报、舔包、撤离成功、战术博弈', hates:'外挂、匹配失衡、假广告', hooks:['一局赚翻还是白给，就看你敢不敢进','撤离成功那一刻，比吃鸡还爽','高价值物资就摆在那，敢拿吗'], memes:['中国人会飞','哇哦，这也太爽了吧','撕名牌撕出宗师形态'], fills:['装备带不带的出来，全看这一手','局内博弈，步步是心理战','高风险高回报，玩的就是心跳','舔到好包那一刻，值了','队友靠谱，撤离率翻倍','每一局都像开盲盒'] },
+  '仙侠修仙': { pic:'18-35岁，玄幻读者+仙侠剧受众，吃飞升爽感和国风画质', loves:'渡劫飞升、御剑、修仙养成、国风美术', hates:'换皮、自动寻路、氪金渡劫', hooks:['开局一把剑，剩下全靠飞','御剑飞行这种快乐，谁懂啊','渡劫成功那一刻，值了'], memes:['中国人会飞','渡劫全服围观','左边画个虫虫右边画个龙龙','回眸一笑'], fills:['从炼气到飞升，一路有盼头','御剑飞行的快乐，试过就回不去','洞府一坐，境界自己涨','画风是真好，截图当壁纸','渡劫场面，全服围观','修仙不肝，挂机也在涨修为'] },
+  '卡牌放置': { pic:'20-40岁，碎片时间玩家、社畜党，吃离线收益和收集养成', loves:'挂机收益、抽卡收集、阵容搭配、不肝', hates:'逼氪、概率造假、肝到爆', hooks:['上线收菜，下线也在变强','这游戏最懂打工人','抽卡一时爽，一直抽一直爽'], memes:['0.1折','一刀999','哇哦，这也太爽了吧'], fills:['离线也在涨战力，睡醒收菜就行','阵容搭配有讲究，不无脑','零氪也能玩得舒服','抽卡资源给得大方','不肝不氪，轻松养老','适合通勤摸鱼来两把'] },
+  '休闲小游戏': { pic:'全年龄，女性占比高，通勤/摸鱼场景，吃解压和即开即玩', loves:'解压、关卡短、可爱画风、合成消除', hates:'广告轰炸、体力卡死', hooks:['摸鱼神器，一玩一下午','这游戏可爱到犯规','压力大的时候，就靠它解压'], memes:['隔壁来了个正太','omg你吓到我了','哇哦，这也太爽了吧'], fills:['关卡短，一把一两分钟','画风软乎乎的，看着就开心','解压效果拉满','不占时间，随时来一把','越玩越上头','不用动脑，纯放松'] },
+  'FPS射击': { pic:'18-30岁男为主，竞技玩家，吃枪械手感、身法和公平性', loves:'枪械手感、身法、排位、竞技公平', hates:'外挂、延迟、匹配坑', hooks:['这枪械手感，真不是随便做出来的','还在被延迟和外挂折磨？','排位想上分？先看手感'], memes:["Let's GOOOOO",'哇哦，这也太爽了吧'], fills:['枪械手感调得很细','身法秀起来，对面都懵','排位机制终于正常了','爆头那一刻，谁懂啊','竞技公平，不靠氪金','帧率稳定，对枪不吃亏'] },
+  '乙女女性向': { pic:'16-30岁女性，吃剧情、男主颜值、声优和互动感', loves:'男主攻略、剧情、声优、约会互动', hates:'油腻、剧情降智、宣发踩雷', hooks:['新男主上线，这波谁能忍住','声优阵容一出来，直接沦陷','剧情好看到想通宵'], memes:['隔壁来了个正太','回眸一笑','蜘蛛侠MJ'], fills:['男主人设一个比一个会','剧情不降智，越玩越上头','声优一开口，耳朵怀孕','约会互动甜到掉牙','每个男主都想攻略','画风精致，截图停不下来'] },
+  'MOBA': { pic:'15-30岁，竞技玩家，吃平衡性、英雄池和开黑体验', loves:'开黑、英雄、皮肤、排位上分', hates:'匹配坑、elo、平衡崩坏', hooks:['开黑不坑，才是真快乐','新英雄上线，玩了吗','匹配机制终于像个人了'], memes:["Let's GOOOOO",'哇哦，这也太爽了吧'], fills:['跟朋友开黑，输赢都快乐','英雄池够深，不腻','排位机制改得舒服了','皮肤一个比一个好看','操作上限高，练起来有意思','一把十几分钟，随时来一局'] },
+  '角色养成': { pic:'16-30岁，二次元/抽卡受众，吃角色塑造、立绘、声优和养成深度', loves:'角色收集、剧情、抽卡、养成突破', hates:'逼氪、概率造假、剧情注水', hooks:['这角色一出来，谁能忍住不抽','养成不肝，突破有盼头','剧情好看到想通宵'], memes:['隔壁来了个正太','回眸一笑','哇哦，这也太爽了吧'], fills:['角色一个比一个好看','抽卡出货那一刻，谁懂啊','养成线清晰，不迷路','每个角色都有自己的剧情','零氪也能攒资源','立绘精良，截图停不下来'] },
+  '策略战斗': { pic:'20-40岁，SLG/自走棋/塔防受众，吃策略深度和配队博弈', loves:'配队、技能combo、PVP博弈、攻城略地', hates:'数值碾压、无脑自动、逼氪', hooks:['配队配得好，越级也能打','策略这东西，真的上瘾','打架不靠氪，靠脑子'], memes:['渡劫全服围观','哇哦，这也太爽了吧'], fills:['阵容搭配千变万化','技能连招打出成吨伤害','PVP博弈，步步是心理战','不靠数值碾压，靠思路','研究配队能玩一下午','每场战斗都像在下棋'] },
+  '回合制RPG': { pic:'18-35岁，日式RPG/阴阳师类受众，吃养成和战斗演出', loves:'回合制博弈、角色养成、剧情、收集', hates:'无脑自动、逼氪、剧情水', hooks:['回合制也能打得很爽','这战斗演出，真不是随便做的','角色养成有深度，不无聊'], memes:['哇哦，这也太爽了吧','回眸一笑'], fills:['回合制也有操作空间','技能演出拉满','养成线长，但都有盼头','阵容搭配有讲究','剧情能当番剧看','收集党狂喜'] },
+  '模拟经营': { pic:'20-40岁，种田/经营/放置受众，吃放松感和建设成就感', loves:'种田、建造、养成、躺平', hates:'肝、强制社交、逼氪', hooks:['种田的快乐，谁懂啊','从零建起一座城','这游戏主打一个放松'], memes:['哇哦，这也太爽了吧'], fills:['越建越有成就感','种田一时爽，一直种一直爽','不肝不氪，慢慢经营','看着城市一点点变大','放松解压，适合下班玩','经营有深度，不无聊'] },
+  '开放世界': { pic:'18-30岁，探索型玩家，吃自由度、画质和探索惊喜', loves:'自由探索、画质、任务多样性、风景', hates:'空气墙、强制任务、内容空洞', hooks:['这地图，大到离谱','探索党狂喜','风景好到能当壁纸'], memes:['中国人会飞','哇哦，这也太爽了吧'], fills:['地图大，探索不重复','随便走走都是风景','支线比主线还精彩','自由度拉满，想干嘛干嘛','画质拉满，截图停不下来','每个角落都有惊喜'] }
+};
+
+function splitPoints(points){ return points.map(p=>p.split(/[，,。;；]/).map(s=>s.trim()).filter(Boolean).slice(0,2)).flat(); }
+
+function genNative(product, points, P, audience, target){
+  const L = [];
+  L.push('最近老刷到'+product+'，');
+  L.push('没忍住下载玩了两天，');
+  L.push('直接给我整上头了。');
+  L.push('');
+  L.push('先说结论：');
+  L.push('这游戏，真的可以。');
+  L.push('');
+  const sp = splitPoints(points);
+  if(sp.length) sp.forEach(s=>L.push(s));
+  else L.push(P.hooks[Math.floor(Math.random()*P.hooks.length)]);
+  L.push('');
+  L.push('不是那种玩两天就删的游戏，');
+  L.push('反正我这两天是没停下来。');
+  L.push('（真实游玩画面）');
+  L.push('');
+  L.push('__FILL__');
+  L.push('');
+  L.push('也不是打广告，');
+  L.push('就是觉得挺好，想跟你们说一声。');
+  L.push('闲着也是闲着，');
+  L.push('去试试呗，不好玩你来骂我。');
+  return finish(L, target, P.fills);
+}
+
+function genMeme(product, points, P, audience, target){
+  const meme = P.memes[Math.floor(Math.random()*P.memes.length)];
+  const L = [];
+  L.push('（开场玩梗：'+meme+'）');
+  L.push('本来我以为这波是来搞笑的，');
+  L.push('结果玩上'+product+'，');
+  L.push('直接笑不活了。');
+  L.push('');
+  const sp = splitPoints(points);
+  if(sp.length) sp.forEach(s=>L.push(s));
+  else L.push(P.hooks[Math.floor(Math.random()*P.hooks.length)]);
+  L.push('');
+  L.push('（画面：高能操作 / 爆笑名场面）');
+  L.push('这波属于是……');
+  L.push('抽象，但是真快乐。');
+  L.push('');
+  L.push('__FILL__');
+  L.push('');
+  L.push('谁懂啊，我本来只想随便玩玩，');
+  L.push('结果一坐就是一晚上。');
+  L.push('哈哈哈哈');
+  L.push('学会了没？');
+  L.push('学会的赶紧上号，');
+  L.push('一起整活！');
+  return finish(L, target, P.fills);
+}
+
+function genTips(product, points, P, audience, target){
+  const L = [];
+  L.push('还有人不会玩'+product+'吗？');
+  L.push('今天这条，给你盘明白了。');
+  L.push('');
+  const sp = splitPoints(points);
+  if(sp.length){
+    sp.forEach((s,i)=>L.push((i+1)+'. '+s));
+  } else {
+    L.push('先记住一个核心：');
+    L.push(P.hooks[Math.floor(Math.random()*P.hooks.length)]);
+  }
+  L.push('');
+  L.push('（画面：操作演示）');
+  L.push('看到没，就这么玩。');
+  L.push('别一上来就瞎冲，');
+  L.push('先把基础摸明白，');
+  L.push('后面会顺很多。');
+  L.push('');
+  L.push('__FILL__');
+  L.push('');
+  L.push('记住这几点，');
+  L.push('直接少走一周弯路。');
+  L.push('还有啥不懂的，');
+  L.push('评论区问我，看到就回。');
+  return finish(L, target, P.fills);
+}
+
+function finish(L, target, fills){
+  const idx = L.indexOf('__FILL__');
+  const head = idx>=0 ? L.slice(0, idx) : L;
+  const tail = idx>=0 ? L.slice(idx+1) : [];
+  const pad = [];
+  let speech = head.concat(pad, tail).join('\n');
+  const cnt = ()=> speech.replace(/\s/g,'').length;
+  let i = 0;
+  while(cnt() < target*0.95 && i < 50){
+    pad.push(fills[i % fills.length]);
+    speech = head.concat(pad, tail).join('\n');
+    i++;
+  }
+  return { speech, count: cnt() };
+}
+
+const SAFE_REPLACE = {'黑手党':'掌权者','黑帮':'家族势力','男主':'男角色','赌博':'概率玩法'};
+function scrubSensitive(speech){
+  let n = 0;
+  for(const k in SAFE_REPLACE){
+    if(speech.includes(k)){ speech = speech.split(k).join(SAFE_REPLACE[k]); n++; }
+  }
+  return { text: speech, n };
+}
+
+function genScript(){
+  if(!spendCredits(2)) return;
+  const product = $('#sProduct').value.trim() || '这游戏';
+  const points = $('#sPoints').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);
+  const aud = $('#sAud').value.trim();
+  const cat = $('#sCat').value;
+  const target = parseInt($('#sWords').value)||180;
+  const P = AUDIENCE_PROFILES[cat] || AUDIENCE_PROFILES['MMO'];
+  const audience = aud || P.pic;
+
+  const v1 = genNative(product, points, P, audience, target);
+  const v2 = genMeme(product, points, P, audience, target);
+  const v3 = genTips(product, points, P, audience, target);
+  const s1 = scrubSensitive(v1.speech), s2 = scrubSensitive(v2.speech), s3 = scrubSensitive(v3.speech);
+  const totalScrub = s1.n + s2.n + s3.n;
+
+  $('#audBox').style.display='block';
+  $('#audText').innerHTML = '<b>'+cat+'</b>：'+P.pic+'<br>🎯 爽点：'+P.loves+'　🚫 雷区：'+P.hates+'<br>🧩 已按该画像生成话术'+(aud?('（目标人群：'+aud+'）'):'');
+
+  $('#outMeta').textContent = cat+' · 受众：'+audience+' · 目标 '+target+' 字 · 实际 版本一 '+s1.text.replace(/\s/g,'').length+' 字 / 版本二 '+s2.text.replace(/\s/g,'').length+' 字 / 版本三 '+s3.text.replace(/\s/g,'').length+' 字'+(totalScrub?(' · ⚠️ 已自动规避敏感词 '+totalScrub+' 处'):'');
+  $('#outSpeech1').textContent = s1.text;
+  $('#outSpeech2').textContent = s2.text;
+  $('#outSpeech3').textContent = s3.text;
+
+  $('#scriptOut').style.display='block';
+  $('#scriptEmpty').style.display='none';
+  window.__lastScript = { v1:s1.text, v2:s2.text, v3:s3.text, product, cat, aud:audience, words:target, count1:s1.text.replace(/\s/g,'').length, count2:s2.text.replace(/\s/g,'').length, count3:s3.text.replace(/\s/g,'').length };
+  $('#scriptOut').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ============ 灵感库 ============ */
+
+/* ============ 灵感库 ============ */
+/* ============ 云协同（jsonblob 公共存储） ============ */
+const SYNC_KEY = 'ou_sync_url';
+let __syncVersion = 0;
+function syncGetUrl(){ return $('#syncUrl').value.trim() || localStorage.getItem(SYNC_KEY) || ''; }
+function syncSetUrl(u){ localStorage.setItem(SYNC_KEY, u); $('#syncUrl').value = u; }
+function syncPayload(){
+  return { vault: vault, version: (__syncVersion||0)+1, updatedAt: Date.now(), name: '编导灵感工作台' };
+}
+async function syncPush(){
+  const url = syncGetUrl();
+  const payload = syncPayload();
+  try{
+    let res;
+    if(url){
+      res = await fetch(url, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      if(!res.ok) throw new Error('上传失败 HTTP '+res.status);
+    } else {
+      res = await fetch('https://jsonblob.com/api/jsonBlob', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      if(!res.ok) throw new Error('创建失败 HTTP '+res.status);
+      const loc = res.headers.get('Location') || '';
+      syncSetUrl('https://jsonblob.com'+loc);
+    }
+    __syncVersion = payload.version;
+    $('#syncState').textContent = '✓ 已同步 '+new Date().toLocaleTimeString('zh-CN');
+    toast(url ? '已上传到云端' : '云端空间已创建，链接已填入，复制发给团队');
+  }catch(e){
+    $('#syncState').textContent = '✗ '+e.message;
+    toast('同步失败：'+e.message);
+  }
+}
+async function syncPull(){
+  const url = syncGetUrl();
+  if(!url){ toast('先粘贴云端链接，或先点一次上传'); return; }
+  try{
+    const res = await fetch(url, { method:'GET' });
+    if(!res.ok) throw new Error('拉取失败 HTTP '+res.status);
+    const data = await res.json();
+    if(!data || !Array.isArray(data.vault)) throw new Error('云端数据格式不对');
+    const before = vault.length;
+    const seen = {};
+    data.vault.concat(vault).forEach(it=>{ if(it && it.id && !seen[it.id]) seen[it.id] = it; });
+    vault = Object.values(seen);
+    __syncVersion = data.version || 0;
+    saveVault();
+    renderVault(); renderDaily();
+    $('#syncState').textContent = '✓ 已拉取合并 '+before+' → '+vault.length+' 条 · '+new Date().toLocaleTimeString('zh-CN');
+    toast('已从云端拉取并合并');
+  }catch(e){
+    $('#syncState').textContent = '✗ '+e.message;
+    toast('拉取失败：'+e.message);
+  }
+}
+$('#btnSyncPush').addEventListener('click', syncPush);
+$('#btnSyncPull').addEventListener('click', syncPull);
+$('#syncAuto').addEventListener('change', ()=>{
+  localStorage.setItem('ou_sync_auto', $('#syncAuto').checked?'1':'');
+  if($('#syncAuto').checked && syncGetUrl()){ clearInterval(window.__syncTimer); window.__syncTimer = setInterval(syncPull, 60000); }
+  else if(!$('#syncAuto').checked && window.__syncTimer){ clearInterval(window.__syncTimer); window.__syncTimer = null; }
+});
+$('#syncUrl').value = localStorage.getItem(SYNC_KEY)||'';
+$('#syncAuto').checked = !!localStorage.getItem('ou_sync_auto');
+if($('#syncAuto').checked && syncGetUrl()){ window.__syncTimer = setInterval(syncPull, 60000); }
+
+let vFilter = 'all', vQuery = '';
+function renderVault(){
+  const kw = vQuery.toLowerCase();
+  let list = vault.filter(it=>{
+    if(vFilter!=='all' && it.type!==vFilter) return false;
+    if(!kw) return true;
+    return (it.title+' '+(it.content||'')+' '+(it.tags||[]).join(' ')).toLowerCase().includes(kw);
+  });
+  const stats = {
+    total: vault.length,
+    week: vault.filter(it=>Date.now()-it.createdAt < 7*864e5).length,
+    meme: vault.filter(it=>it.type==='meme').length
+  };
+  $('#stats').innerHTML = `
+    <div class="stat"><b>${stats.total}</b>全部灵感</div>
+    <div class="stat"><b>${stats.week}</b>本周新增</div>
+    <div class="stat"><b>${stats.meme}</b>收藏热梗</div>`;
+  $('#vaultEmpty').style.display = list.length ? 'none' : 'block';
+  const TYPE_NAME = {idea:'灵感', meme:'热梗', script:'脚本', note:'笔记'};
+  const TYPE_CLS = {idea:'cyan', meme:'red', script:'green', note:'yellow'};
+  $('#vaultList').innerHTML = list.map(it=>`
+    <div class="card vault-card">
+      <div class="tags" style="margin-top:0"><span class="chip ${TYPE_CLS[it.type]||''}">${TYPE_NAME[it.type]||it.type}</span>${(it.tags||[]).slice(0,3).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+      <div class="t" style="margin-top:8px">${esc(it.title||'(无标题)')}</div>
+      <div class="d">${esc(it.content||'')}</div>
+      <div class="vault-foot">
+        <span class="time">${new Date(it.createdAt).toLocaleDateString('zh-CN')}</span>
+        <button class="btn ghost sm" data-vact="copy" data-id="${it.id}">复制</button>
+        <button class="btn ghost sm" data-vact="edit" data-id="${it.id}">编辑</button>
+        <button class="btn ghost sm" data-vact="del" data-id="${it.id}">删除</button>
+      </div>
+    </div>`).join('');
+}
+let editingId = null;
+function openModal(id){
+  editingId = id;
+  $('#mTitle').textContent = id ? '编辑灵感' : '记一条';
+  if(id){
+    const it = vault.find(x=>x.id===id);
+    if(!it) return;
+    $('#mName').value = it.title; $('#mType').value = it.type;
+    $('#mBody').value = it.content||''; $('#mTags').value = (it.tags||[]).join(', ');
+  } else {
+    $('#mName').value=''; $('#mType').value='note'; $('#mBody').value=''; $('#mTags').value='';
+  }
+  $('#modal').classList.add('show');
+}
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(vault, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '灵感库备份-'+todayStr()+'.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('已导出 JSON 备份');
+}
+
+/* ============ 事件绑定 ============ */
+document.addEventListener('click', e=>{
+  const cl = e.target.closest('[data-copylink]');
+  if(cl){ copyText(cl.dataset.copylink); toast('链接已复制，粘贴到浏览器即可打开'); return; }
+  const t = e.target.closest('[data-act]');
+  if(t){
+    const act = t.dataset.act, title = t.dataset.title;
+    if(act==='copy') copyText(title);
+    if(act==='save'){
+      addItem('meme', title, '来自热榜收藏', [], 'trend');
+      toast('已收藏到灵感库'); renderVault();
+    }
+    if(act==='idea'){
+      addItem('idea', '选题角度：'+title, '用这个热梗做开场/切入点，30 秒内切回产品卖点。\n拍摄要点：前 3 秒抛梗，中间转产品，结尾 CTA。', ['选题','蹭热梗'], 'trend');
+      toast('选题已存入灵感库，可去脚本工坊细化'); renderVault();
+    }
+    return;
+  }
+  const gf = e.target.closest('[data-gf]');
+  if(gf){
+    document.querySelectorAll('[data-gf]').forEach(x=>x.classList.remove('active'));
+    gf.classList.add('active');
+    gameFilter = gf.dataset.gf; renderGame();
+    return;
+  }
+  const ga = e.target.closest('[data-gact]');
+  if(ga){
+    const pool = ga.dataset.list==='abs' ? ABSTRACT_MEMES : ga.dataset.list==='bgm' ? HOT_BGM : GAME_MEMES;
+    const gitem = pool.find(x=>x.id===ga.dataset.id);
+    if(gitem){
+      if(ga.dataset.gact==='save'){
+        addItem('meme', gitem.name, '【'+gitem.time+'】\n来源：'+gitem.source+'\n梗点/内容：'+(gitem.origin||gitem.usage), gitem.tags, 'game');
+        toast('已收藏到灵感库'); renderVault();
+      }
+      if(ga.dataset.gact==='copy'){ copyText(gitem.name+'｜'+(gitem.origin||gitem.usage)); }
+    }
+    return;
+  }
+  const af = e.target.closest('[data-af]');
+  if(af){
+    document.querySelectorAll('[data-af]').forEach(x=>x.classList.remove('active'));
+    af.classList.add('active');
+    absFilter = af.dataset.af; renderAbs();
+    return;
+  }
+  const bf = e.target.closest('[data-bf]');
+  if(bf){
+    document.querySelectorAll('[data-bf]').forEach(x=>x.classList.remove('active'));
+    bf.classList.add('active');
+    bgmFilter = bf.dataset.bf; renderBgm();
+    return;
+  }
+  const vt = e.target.closest('[data-vact]');
+  if(vt){
+    const act = vt.dataset.vact, id = vt.dataset.id;
+    if(act==='copy'){ const it = vault.find(x=>x.id===id); if(it) copyText(it.title+'\n'+it.content); }
+    if(act==='edit') openModal(id);
+    if(act==='del'){ removeItem(id); renderVault(); toast('已删除'); }
+    return;
+  }
+  const cp = e.target.closest('[data-copy]');
+  if(cp){ copyText(cp.dataset.copy); return; }
+  const di = e.target.closest('[data-idea]');
+  if(di){
+    $('#sProduct').value = di.dataset.idea.replace(/^[0-9]+\.\s*/,'');
+    $('#sPoints').value = '';
+    switchTab('script');
+    toast('选题已填入脚本工坊');
+    return;
+  }
+  const fc = e.target.closest('.fchip');
+  if(fc){
+    document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('active'));
+    fc.classList.add('active');
+    vFilter = fc.dataset.f; renderVault();
+  }
+});
+$('#tabs').addEventListener('click', e=>{
+  const tab = e.target.closest('.tab'); if(tab) switchTab(tab.dataset.tab);
+});
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab===name));
+  document.querySelectorAll('section.page').forEach(x=>x.classList.toggle('active', x.id==='page-'+name));
+  if(name==='vault') renderVault();
+  if(name==='game') renderGame();
+  if(name==='abstract') renderAbs();
+  if(name==='bgm') renderBgm();
+}
+$('#btnRefresh').addEventListener('click', ()=>refreshTrends(true));
+$('#btnDouyinSearch').addEventListener('click', ()=>{
+  const d = new Date();
+  window.open('https://www.douyin.com/search/'+encodeURIComponent(d.getFullYear()+'年'+(d.getMonth()+1)+'月热梗'), '_blank');
+  toast('已打开抖音搜索页（需要登录抖音账号）');
+});
+$('#btnSearchGame').addEventListener('click', ()=>{
+  const kw = $('#sProduct').value.trim();
+  if(!kw){ toast('先填游戏名'); return; }
+  const req = '编导助手，帮我查一下游戏【'+kw+'】：\n1. 游戏类型（角色养成/策略战斗/MMO/搜打撤…）\n2. 核心玩法一句话\n3. 目标受众\n4. 3 条能写进口播稿的卖点\n查好发我，我确认后你直接写三版本脚本。';
+  copyText(req);
+  toast('已复制查询请求，粘贴发给我即可，我查完自动帮你定好类型');
+});
+$('#btnScriptSample').addEventListener('click', ()=>{
+  const v1 = '最近老刷到夜幕之下\n没忍住下载玩了两天\n直接给我整上头了\n\n先说结论\n这游戏 真的可以\n\n你不当小白花女主\n你直接是掌权的那个\n开局就是一场复仇\n从废弃仓库捡起钥匙那一刻\n故事就开始了\n\n意式风情的背景\n剧情好看到想通宵\n五位风格完全不同的男角色\n温柔的危险的忠犬的\n总有一款戳你\n\n立绘精致 抽卡保底也实在\n不逼氪 慢慢玩也能攒\n反正我这两天是没停下来\n\n也不是打广告\n就是觉得挺好 想跟你们说一声\n闲着也是闲着\n去试试呗 不好玩你来骂我';
+  const v2 = '（开场玩梗：隔壁来了个正太）\n本来我以为这波是来搞笑的\n结果玩上夜幕之下\n直接笑不活了\n\n别的游戏 你是被攻略的那个\n这里 你才是掌权的那个\n五个性子完全不同的男角色\n轮着来找你\n\n剧情那叫一个带感\n开局就给你来一场复仇大戏\n从废弃仓库捡起钥匙\n后面一路高能\n\n画风精致到截图停不下来\n抽卡 70 抽保底 心里有底\n哈哈哈哈\n谁懂啊 我本来只想随便玩玩\n结果一坐就是一晚上\n\n学会了没\n学会的赶紧上号\n一起整活';
+  const v3 = '还有人没玩夜幕之下吗\n今天这条 给你盘明白了\n\n1. 开局别急 先把主线推完\n复仇主线里藏着大量剧情\n看完你就知道这游戏有多带感\n\n2. 男角色别急着全收\n先看邀约剧情再决定\n每个角色的风格和立绘\n都配了专属剧情\n\n3. 抽卡记住保底线\n70 抽必出六星\n日常资源攒一攒\n零氪也能抽得舒服\n\n4. 养成认准映像\n每个风格配一个映像\n分三个部位\n优先升主力角色的\n\n记住这几点\n直接少走一周弯路\n还有啥不懂的\n评论区问我 看到就回';
+  $('#scriptOut').style.display='block';
+  $('#scriptEmpty').style.display='none';
+  $('#audBox').style.display='none';
+  $('#outMeta').textContent = '标准输出示例 · 夜幕之下（乙女女性向）· 版本一171字/版本二174字/版本三183字 —— 短句分行、活人感、规避敏感词（不说黑手党/黑帮/男主）';
+  $('#outSpeech1').textContent = v1;
+  $('#outSpeech2').textContent = v2;
+  $('#outSpeech3').textContent = v3;
+  window.__lastScript = { v1:v1, v2:v2, v3:v3, product:'夜幕之下', cat:'乙女女性向', aud:'女性向玩家', words:180, count1:171, count2:174, count3:183 };
+  toast('已载入夜幕之下三版本标准示例');
+});
+$('#btnCheck').addEventListener('click', runCheck);
+$('#btnCheckClear').addEventListener('click', ()=>{ $('#checkText').value=''; $('#checkResult').style.display='none'; });
+$('#btnCheckSample').addEventListener('click', ()=>{
+  $('#checkText').value = '这是全网第一的好产品，效果立刻见效，彻底根治你的烦恼！央视推荐，官方指定，仅限今天免费领取，错过后悔一辈子！';
+  runCheck();
+});
+$('#btnCheckScript').addEventListener('click', ()=>{
+  if(!window.__lastScript){ toast('先生成脚本再检测'); return; }
+  const s = window.__lastScript;
+  $('#checkText').value = '【版本一】\n'+s.v1+'\n\n【版本二】\n'+s.v2+'\n\n【版本三】\n'+s.v3;
+  switchTab('check');
+  runCheck();
+});
+$('#btnAddMeme').addEventListener('click', ()=>{
+  const title = $('#memeTitle').value.trim();
+  if(!title){ toast('先写点内容'); return; }
+  const tag = $('#memeTag').value.trim();
+  addItem('meme', title, '手动收录热梗'+(tag?'（'+tag+'）':''), tag?[tag]:[], 'manual');
+  $('#memeTitle').value=''; $('#memeTag').value='';
+  toast('已存入灵感库'); renderVault();
+});
+$('#btnGen').addEventListener('click', genScript);
+$('#sCat').addEventListener('change', ()=>{
+  const P = AUDIENCE_PROFILES[$('#sCat').value] || AUDIENCE_PROFILES['MMO'];
+  $('#audPreview').innerHTML = '🎯 类型受众分析：'+$('#sCat').value+' — '+P.pic+'；爽点：'+P.loves+'；雷区：'+P.hates+'。已根据此画像生成话术。';
+});
+document.querySelectorAll('[data-copyver]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    if(!window.__lastScript){ toast('先生成脚本'); return; }
+    copyText(window.__lastScript['v'+b.dataset.copyver]);
+    toast('已复制版本'+b.dataset.copyver);
+  });
+});
+$('#btnSaveScript').addEventListener('click', ()=>{
+  if(!window.__lastScript) return;
+  const s = window.__lastScript;
+  const content = '【'+s.cat+' · 三版本口播稿 · 目标'+s.words+'字】\n\n── 版本一 · 原生安利（'+s.count1+'字）──\n'+s.v1+'\n\n── 版本二 · 抽象整活（'+s.count2+'字）──\n'+s.v2+'\n\n── 版本三 · 干货攻略（'+s.count3+'字）──\n'+s.v3;
+  addItem('script', '口播稿×3：'+s.product, content, [s.cat], 'script');
+  toast('3 个版本已存入灵感库'); renderVault();
+});
+$('#btnCopyAll').addEventListener('click', ()=>{
+  if(!window.__lastScript) return;
+  const s = window.__lastScript;
+  copyText('【版本一·原生安利】\n'+s.v1+'\n\n【版本二·抽象整活】\n'+s.v2+'\n\n【版本三·干货攻略】\n'+s.v3);
+  toast('已复制全部 3 个版本');
+});
+$('#vSearch').addEventListener('input', e=>{ vQuery = e.target.value.trim(); renderVault(); });
+$('#btnExport').addEventListener('click', exportJSON);
+$('#btnAddNote').addEventListener('click', ()=>openModal(null));
+$('#mSave').addEventListener('click', ()=>{
+  const title = $('#mName').value.trim() || '(无标题)';
+  const type = $('#mType').value;
+  const content = $('#mBody').value.trim();
+  const tags = $('#mTags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+  if(editingId){
+    const it = vault.find(x=>x.id===editingId);
+    if(it){ it.title=title; it.type=type; it.content=content; it.tags=tags; it.updatedAt=Date.now(); saveVault(); }
+  } else {
+    addItem(type, title, content, tags, 'manual');
+  }
+  $('#modal').classList.remove('show');
+  renderVault(); toast('已保存');
+});
+$('#mCancel').addEventListener('click', ()=>$('#modal').classList.remove('show'));
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') $('#modal').classList.remove('show'); });
+
+/* ============ 启动 ============ */
+applyStyleMode(localStorage.getItem('ou_style')||'cute');
+applyThemeMode(localStorage.getItem('ou_theme')||'light');
+applyAccent(localStorage.getItem('ou_accent')||'pink');
+$('#styleSel').value = localStorage.getItem('ou_style')||'cute';
+$('#themeSel').value = localStorage.getItem('ou_theme')||'light';
+$('#accentSel').value = localStorage.getItem('ou_accent')||'pink';
+loadStore();
+loadCredits();
+renderDaily();
+renderDailyIdeas();
+renderTrends();
+renderMini();
+renderGame();
+renderAbs();
+renderBgm();
+renderVault();
+refreshTrends(false);
+</script>
+</body>
+</html>
