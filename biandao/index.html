@@ -668,27 +668,27 @@
 
           <div style="background:var(--card2);border:1.5px dashed var(--line2);border-radius:14px;padding:14px;margin-bottom:14px">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-              <b style="font-size:15px">版本一 · 原生安利</b>
-              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px">活人感 · 朋友式推荐 · 无广告腔</span>
-              <button class="btn ghost sm" data-copyver="1" style="margin-left:auto">📋 复制版本一</button>
+              <b style="font-size:15px" id="verLabel1">版本一</b>
+              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px" id="verBadge1">活人感 · 无广告腔</span>
+              <button class="btn ghost sm" data-copyver="1" style="margin-left:auto" id="btnCopy1">📋 复制</button>
             </div>
             <div class="script-wrap" id="outSpeech1" style="white-space:pre-wrap;font-size:14.5px;line-height:2"></div>
           </div>
 
           <div style="background:var(--card2);border:1.5px dashed var(--line2);border-radius:14px;padding:14px;margin-bottom:14px">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-              <b style="font-size:15px">版本二 · 抽象整活</b>
-              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px">热梗融合 · BGM卡点 · 反差搞笑</span>
-              <button class="btn ghost sm" data-copyver="2" style="margin-left:auto">📋 复制版本二</button>
+              <b style="font-size:15px" id="verLabel2">版本二</b>
+              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px" id="verBadge2">热梗融合 · 反差搞笑</span>
+              <button class="btn ghost sm" data-copyver="2" style="margin-left:auto" id="btnCopy2">📋 复制</button>
             </div>
             <div class="script-wrap" id="outSpeech2" style="white-space:pre-wrap;font-size:14.5px;line-height:2"></div>
           </div>
 
           <div style="background:var(--card2);border:1.5px dashed var(--line2);border-radius:14px;padding:14px;margin-bottom:14px">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-              <b style="font-size:15px">版本三 · 干货攻略</b>
-              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px">教学向 · 有用信息 · 引导互动</span>
-              <button class="btn ghost sm" data-copyver="3" style="margin-left:auto">📋 复制版本三</button>
+              <b style="font-size:15px" id="verLabel3">版本三</b>
+              <span style="font-size:12px;background:#fff;border-radius:999px;padding:2px 10px" id="verBadge3">教学向 · 引导互动</span>
+              <button class="btn ghost sm" data-copyver="3" style="margin-left:auto" id="btnCopy3">📋 复制</button>
             </div>
             <div class="script-wrap" id="outSpeech3" style="white-space:pre-wrap;font-size:14.5px;line-height:2"></div>
           </div>
@@ -700,7 +700,7 @@
           </div>
         </div>
         <div class="card" id="scriptEmpty">
-          <div class="empty">选好游戏类型，填上卖点，点「生成 3 个版本」<br><span style="font-size:12px">原生口播稿：活人感 · 无广告腔 · 短句分行 · 无标题 · 无分镜 · 每次生成随机换梗</span></div>
+          <div class="empty">选好游戏类型，填上卖点，点「生成 3 个版本」<br><span style="font-size:12px">原生口播稿：活人感 · 无广告腔 · 短句分行 · 无标题 · 无分镜 · 创意方向随游戏类型变化</span></div>
         </div>
       </div>
     </div>
@@ -1518,103 +1518,126 @@ const AUDIENCE_PROFILES = {
   '开放世界': { pic:'18-30岁，探索型玩家，吃自由度、画质和探索惊喜', loves:'自由探索、画质、任务多样性、风景', hates:'空气墙、强制任务、内容空洞', hooks:['这地图，大到离谱','探索党狂喜','风景好到能当壁纸'], memes:['中国人会飞','哇哦，这也太爽了吧'], fills:['地图大，探索不重复','随便走走都是风景','支线比主线还精彩','自由度拉满，想干嘛干嘛','画质拉满，截图停不下来','每个角落都有惊喜'] }
 };
 
+/* ============ 创意方向池：每类游戏独立框架，拒绝套模板 ============ */
+const CREATIVE_FRAMEWORKS = {
+  '乙女女性向':[
+    {id:'native',name:'原生安利',openers:['最近老刷到{product}，没忍住下载玩了两天，直接给我整上头了。','朋友疯狂安利{product}，一开始我是拒绝的。现在：真香。','说实话，被{product}的新PV骗进来了，但玩下来，真不亏。'],closers:['也不是打广告，就是觉得挺好，想跟你们说一声。闲着也是闲着，去试试呗。','说多了像托，但我真金白银充了，信我一次。','别的不多说，自己下一个，玩半小时就懂了。'],body:['开场一句人话，然后讲角色或剧情怎么戳你','不放截图级别的描述，用一两句话带出沉浸感','避开"男主""抽卡"等干巴的词，用你日常聊天的语气']},
+    {id:'suspense',name:'剧情悬念',openers:['这游戏开场就是一场复仇，你猜怎么着——女主不是白莲花，她是下棋的那个人。','在{product}里面，一开局捡到的东西，就决定了后面整个走向。','{product}的文案组是不是偷偷进修了推理小说？第一章就把我看傻了。'],closers:['后面不剧透，故事真的能打，自己玩。','剧情党放心冲，文本量够看半个月。','第一章免费，看完觉得不值回来骂我。'],body:['用一个悬念或反转开场，像在讲八卦','描述世界观而不是罗列功能，让观众自己好奇','适当留白："后面还有更离谱的，但我不说了"']},
+    {id:'contrast',name:'反差安利',openers:['本来以为就是个普通恋爱手游，结果开局让我选"复仇路线"还是"隐忍路线"——这剧本谁写的？','我对乙女游戏的刻板印象全被{product}打碎了。','谁再说乙女游戏没深度，我直接把{product}甩他脸上。'],closers:['所以说，别被封面骗了，比你想的硬核多了。','格局打开，好游戏不分类型。试试。','玩过的都懂，没玩过的快下一个。'],body:['先说一个常见的刻板印象，然后当场打脸','用具体例子证明"这游戏不是你以为的那样"','语气可以带点小骄傲："看，我说对了吧"']},
+    {id:'meme',name:'抽象整活',openers:['（开场玩梗：{meme}）本来以为这波是来搞笑的，结果玩上{product}，直接出不去了。','姐妹们，我本来只是去{product}里截个图当壁纸，结果现在：主线推完了，好感度刷满了。','（画面：名场面混剪）这游戏的问题是——你永远猜不到下一秒的发展。'],closers:['谁懂啊，本来只想随便玩玩，一坐一晚上。学会了没？上号！','这游戏有种魔力：打开就关不掉。不信去试。','友情提示：睡前别玩，容易通到天亮。'],body:['开篇就玩梗制造笑点，然后快速切入正题','用"谁懂啊""哈哈哈哈"这种活人语气','在好笑和好玩的交界处悄悄安利']},
+    {id:'tips',name:'干货攻略',openers:['还有人没玩{product}吗？今天这条，给你盘明白了。','{product}新手最容易踩的坑，我帮你们试过了，看这条少走一周弯路。','玩了两周的老玩家，给你几条不剧透但很有用的建议。'],closers:['记住这几点，直接省一周时间。还有啥不懂的，评论区问我。','收好这份经验礼包，后面越玩越顺。','觉得有用就收藏，下次找不到别怪我。'],body:['分条列出，像给朋友发语音一样说干货','每条配一句"为什么"——不是干巴巴的列表','语气靠谱但不装："这我试过了，真的有用"']},
+    {id:'emotion',name:'情感共鸣',openers:['玩{product}的时候，有一段剧情让我直接泪崩——不是因为它虐，是因为太真实了。','说实话，我玩乙女游戏好几年了，能记住每个角色名字的，{product}是第一个。','不是所有"陪伴感"都能做出来的，{product}做到了。'],closers:['好的游戏不一定轰动，但会在某个瞬间打动你。去试试。','去试试，说不定你也会找到那个打动你的故事。','玩过的人应该都懂我在说什么。'],body:['找到一个真实的情感切入点（孤独、陪伴、被理解）','用自己的感受说话，不要用官方文案腔','让观众觉得"这不就是我吗"']}
+  ],
+  'MMO':[
+    {id:'social',name:'兄弟集结',openers:['一个人玩没意思？来{product}，兄弟喊一声人就齐了。','这游戏最值钱的不是装备，是每天晚上喊你上线的那几个ID。','上周拉了个退游三年的朋友进{product}，他现在比我还肝。'],closers:['公会里天天有人唠嗑，上线就是一群人。现在入坑还赶得上。','说真的，找个靠谱公会，体验翻倍。来试试。','兄弟一起玩的游戏才是好游戏。上号。'],body:['强调"跟朋友一起"的感受，不空喊口号','举具体场景：公会战、组队副本、深夜聊天','让观众想起自己跟朋友开黑的快乐']},
+    {id:'scale',name:'世界震撼',openers:['{product}的地图大到什么程度——我玩了三天还没出新手村的地图。','第一次进{product}主城的时候，我停了五分钟没动，就在看风景。','手机能跑出这种大世界，说实话我是震惊的。'],closers:['地图大到你逛不完，每个角落都有东西。来逛逛。','大世界不鬼服，才敢放心玩。{product}做到了。','随便走走都是风景，截图能当壁纸。'],body:['用具体的"大"来建立画面感："从南到北飞了十分钟"','描述探索的惊喜感而不是空洞的"画面好"','把"不鬼服"作为安心理由自然带出来']},
+    {id:'trade',name:'自由交易',openers:['玩{product}最爽的一刻：打到好装备挂交易所，十分钟被秒了。','终于找到一个装备全靠打、交易全靠市场的游戏了。','你打到好装备可以自己用也可以拿去买——真正的自由。'],closers:['交易自由装备靠打，说多了没用，自己上去试。','现在能留住人的手游不多，{product}算一个。','不逼氪不杀猪，装备值钱。良心手游这四个字它担得起。'],body:['用"打到装备→卖出→到账"的流程制造爽感','强调公平性："不是氪佬的天下，是打手的天堂"','描述经济系统的真实感，让玩家觉得"值"']},
+    {id:'nostalgia',name:'情怀召唤',openers:['还记得当年通宵砍怪的日子吗？{product}把那种感觉还给你了。','有些游戏玩的是青春，{product}就是。登上去那一刻直接回忆杀。','十几年了，终于找到一款能让我想起当年网吧开黑感觉的手游。'],closers:['情怀这东西一碰就上头。老玩家集合。','当年一起攻沙的兄弟还在，就差你了。','不打情怀牌但它真的就是那个味道。回来看看。'],body:['用一句具体的老游戏记忆开场，不是空洞"怀旧"','对比"当年"和"现在"，点出不变的核心体验','语气温暖但不煽情，像老友叙旧']},
+    {id:'meme',name:'抽象整活',openers:['（开场：{meme}）玩{product}第三天，我已经做梦都在打副本了。','别人玩{product}：认真配装。我玩{product}：穿最丑的时装在主城跳舞。','这游戏最大的乐趣不是打怪，是公会频道吹水到凌晨三点。'],closers:['游戏好不好玩，看公会聊天记录就知道了。{product}的公会聊天记录能出书。','来，上号，别墨迹。','反正也是闲着，进来看看呗，又不花钱。'],body:['用夸张但真实的搞笑场景开场','把"好玩"翻译成具体的搞笑时刻','自嘲式安利比硬推有效十倍']},
+    {id:'tips',name:'新手指南',openers:['{product}新手第一天该干嘛？别瞎跑，这条给你捋清楚。','玩了一个月的老玩家，给新人的五条最实在建议。','刚进{product}最容易犯的错，我帮你们踩过了。'],closers:['按这个节奏，三天跟上大部队。有问题评论区问。','上手不难，但要玩好需要方向。这条就是方向。','收藏一下，第一周每天都用得到。'],body:['列出优先级而不是流程："先做什么再做什么"','每条建议配一两个字的理由，简洁有力','语气像老玩家带新人：靠谱，实在，不装']}
+  ],
+  '搜打撤':[
+    {id:'risk',name:'高风险高回报',openers:['进{product}选高级图，带满装备，十分钟后要么暴富要么白给——这才是搜打撤的魅力。','一把赚十万还是一把亏到底，全看你敢不敢进那个门。','撤离成功那一刻，心跳比吃鸡还快。{product}就是这种感觉。'],closers:['高风险高回报，玩的就是心跳。敢不敢来一把？','装备带不带得出来，全看这一手。来试试。','撤离成功那一刻的爽感，什么游戏都给不了。'],body:['场景化描述："蹲在撤离点，听着脚步声越来越近"','强化"风险=乐趣"的叙事逻辑','用真金白银般的紧张感拉观众入戏']},
+    {id:'tactics',name:'战术博弈',openers:['{product}不是刚枪游戏，是心理战。每一步都要想：对面可能在哪个角落等着。','你以为在搜物资，其实每一步都有人看着。这游戏的博弈感，绝了。','高价值物资就摆在那，敢拿吗？拿了能活着出去吗？'],closers:['局内博弈，步步是心理战。有胆来。','不是枪法好才能赢，脑子好才能活。试试。','每一局都像开盲盒，永远猜不到下个转弯。'],body:['用心理博弈的叙事结构："你以为→但对方已经→最后你"','强调决策的深度感和不确定性','把每场对局讲成一个小故事']},
+    {id:'meme',name:'抽象整活',openers:['（开场：{meme}）舔包舔到一半被偷，这集我看过太多次了。','{product}最魔幻：你蹲了一个人十分钟，结果他也蹲了你十分钟。','这游戏教会我：包里装得再满，出不去就是给别人攒的。'],closers:['舔到好包那一刻什么都值了。来一把。','只有玩过的人才懂。没玩过的下一个，你就懂了。','笑归笑，这游戏是真的好。试试不亏。'],body:['用搜打撤玩家的共同惨痛经历制造共鸣','自黑式幽默："我死了但很快乐"','在笑声中悄悄传递游戏的刺激感']},
+    {id:'team',name:'团队配合',openers:['找三个靠谱队友进{product}，打法完全不一样。一个蹲点一个断后一个舔包——配合好胜率翻倍。','单排是恐怖游戏，组排是战术游戏。找个靠谱车队体验天差地别。','昨晚车队四连撤——队友靠谱，撤离率直接拉满。'],closers:['找个靠谱车队，这游戏才真正开始。没队友？评论区组。','跟朋友开黑，输赢都快乐。拉上兄弟来试试。','队友靠谱撤离率翻倍。你有固定车队了吗？'],body:['描述组队配合的具体场景和分工','强调"好队友"的价值——比装备还重要','用车队成功撤离的画面收尾，正能量']},
+    {id:'contrast',name:'对比反差',openers:['玩过吃鸡，以为搜打撤就是换个皮？完全不是。{product}的深度比我预期的多了好几层。','从吃鸡转{product}第一天：枪法好以为能赢，结果连撤离点都找不到。','之前玩同类总遇到外挂，{product}在这方面做得真的不一样。'],closers:['之前玩过类似的，来试试{product}，你会感受到什么叫升级版。','别拿老眼光看新游戏，下一个试试。','好不好玩，打一局就知道。'],body:['对比一个观众熟悉的游戏类型来建立参照系','明确指出{product}在哪些维度上做得更好','语气客观不贬低竞品："不是说它不好，只是这个更好"']},
+    {id:'tips',name:'新手教学',openers:['{product}新人最全避坑指南：别一上来进高级图，别带满装备裸奔，别信任何"友好"的人。','玩了一周总结的新手攻略，三分钟看完少死十次。','新人进{product}最该做的三件事和绝对不能做的三件事。'],closers:['按这个来，第一周撤离率能上50%。有问题随时问。','新手最大敌人不是对面，是不熟悉机制。看完起飞。','收好，死多了别怪我没提醒。'],body:['每条建议都是血泪教训，不是教科书','用"我之前犯过的错"的口吻，降低观众防备','简洁果断，每句话都要有用']}
+  ],
+  '休闲小游戏':[
+    {id:'relax',name:'解压放松',openers:['下班回家只想瘫着，然后打开{product}，一抬头两小时过去了，压力全消。','这游戏的魔力就是：不觉得累，反而越玩越放松。','最近压力大？试试{product}，真的有效。'],closers:['不占时间随时来一把，解压效果拉满。','不用动脑纯放松，下班后专属。','压力大的时候就靠它了。'],body:['用具体的放松场景代入："躺沙发上/通勤/午休"','不夸大，真诚地说"就是很舒服"','让观众感觉这是给自己的小礼物']},
+    {id:'cute',name:'可爱暴击',openers:['{product}的画风可爱到我一个直男都忍不住截图发朋友圈。','这游戏可爱到犯规！每个角色都想戳一下。','有没有跟我一样——不是为了过关就是为了看角色卖萌的？'],closers:['画风软乎乎的，看着就开心。快去下。','光看画风就值了，何况还好玩。','越玩越上头，关键看着心情就好。'],body:['用具体视觉细节触发"好可爱"的反应','不需要太多文字，让画面感自己说话','轻松愉快的语气本身就是安利']},
+    {id:'time',name:'碎片时间',openers:['通勤十分钟排队五分钟，打开{product}刚刚好。一把一分钟，想停随时停。','这才是真正的摸鱼神器——boss来了直接关，回来还能接着玩。','等了那么久，终于找到能在地铁上安心玩的游戏了。'],closers:['关卡短一两分钟，手机里留一个随时用。','不占时间，通勤摸鱼专属。','走到哪玩到哪，没压力。'],body:['描述真实的生活场景："地铁上/排队/等人"','强调"即开即玩、即关即停"的零负担感','让忙的人觉得"这游戏是给我准备的"']},
+    {id:'meme',name:'抽象整活',openers:['（开场：{meme}）我玩{product}的日常：信心满满点进去，三分钟后："我菜鸡？不可能！"再来一把。','怀疑这游戏有魔法——打开之后时间流速会变快。','本来只想玩一把，结果地铁坐过站了。{product}你赔我。'],closers:['谁懂啊，一玩就停不下来但又真的很放松。','反正闲着也是闲着，下一个试试。','笑死，这游戏有毒但很快乐。'],body:['自嘲"上瘾"的经历，制造共鸣','用夸张但不失真的小故事开场','把轻度游戏的好玩翻译成搞笑日常']},
+    {id:'challenge',name:'上头挑战',openers:['以为是个简单小游戏？第30关之后你就知道了。{product}的难度曲线是魔鬼设计的吧。','别人玩{product}：轻松解压。我玩{product}：面色凝重一定要三星。','嘴上说休闲，实际上为了三星重开了八次。'],closers:['越玩越上头，三星强迫症慎入。','看着简单玩起来上头。不信试试。','温馨提示：可能会激发你的胜负欲。'],body:['利用轻度游戏"看起来简单实际深"的反差','描述"我一定要过关"的执念，制造共鸣','适合有挑战性的休闲游戏，不适用纯放置类']},
+    {id:'share',name:'社交分享',openers:['已经安利给身边五个人，现在大家每天都在比关卡。','同事看我午休在玩，问了一句"什么游戏"然后也下了。','{product}成了办公室团建项目——午休一起比分数。'],closers:['好玩的游戏会自己传开，{product}就是。带上朋友来。','拉上朋友，快乐翻倍。','去试试，然后回来告诉我卡在哪关。'],body:['用"传染性"来证明游戏的好玩','描述真实社交场景：同事/朋友/家人','让观众产生"我也要推荐给别人"的冲动']}
+  ],
+  '仙侠修仙':[
+    {id:'fantasy',name:'修仙沉浸',openers:['从炼气到飞升，{product}把修仙那套体系做进了骨头里。不是套皮，是真的有修仙味。','开局一把剑，剩下全靠飞。{product}的御剑飞行做得太对味了。','渡劫成功那一刻，全服公告弹出来——那成就感谁玩谁知道。'],closers:['从炼气到飞升一路有盼头。修仙人的快乐只有修仙人懂。','洞府一坐境界自己涨。修仙不肝挂机也变强。','画风是真好，截图当壁纸。去试试。'],body:['用修仙文的叙事节奏："从炼气到大乘，每一步都有仪式感"','描述渡劫/飞升/御剑等标志性体验','语气带一点修仙小说的古风但不矫情']},
+    {id:'visual',name:'国风画质',openers:['{product}的画质截图不用修就能发朋友圈。国风美术做到这个水平真的少见。','玩了一个月，手机里存了快一百张截图。每一帧都是壁纸。','手机端能把仙侠画质做到这个水平的，{product}是我见过最好的。'],closers:['光看风景就值了，何况是真好玩。','随便走走都是风景，国风美术巅峰。','画质拉满，截图停不下来。'],body:['用视觉冲击开场："画面太美我停了一会"','具体描述美术风格而不是空洞"好看"','把"截图当壁纸"作为自然收尾']},
+    {id:'meme',name:'抽象整活',openers:['（开场：{meme}）别人修仙：打坐闭关。我修仙：在宗门门口跳舞一整天。','{product}渡劫有全服围观功能——上次渡劫失败了，全服都看到了，社死现场。','修仙最大快乐不是飞升，是踩剑上在天上飞的时候被萌新围观。'],closers:['渡劫场面全服围观，有胆来。','修仙不一定要高冷，快乐修仙才是正道。上号。','笑归笑，御剑飞行真的快乐。'],body:['用修仙玩家才能get到的梗制造笑点','在荒诞中安利："这游戏居然可以这样玩"','把修仙的严肃感打破反而更有吸引力']},
+    {id:'growth',name:'养成进阶',openers:['{product}的养成线，每突破一个大境界都有新玩法解锁。不重复不无聊。','玩{product}上瘾的点：每天醒来境界涨一截，明天又解锁新招式——这种期待感其他游戏给不了。','养成系统做得好不好，看玩家愿不愿充。{product}的养成，我愿意。'],closers:['养成线清晰不迷路，每突破都有新东西。修仙人的快乐。','修仙不肝不氪但成长感不缩水。试试。','从练气到飞升每一步都有盼头。'],body:['描述"每天都有新期待"的成长感','用具体的境界/功法来建立系统深度','强调"不逼氪也能突破"来降低门槛']},
+    {id:'tips',name:'修仙攻略',openers:['{product}新手最该优先升什么？不是等级，是功法。这条给你捋清楚。','玩了一个月的渡劫老玩家，给你几条修仙路上的实在建议。','别一上来就急着飞升，先把门派和功法摸清楚。'],closers:['修仙路上少走弯路，收好。有问题评论区问。','按这个来，一个月到金丹不是问题。','功法选对了，事半功倍。'],body:['用修仙术语自然融入攻略（金丹/渡劫/功法）','给优先级而不是流程表','语气像门派师兄姐带新人']},
+    {id:'contrast',name:'去伪存真',openers:['市面上仙侠游戏太多，十个九个换皮。{product}是我玩过最不像换皮的仙侠手游。','我对仙侠手游的期待已经很低了——被换皮坑太多次。但{product}真的不一样。','别被仙侠手游标签劝退，{product}跟你想象的不一样。'],closers:['仙侠手游里的一股清流，不换皮不割韭菜。试试。','别拿老眼光看新游戏，下一个试试。','玩过的都知道这不是吹的。'],body:['先承认市面上坑货多，建立信任','用具体对比点证明{product}的不同','语气诚恳："我也不信的，但真玩下来服了"']}
+  ],
+  '动作冒险':[
+    {id:'native',name:'原生安利',openers:['最近老刷到{product}，没忍住下了，打击感这东西一上手就骗不了人。','朋友说{product}打起来很爽我不信，结果第一场BOSS战就上头了。','玩了一天{product}，我觉得可以认真说说了。'],closers:['也不是打广告就是觉得挺好。闲着也是闲着，试试。','说多了像托，但手感这东西骗不了人。自己去试。','好不好玩，下一个打两把就知道。'],body:['开篇直接讲核心体验——打击感/操作/战斗','用一两场具体战斗的描述来建立画面感','短句快节奏，像动作游戏本身的节奏']},
+    {id:'meme',name:'抽象整活',openers:['（开场：{meme}）玩{product}打BOSS：前三十秒我在秀操作，后三十秒我在满地找药。','这游戏教会我：连招搓得再帅，BOSS一个AOE该躺还是躺。','（画面：被BOSS虐的名场面）但就是因为难，过的时候才爽。'],closers:['被虐了十次过了那一下，什么都值了。上号接着打。','谁懂啊，打完手都在抖。但爽。','笑归笑，这游戏是真的能打。试试。'],body:['用自嘲式"被虐"经历制造共鸣','把"难"转化成"爽"的铺垫','在搞笑中传递"这游戏有深度"']},
+    {id:'tips',name:'操作教学',openers:['{product}这套连招，会了跟不会完全是两个游戏。今天给你拆清楚。','打不过BOSS？不是等级问题，是机制没摸透。这条给你讲明白。','玩了五十个小时之后才发现：之前白玩了。这条是给你的捷径。'],closers:['会了这套，BOSS战体验翻倍。去练练。','看完去打一把，你就知道差别了。','收藏，练熟了你就是大佬。'],body:['拆解一个具体的操作技巧','用新老玩家对比来增强说服力','语气像格斗游戏老师傅带徒弟']},
+    {id:'world',name:'世界探索',openers:['{product}的地图设计师是不是偷偷在藏东西？玩了二十小时还能发现新区域。','这游戏最惊喜的不是BOSS战，是瞎逛时发现的隐藏区域。','地图里藏的东西比你想象的还多。'],closers:['地图设计有魂，探索党狂喜。来逛逛。','每个角落都有惊喜，这态度我服。','随便走走都是发现，赶紧下一个。'],body:['强调探索的密度和惊喜感','用具体隐藏发现来激发好奇心','把"地图设计好"翻译成"走几步就有新东西"']},
+    {id:'boss',name:'BOSS名场面',openers:['{product}这个BOSS，你们一定要亲自打一次。光看视频根本感受不到那种压迫感。','第一次遇到最终BOSS，BGM一变我就知道——好戏来了。','这个BOSS的设计有多用心？你会发现它的每一招都在讲故事。'],closers:['BOSS战做成这样，制作组是认真的。去挑战一下。','打过的都懂，没打过的去感受一下。','这不是BOSS，这是艺术品。'],body:['把BOSS战当成一个"事件"来讲述','描述氛围（BGM/场景/招式）而不只是打法','让观众产生"我也要亲身体验"的欲望']},
+    {id:'contrast',name:'主机级对比',openers:['手机上的{product}，打击感居然不输主机游戏。这真的让我很意外。','玩过主机动作游戏的，试试{product}在手机上能做到什么程度。','之前不信手游能做好动作，{product}让我收回了这句话。'],closers:['手游能做到这个程度，值得尊重。下一个试试。','别拿手机游戏的旧标准来量它。','出圈不是没道理的，玩了就懂。'],body:['用主机/PC玩家的视角来评判，更有说服力','具体说哪里像主机游戏（帧率/反馈/设计）','语气客观："我不敢信，但玩了确实服"']}
+  ],
+  '卡牌放置':[
+    {id:'idle',name:'挂机真香',openers:['{product}最良心的地方：你睡觉的时候战力也在涨。醒来第一件事就是收菜。','社畜党终极答案——上线五分钟收完资源，下班再好好配阵容。','离线也在变强，这才是尊重玩家时间的游戏。'],closers:['不肝不氪，轻松养老。社畜必备。','上线收菜下线变强，打工人福音。','适合通勤摸鱼来两把。'],body:['强调"不花时间也能变强"的核心爽点','用社畜/打工人的真实场景代入','把"放置"的优点翻译成"对你的生活友好"']},
+    {id:'collect',name:'抽卡快乐',openers:['{product}的抽卡，十连能出双黄的概率，比我前一个游戏高太多了。','终于有个游戏领日常资源够抽上几发——不用等一周才能抽一次。','抽卡出货那一刻的快乐，谁玩谁知道。'],closers:['抽卡资源给得大方，零氪也能玩得舒服。','不逼氪不造假，良心抽卡。去试试。','收集党的快乐就是这么简单。'],body:['描述抽卡的真实爽感而不是虚的广告','强调"零氪也能抽得爽"来降低门槛','用出货率和资源获取量来建立信任']},
+    {id:'team',name:'阵容搭配',openers:['{product}的阵容搭配真的很有讲究——换了两个角色，输出翻了三倍。','这游戏最上头的不是抽卡，是研究阵容配队。一试就是一下午。','配队配出combo的那一刻，比抽到SSR还爽。'],closers:['阵容搭配有深度，不是无脑堆战力。去研究研究。','越配越上瘾，策略玩家的快乐。','试试这套搭配，你会回来谢我。'],body:['用具体阵容搭配例子来展示深度','描述"试出来combo"的惊喜感','让策略党觉得"这游戏有点东西"']},
+    {id:'meme',name:'抽象整活',openers:['（开场：{meme}）玩{product}抽卡抽到心态崩了，结果下一发就出了。</rant>','别人抽卡：欧皇十连三黄。我抽卡：保底见。但还是很快乐。','抽卡游戏最大的魅力：你永远不知道下一发是什么。'],closers:['抽卡一时爽，一直抽一直爽。上号。','保底人集合！但有保底就是良心。','谁懂抽卡人的快乐啊。'],body:['用抽卡玩家的真实心路历程制造共鸣','自嘲"非酋"经历但依然快乐','在搞笑中传递"这游戏抽卡体验不错"']},
+    {id:'tips',name:'新手指南',openers:['{product}新手先别乱抽，这几个角色优先养，前期顺畅很多。','刚玩一周，给你几条新手期最实用的建议。','这游戏新手最容易踩的坑：抽完就养，养完发现不如另一个。'],closers:['按这个养，一周打通主线不是问题。','新手期不迷茫，就看这条。','收藏，每天打开看一遍。'],body:['给具体的养成优先级，不是泛泛的"多练"','用"为什么"来解释每个建议','语气靠谱不装']},
+    {id:'longtail',name:'长线魅力',openers:['{product}我玩了三个月了，还在每天上线。这游戏的长线养成做得真的稳。','有些游戏一周就腻了，{product}是越玩越有东西。','三个月了阵容还在优化——这个深度惊到我了。'],closers:['能留住人的游戏不多了，{product}算一个。','三个月了还没腻，这就很说明问题了。','长线玩家的评价最有说服力。试试。'],body:['强调"过了新鲜期还在玩"来证明深度','具体说三个月里经历了哪些变化','用时长建立信任而不是虚的"好玩"']}
+  ],
+  'FPS射击':[
+    {id:'gunplay',name:'枪械手感',openers:['{product}的枪械手感，开第一枪就知道这不是随便做的。后坐力/弹道/音效——全在点子上。','玩射击游戏最怕枪像水枪。{product}不是，每把枪都有自己的脾气。','这枪械手感调校水平，说真的，手游里我目前见过最好的。'],closers:['手感这东西一上手就骗不了人。去开两枪试试。','枪械手感做到这个程度，制作组是懂射击的。','别的不多说，自己去靶场打两发。'],body:['用射击玩家的专业语言描述手感','描述具体枪械的差异化体验','语气像一个老射手在评测']},
+    {id:'meme',name:'抽象整活',openers:['（开场：{meme}）玩{product}对枪：我觉得我命中了他十发，回放一看只打中了两发。','这游戏最高血压时刻：残血换弹，对面冲出来。','（画面：离谱操作混剪）对面这枪法，我怀疑他开了。其实没有，是我菜。'],closers:['身法秀起来对面都懵。上号练练。','爆头那一刻谁懂啊。爽飞。','笑归笑，竞技公平没外挂，这点就够了。'],body:['用FPS玩家共同的"血压时刻"制造共鸣','自嘲菜但不气馁的乐观态度','在笑点中传递"竞技环境好"']},
+    {id:'rank',name:'排位上分',openers:['{product}的排位机制终于像个人了——赢靠实力，输也心服口服。','打到钻石了，跟你分享一下上分心得。','排位想上分？先看手感再学意识，这条说明白。'],closers:['竞技公平不靠氪金，上分靠自己。去冲。','排位改了舒服了，回来打两把。','上分的快乐，只有上过分的人才懂。'],body:['描述排位系统的公平性','给上分建议时语气像教练','强调"实力说话"来吸引竞技玩家']},
+    {id:'tips',name:'操作进阶',openers:['{product}这套身法，练会了对面直接懵。三分钟教会你。','你以为你在对枪，其实你应该先拉身位。这条讲清楚。','高手跟新手的差距在哪？不是枪法，是走位意识。'],closers:['练熟这套身法，KD直接翻倍。去靶场练。','看着简单练起来难，但有方向就不怕。','收藏，每次打之前复习一遍。'],body:['拆解一个具体的身法/走位技巧','用对比（高手vs新手）来建立可信度','给出可操作的练习方法']},
+    {id:'fair',name:'反外挂',openers:['玩射击游戏最怕外挂，{product}的反外挂做得是真的严。遇到了举报当天封。','终于有个射击手游不怕被挂打了——敢开就敢封。','之前玩FPS被外挂逼退，{product}让我重新相信手机能打枪了。'],closers:['干净的竞技环境是最奢侈的东西，{product}有。','不怕外挂的FPS，体验直接拉满。','放心打，有挂就封。'],body:['先承认同类游戏的痛点（外挂多）','用反外挂效果来建立信任','把"干净的环境"作为最大卖点']},
+    {id:'social',name:'开黑体验',openers:['四个人开黑打{product}，战术配合一出来那种爽感，比单排强一百倍。','拉上朋友打了一晚{product}，嗓子都喊哑了但是太爽了。','车队撞车队那两局，是我今年最刺激的游戏体验。'],closers:['开黑不坑才是真快乐。拉上兄弟上号。','跟朋友打跟路人打完全是两个游戏。','今晚车队缺人，评论区报名。'],body:['用开黑的真实体验来传递社交快乐','描述团队配合的默契感','制造"我也想找人一起玩"的冲动']}
+  ]
+};
+
+// 其他类型用默认池——灵活适配
+CREATIVE_FRAMEWORKS._default = [
+  {id:'native',name:'原生安利',openers:['最近老刷到{product}，没忍住下载玩了两天，直接给我整上头了。先说结论：这游戏，真的可以。','朋友疯狂安利{product}，一开始我是拒绝的。现在：真香。','玩了快一周{product}，我觉得可以认真说说好不好玩了。'],closers:['也不是打广告，就是觉得挺好。闲着也是闲着，去试试呗。','说多了像托，但我真金白银充了，信我一次。','好不好玩下一个试试就知道。'],body:['用真实游玩体验开场','先讲结论再展开，节奏快','语气真诚不夸张']},
+  {id:'meme',name:'抽象整活',openers:['（开场玩梗：{meme}）本来以为这波是来搞笑的，结果玩上{product}，出不去了。','（画面：高能操作）玩{product}的状态：嘴上说随便玩玩，手指已经开局了。','别人玩{product}：认真研究。我玩{product}：整活第一名。'],closers:['谁懂啊，一玩就停不下来。学会了没？上号！','笑归笑，这游戏是真的好玩。试试不亏。','反正闲着也是闲着，进来看看。'],body:['先抛梗抓住注意力','在好笑和好玩的交界处悄悄安利','自嘲式幽默比硬推有效']},
+  {id:'tips',name:'干货攻略',openers:['还有人没玩{product}吗？今天这条，给你盘明白了。','{product}新手最容易踩的坑，我帮你们试过了。看这条少走一周弯路。','玩了两周，给你几条不剧透但很有用的建议。'],closers:['记住这几点，直接省一周时间。还有啥不懂的评论区问。','按这个节奏来，新手期很快就过了。','收藏一下，新手期每天用得到。'],body:['分条列出，像给朋友发语音','每条配一句"为什么"，不是干列表','语气靠谱但不装']},
+  {id:'contrast',name:'对比反差',openers:['本来以为就是个普通手游，结果玩下来{product}比我预期多了好几层。','我对这类游戏的刻板印象全被{product}打碎了。','之前玩过类似的，以为{product}就是抄的——结果打脸了。'],closers:['所以说，别被表面骗了，比你想的好玩多了。','格局打开，好游戏不分类型。试试。','别拿老眼光看新游戏。下一个。'],body:['先说常见刻板印象，然后打脸','用具体例子证明"这游戏不一样"','语气可以带点小骄傲']},
+  {id:'emotion',name:'情感共鸣',openers:['玩{product}的时候，有一个瞬间真的被戳中了——不是因为炫，是因为太真实。','说实话玩了这么多年手游，能让我记住名字的，{product}是少数几个。','好的游戏不一定轰动，但会在某个瞬间打动你。'],closers:['去试试，说不定你也会找到那个打动你的瞬间。','不吹不黑，{product}值得给个机会。','玩过的都懂我在说什么。'],body:['找到一个真实情感切入点','用自己的感受说话，不用官方腔','让观众觉得"这不就是我吗"']},
+  {id:'social',name:'社交邀请',openers:['一个人玩没意思，来{product}，人多才好玩。','已经拉了三个人进{product}，现在每天一起上线。','{product}最好玩的部分其实是跟朋友一起的时候。'],closers:['拉上朋友一起体验翻倍。来试试。','自己玩三星，跟朋友玩五星。去试试。','兄弟一起玩的游戏才是好游戏。'],body:['强调社交带来的额外乐趣','用拉朋友入坑的真实经历','让观众产生"我也想找人一起"的冲动']}
+];
+
 function splitPoints(points){ return points.map(p=>p.split(/[，,。;；]/).map(s=>s.trim()).filter(Boolean).slice(0,2)).flat(); }
 
-function genNative(product, points, P, audience, target){
-  const L = [];
-  L.push('最近老刷到'+product+'，');
-  L.push('没忍住下载玩了两天，');
-  L.push('直接给我整上头了。');
-  L.push('');
-  L.push('先说结论：');
-  L.push('这游戏，真的可以。');
-  L.push('');
-  const sp = splitPoints(points);
-  if(sp.length) sp.forEach(s=>L.push(s));
-  else L.push(P.hooks[Math.floor(Math.random()*P.hooks.length)]);
-  L.push('');
-  L.push('不是那种玩两天就删的游戏，');
-  L.push('反正我这两天是没停下来。');
-  L.push('（真实游玩画面）');
-  L.push('');
-  L.push('__FILL__');
-  L.push('');
-  L.push('也不是打广告，');
-  L.push('就是觉得挺好，想跟你们说一声。');
-  L.push('闲着也是闲着，');
-  L.push('去试试呗，不好玩你来骂我。');
-  return finish(L, target, P.fills);
+function pickFrameworks(genre){
+  const pool = CREATIVE_FRAMEWORKS[genre] || CREATIVE_FRAMEWORKS._default;
+  const shuffled = [...pool].sort(()=>Math.random()-0.5);
+  const picked = [], usedIds = new Set();
+  for(const fw of shuffled){ if(picked.length>=3) break; if(!usedIds.has(fw.id)){ picked.push(fw); usedIds.add(fw.id); } }
+  while(picked.length<3) for(const fw of pool) if(!picked.includes(fw)&&picked.length<3) picked.push(fw);
+  return picked;
 }
 
-function genMeme(product, points, P, audience, target){
-  const meme = P.memes[Math.floor(Math.random()*P.memes.length)];
-  const L = [];
-  L.push('（开场玩梗：'+meme+'）');
-  L.push('本来我以为这波是来搞笑的，');
-  L.push('结果玩上'+product+'，');
-  L.push('直接笑不活了。');
-  L.push('');
+function buildScript(fw, product, points, P, target){
+  const opener = fw.openers[Math.floor(Math.random()*fw.openers.length)].replace(/\{product\}/g, product).replace(/\{meme\}/g, P.memes[Math.floor(Math.random()*P.memes.length)]);
+  const closer = fw.closers[Math.floor(Math.random()*fw.closers.length)].replace(/\{product\}/g, product);
   const sp = splitPoints(points);
-  if(sp.length) sp.forEach(s=>L.push(s));
-  else L.push(P.hooks[Math.floor(Math.random()*P.hooks.length)]);
-  L.push('');
-  L.push('（画面：高能操作 / 爆笑名场面）');
-  L.push('这波属于是……');
-  L.push('抽象，但是真快乐。');
-  L.push('');
-  L.push('__FILL__');
-  L.push('');
-  L.push('谁懂啊，我本来只想随便玩玩，');
-  L.push('结果一坐就是一晚上。');
-  L.push('哈哈哈哈');
-  L.push('学会了没？');
-  L.push('学会的赶紧上号，');
-  L.push('一起整活！');
-  return finish(L, target, P.fills);
-}
-
-function genTips(product, points, P, audience, target){
+  const fills = [...P.fills].sort(()=>Math.random()-0.5);
   const L = [];
-  L.push('还有人不会玩'+product+'吗？');
-  L.push('今天这条，给你盘明白了。');
-  L.push('');
-  const sp = splitPoints(points);
-  if(sp.length){
-    sp.forEach((s,i)=>L.push((i+1)+'. '+s));
-  } else {
-    L.push('先记住一个核心：');
-    L.push(P.hooks[Math.floor(Math.random()*P.hooks.length)]);
+  L.push(opener); L.push('');
+  // Build body: prioritize user-supplied points, then hooks, then fills
+  for(let i=0; i<Math.min(5, Math.max(sp.length, fills.length, 3)); i++){
+    if(i<sp.length){ L.push(sp[i]); }
+    else if(i<fills.length){ L.push(fills[i]); }
+    else { const h = P.hooks[i%P.hooks.length]; if(!L.includes(h)) L.push(h); }
+    if(Math.random()>0.4 && i<4) L.push('');
   }
-  L.push('');
-  L.push('（画面：操作演示）');
-  L.push('看到没，就这么玩。');
-  L.push('别一上来就瞎冲，');
-  L.push('先把基础摸明白，');
-  L.push('后面会顺很多。');
-  L.push('');
-  L.push('__FILL__');
-  L.push('');
-  L.push('记住这几点，');
-  L.push('直接少走一周弯路。');
-  L.push('还有啥不懂的，');
-  L.push('评论区问我，看到就回。');
-  return finish(L, target, P.fills);
-}
-
-function finish(L, target, fills){
-  const idx = L.indexOf('__FILL__');
-  const head = idx>=0 ? L.slice(0, idx) : L;
-  const tail = idx>=0 ? L.slice(idx+1) : [];
-  const pad = [];
-  let speech = head.concat(pad, tail).join('\n');
-  const cnt = ()=> speech.replace(/\s/g,'').length;
-  let i = 0;
-  while(cnt() < target*0.95 && i < 50){
-    pad.push(fills[i % fills.length]);
-    speech = head.concat(pad, tail).join('\n');
-    i++;
+  // Steam more fills to hit length
+  const used = new Set(L.map(s=>s.trim()).filter(Boolean));
+  let extra=0;
+  while(L.join('\n').replace(/\s/g,'').length < target*0.7 && extra<20){
+    const f = fills[extra%fills.length];
+    if(!used.has(f)){ L.push(f); used.add(f); }
+    extra++;
   }
-  return { speech, count: cnt() };
+  L.push(''); L.push(closer);
+  let speech = L.join('\n').replace(/\n{3,}/g,'\n\n');
+  let fi=0;
+  while(speech.replace(/\s/g,'').length < target*0.85 && fi<30){
+    const f = fills[fi%fills.length];
+    if(!speech.includes(f)) speech += '\n'+f;
+    fi++;
+  }
+  return { speech, count: speech.replace(/\s/g,'').length };
 }
 
 const SAFE_REPLACE = {'黑手党':'掌权者','黑帮':'家族势力','男主':'男角色','赌博':'概率玩法'};
@@ -1636,23 +1659,33 @@ function genScript(){
   const P = AUDIENCE_PROFILES[cat] || AUDIENCE_PROFILES['MMO'];
   const audience = aud || P.pic;
 
-  const v1 = genNative(product, points, P, audience, target);
-  const v2 = genMeme(product, points, P, audience, target);
-  const v3 = genTips(product, points, P, audience, target);
+  // Pick 3 diverse creative directions from this genre's pool
+  const frameworks = pickFrameworks(cat);
+
+  const v1 = buildScript(frameworks[0], product, points, P, target);
+  const v2 = buildScript(frameworks[1], product, points, P, target);
+  const v3 = buildScript(frameworks[2], product, points, P, target);
   const s1 = scrubSensitive(v1.speech), s2 = scrubSensitive(v2.speech), s3 = scrubSensitive(v3.speech);
   const totalScrub = s1.n + s2.n + s3.n;
 
   $('#audBox').style.display='block';
-  $('#audText').innerHTML = '<b>'+cat+'</b>：'+P.pic+'<br>🎯 爽点：'+P.loves+'　🚫 雷区：'+P.hates+'<br>🧩 已按该画像生成话术'+(aud?('（目标人群：'+aud+'）'):'');
+  $('#audText').innerHTML = '<b>'+cat+'</b>：'+P.pic+'<br>🎯 爽点：'+P.loves+'　🚫 雷区：'+P.hates+'<br>🧩 创意方向：<b>'+frameworks[0].name+'</b> · <b>'+frameworks[1].name+'</b> · <b>'+frameworks[2].name+'</b>'+(aud?('（目标人群：'+aud+'）'):'');
 
-  $('#outMeta').textContent = cat+' · 受众：'+audience+' · 目标 '+target+' 字 · 实际 版本一 '+s1.text.replace(/\s/g,'').length+' 字 / 版本二 '+s2.text.replace(/\s/g,'').length+' 字 / 版本三 '+s3.text.replace(/\s/g,'').length+' 字'+(totalScrub?(' · ⚠️ 已自动规避敏感词 '+totalScrub+' 处'):'');
+  $('#outMeta').textContent = cat+' · 受众：'+audience+' · 目标 '+target+' 字 · 「'+frameworks[0].name+'」'+s1.text.replace(/\s/g,'').length+' 字 / 「'+frameworks[1].name+'」'+s2.text.replace(/\s/g,'').length+' 字 / 「'+frameworks[2].name+'」'+s3.text.replace(/\s/g,'').length+' 字'+(totalScrub?(' · ⚠️ 已自动规避敏感词 '+totalScrub+' 处'):'');
   $('#outSpeech1').textContent = s1.text;
   $('#outSpeech2').textContent = s2.text;
   $('#outSpeech3').textContent = s3.text;
+  // Update dynamic labels
+  $('#verLabel1').textContent = frameworks[0].name;
+  $('#verLabel2').textContent = frameworks[1].name;
+  $('#verLabel3').textContent = frameworks[2].name;
+  $('#btnCopy1').textContent = '📋 复制「'+frameworks[0].name+'」';
+  $('#btnCopy2').textContent = '📋 复制「'+frameworks[1].name+'」';
+  $('#btnCopy3').textContent = '📋 复制「'+frameworks[2].name+'」';
 
   $('#scriptOut').style.display='block';
   $('#scriptEmpty').style.display='none';
-  window.__lastScript = { v1:s1.text, v2:s2.text, v3:s3.text, product, cat, aud:audience, words:target, count1:s1.text.replace(/\s/g,'').length, count2:s2.text.replace(/\s/g,'').length, count3:s3.text.replace(/\s/g,'').length };
+  window.__lastScript = { v1:s1.text, v2:s2.text, v3:s3.text, product, cat, aud:audience, words:target, count1:s1.text.replace(/\s/g,'').length, count2:s2.text.replace(/\s/g,'').length, count3:s3.text.replace(/\s/g,'').length, frameworks:[frameworks[0].name, frameworks[1].name, frameworks[2].name] };
   $('#scriptOut').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -1923,7 +1956,14 @@ $('#btnScriptSample').addEventListener('click', ()=>{
   $('#scriptOut').style.display='block';
   $('#scriptEmpty').style.display='none';
   $('#audBox').style.display='none';
-  $('#outMeta').textContent = '标准输出示例 · 夜幕之下（乙女女性向）· 版本一171字/版本二174字/版本三183字 —— 短句分行、活人感、规避敏感词（不说黑手党/黑帮/男主）';
+  $('#outMeta').textContent = '标准输出示例 · 夜幕之下（乙女女性向）· 「原生安利」171字/「抽象整活」174字/「干货攻略」183字 —— 短句分行、活人感、规避敏感词（不说黑手党/黑帮/男主）';
+  // Reset labels for sample
+  $('#verLabel1').textContent = '原生安利';
+  $('#verLabel2').textContent = '抽象整活';
+  $('#verLabel3').textContent = '干货攻略';
+  $('#btnCopy1').textContent = '📋 复制「原生安利」';
+  $('#btnCopy2').textContent = '📋 复制「抽象整活」';
+  $('#btnCopy3').textContent = '📋 复制「干货攻略」';
   $('#outSpeech1').textContent = v1;
   $('#outSpeech2').textContent = v2;
   $('#outSpeech3').textContent = v3;
@@ -1939,7 +1979,8 @@ $('#btnCheckSample').addEventListener('click', ()=>{
 $('#btnCheckScript').addEventListener('click', ()=>{
   if(!window.__lastScript){ toast('先生成脚本再检测'); return; }
   const s = window.__lastScript;
-  $('#checkText').value = '【版本一】\n'+s.v1+'\n\n【版本二】\n'+s.v2+'\n\n【版本三】\n'+s.v3;
+  const fws = s.frameworks || ['版本一','版本二','版本三'];
+  $('#checkText').value = '【'+fws[0]+'】\n'+s.v1+'\n\n【'+fws[1]+'】\n'+s.v2+'\n\n【'+fws[2]+'】\n'+s.v3;
   switchTab('check');
   runCheck();
 });
@@ -1966,14 +2007,16 @@ document.querySelectorAll('[data-copyver]').forEach(b=>{
 $('#btnSaveScript').addEventListener('click', ()=>{
   if(!window.__lastScript) return;
   const s = window.__lastScript;
-  const content = '【'+s.cat+' · 三版本口播稿 · 目标'+s.words+'字】\n\n── 版本一 · 原生安利（'+s.count1+'字）──\n'+s.v1+'\n\n── 版本二 · 抽象整活（'+s.count2+'字）──\n'+s.v2+'\n\n── 版本三 · 干货攻略（'+s.count3+'字）──\n'+s.v3;
+  const fws = s.frameworks || ['版本一','版本二','版本三'];
+  const content = '【'+s.cat+' · 三版本口播稿 · 目标'+s.words+'字】\n\n── '+fws[0]+'（'+s.count1+'字）──\n'+s.v1+'\n\n── '+fws[1]+'（'+s.count2+'字）──\n'+s.v2+'\n\n── '+fws[2]+'（'+s.count3+'字）──\n'+s.v3;
   addItem('script', '口播稿×3：'+s.product, content, [s.cat], 'script');
   toast('3 个版本已存入灵感库'); renderVault();
 });
 $('#btnCopyAll').addEventListener('click', ()=>{
   if(!window.__lastScript) return;
   const s = window.__lastScript;
-  copyText('【版本一·原生安利】\n'+s.v1+'\n\n【版本二·抽象整活】\n'+s.v2+'\n\n【版本三·干货攻略】\n'+s.v3);
+  const fws = s.frameworks || ['版本一','版本二','版本三'];
+  copyText('【'+fws[0]+'】\n'+s.v1+'\n\n【'+fws[1]+'】\n'+s.v2+'\n\n【'+fws[2]+'】\n'+s.v3);
   toast('已复制全部 3 个版本');
 });
 $('#vSearch').addEventListener('input', e=>{ vQuery = e.target.value.trim(); renderVault(); });
