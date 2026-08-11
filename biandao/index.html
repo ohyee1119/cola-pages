@@ -628,6 +628,7 @@
         <div class="d" style="margin-bottom:16px">填游戏名 → 发我确认类型 → 生成 <b>3 个版本</b>原生口播稿（活人感 · 无广告腔 · 短句分行）</div>
         <div class="field"><label>游戏名</label><input id="sProduct" placeholder="例如：超自然行动组 / 三角洲行动"></div>
         <button class="btn ghost" id="btnSearchGame" style="width:100%;justify-content:center;margin-bottom:10px">🔎 查游戏信息（自动匹配类型）</button>
+        <div id="queryConfirm" style="display:none;background:var(--card2);border:1.5px solid var(--line2);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.8"></div>
         <div class="row2">
           <div class="field"><label>游戏类型</label>
             <select id="sCat">
@@ -649,6 +650,10 @@
         <div class="aud-box" id="audPreview">🎯 类型受众分析：MMO — 20-35岁男为主，网游老玩家，重社交与长线养成，认口碑不认吹；爽点：多人同屏、公会战、自由交易；雷区：鬼服没人、无脑氪金。已根据此画像生成话术。</div>
         <div class="field"><label>核心卖点（每行一条，最多 3 条，可留空用类型画像自动补）</label>
           <textarea id="sPoints" placeholder="例如：&#10;离线挂机战力也涨&#10;大世界自由探索&#10;自由交易不逼氪"></textarea>
+        </div>
+        <div class="field"><label>选用热梗（从热梗雷达点击「用它写脚本」自动填入，也可手动输入）</label>
+          <input id="sMeme" placeholder="例如：中国人会飞 / omg你吓到我了 / 正太扭腰">
+          <div style="font-size:11px;color:var(--tx3);margin-top:4px">填入的热梗会自动融入生成的脚本中的抽象整活方向</div>
         </div>
         <div class="field"><label>目标人群（可留空，默认用类型画像）</label><input id="sAud" placeholder="例如：三角洲玩家 / 传奇老玩家"></div>
         <button class="btn primary" id="btnGen" style="width:100%;justify-content:center;font-size:14px;padding:12px">⚡ 生成 3 个版本 <span style="opacity:.85">（消耗 2 积分）</span></button>
@@ -855,13 +860,15 @@ function currentTrends(){ return trendCache ? trendCache.list : OFFLINE_TRENDS.s
 
 function renderTrends(){
   const el = $('#trendList');
-  const list = [
+  const all = [
     ...GAME_MEMES.map(m=>({ title:m.name, hot:('🕐 '+m.date+' · '+m.type+' · 游戏广告用：'+(m.usage||'').slice(0,56)), link:m.link, label:m.linkLabel })),
     ...ABSTRACT_MEMES.map(m=>({ title:m.name, hot:('🕐 '+m.time+' · '+m.type), link:m.link, label:m.linkLabel }))
   ];
+  // 换一批：每次展示 12 条（随机抽取，点「更新热梗库」换一批）
+  const list = getBatch(all, 12, 'trends');
   $('#trendState').textContent = '梗库已同步';
   $('#trendState').className = 'state-badge ok';
-  $('#trendTime').textContent = '抖音 / 小红书 / B站 原素材 · 每日定时更新';
+  $('#trendTime').textContent = '共 '+all.length+' 条 · 当前展示 '+list.length+' 条 · 点「更新热梗库」换一批';
   $('#dataState').textContent = '游戏广告向';
   $('#dataState').className = 'badge-live on';
   if(!list.length){ el.innerHTML = '<div class="empty">暂无梗，等每日任务更新</div>'; return; }
@@ -881,11 +888,13 @@ function renderTrends(){
 }
 function renderMini(){
   const ym = new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
-  const memes = [
+  const all = [
     ...GAME_MEMES.filter(m=>m.date===ym).map(m=>({t:m.name, time:m.date, link:m.link, label:m.linkLabel})),
     ...ABSTRACT_MEMES.filter(m=>m.mkey==='2026-08'||m.mkey==='2026-07').map(m=>({t:m.name, time:m.time, link:m.link, label:m.linkLabel}))
-  ].slice(0,5);
-  const list = memes.length ? memes : currentTrends().slice(0,5).map(t=>({t:t.title, time:'热榜'}));
+  ];
+  // 换一批：迷你栏展示 5 条，点「更新热梗库」换一批
+  const memes = getBatch(all.length ? all : currentTrends().map(t=>({t:t.title, time:'热榜'})), 5, 'mini');
+  const list = memes;
   $('#miniTrends').innerHTML = list.map((it,i)=>`
     <div class="trend-row" style="padding:10px 6px">
       <div class="rank ${i<3?'top3':''}">${i+1}</div>
@@ -1025,22 +1034,112 @@ const GAME_MEMES = [
     tags:['全品类','爽点收尾','夸张反应'],
     link:'https://www.douyin.com/video/7462272165140794684',
     linkLabel:'抖音·蛋仔派对爆款原视频'
+  },
+  {
+    id:'g15', name:'「火影大军阀时代」（博人你快下来）', date:'2026-08', type:'玩家造梗',
+    source:'火影忍者手游玩家圈，桃博超长滞空能力引发二创',
+    origin:'角色滞空能力过强被玩家玩梗吐槽「博人你快下来」「大军阀时代」，衍生表情包和短视频模板。',
+    usage:'竞技/火影类广告：用玩家吐槽梗拉近距离；「XX你快下来」可套任何滞空/霸体角色。',
+    tags:['二次元','吐槽','滞空'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g16', name:'「死水还阴啊」', date:'2026-08', type:'玩家造梗',
+    source:'火影忍者手游玩家圈，对「阴间忍者」的经典吐槽句式',
+    origin:'玩家对超模角色的抽象吐槽「死水还阴啊」，2026 年火影手游圈高频使用。',
+    usage:'竞技类广告：自嘲式吐槽角色强度，反向吸引讨论；「还阴啊」句式可套任何强势角色。',
+    tags:['二次元','吐槽','抽象'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g17', name:'「安琪拉激光女王」', date:'2026-08', type:'角色外号',
+    source:'王者荣耀玩家社区，安琪拉技能视觉夸张被戏称「激光女王」',
+    origin:'安琪拉技能特效夸张，玩家戏称「激光女王」，2026 年社区高频使用。',
+    usage:'MOBA类广告：用角色昵称拉近玩家距离，配合高光剪辑；适合做角色盘点/搞笑向。',
+    tags:['MOBA','角色梗','王者荣耀'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g18', name:'「缝合广告」抽象缝合', date:'2026-08', type:'创意模板',
+    source:'Threads等平台热议「最好笑的缝合广告」，多个游戏素材混剪',
+    origin:'把多个游戏广告拼接魔改，利用「缝合」自嘲吸引二创传播，2026 年成为热议题材。',
+    usage:'创意类广告：故意「缝合」多个热门广告片段自嘲，制造反差传播；适合二创/盘点号。',
+    tags:['搞笑','二创','自嘲'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g19', name:'「蛋仔派对听声猜热梗」', date:'2026-08', type:'UGC玩法',
+    source:'蛋仔派对 UGC 地图创作者，含热梗音效答题玩法',
+    origin:'蛋仔派对 UGC 地图内植入热梗答题玩法，引导玩家录制分享形成裂变。',
+    usage:'派对/休闲类广告：参考 UGC 互动玩法设计，用「热梗答题」做内容钩子；适合社区运营。',
+    tags:['派对','UGC','互动'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g20', name:'「负鼠表情包游戏化」', date:'2026-08', type:'表情包',
+    source:'2026年5-6月最火表情包，全网 41.6万讨论 + 超 8000万浏览',
+    origin:'负鼠「背手望窗」姿势表情包爆火，打工人共鸣；游戏广告用它配文案。',
+    usage:'全品类（尤其放置/休闲/模拟）广告：负鼠「背手望窗」姿势配游戏文案，打工人共鸣流量密码。',
+    tags:['表情包','打工人','共鸣'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g21', name:'「开局一条狗」复古套路翻红', date:'2026-08', type:'口播句式',
+    source:'传奇/仙侠类小游戏广告长期复用句式，2026 以自嘲式真诚翻红',
+    origin:'「开局一条狗，装备全靠打」复古套路 2026 年以「自嘲式真诚」重新翻红，配合夸张特效形成反差。',
+    usage:'传奇/仙侠/放置广告：复古套路 + 自嘲真诚反差，配合夸张特效；「开局一条狗」句式万能。',
+    tags:['传奇','口播','复古'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g22', name:'「就吃就喝没钱就赊」', date:'2026-08', type:'口播句式',
+    source:'抖音热梗 DJ 版，栀子花 DJ 版广泛传播',
+    origin:'抖音热梗「就吃就喝没钱就赊」DJ 版广泛传播，无厘头轻松氛围。',
+    usage:'休闲/模拟经营类广告：配轻松搞笑氛围，适合日常经营/种田场景；也能当整活 BGM。',
+    tags:['休闲','DJ','搞笑'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g23', name:'「黑神话悟空 DLC 大的要来了」', date:'2026-08', type:'期待梗',
+    source:'B站/抖音《黑神话悟空》社区，2026年8月 Steam 频繁更新引发 DLC 猜测',
+    origin:'《黑神话悟空》社区期待 DLC，「大的要来了」作悬念钩子，2026 年 8 月 Steam 更新频繁。',
+    usage:'硬核动作类游戏预热素材：「大的要来了」悬念钩子；适合版本更新/新内容预热。',
+    tags:['主机','期待','悬念'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g24', name:'「原神启动」万能句式', date:'2026-08', type:'语音梗',
+    source:'树叶直播梗，后演变为万能游戏启动句式',
+    origin:'「原神启动」从直播梗演变为万能游戏启动句式，2026 年仍高频使用。',
+    usage:'游戏广告开头万能句式「××，启动！」配合角色/界面加载画面；全品类适用。',
+    tags:['万能句式','直播梗'],
+    link:'', linkLabel:''
+  },
+  {
+    id:'g25', name:'「鸽子摇」魔性动作', date:'2026-08', type:'创意模板',
+    source:'2026年1月爆火的鸽子魔性扭头摆尾动画',
+    origin:'鸽子魔性扭头摆尾动画爆火，游戏内宠物/角色做鸽子摇二创降低分享门槛。',
+    usage:'休闲/宠物/派对类广告：角色做鸽子摇魔性动作，降低分享门槛；配合卡点 BGM。',
+    tags:['魔性','动作','裂变'],
+    link:'', linkLabel:''
   }
 ];
 let gameFilter = 'fresh';
 function renderGame(){
   const now = new Date();
   const ym = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-  const list = GAME_MEMES.filter(m=>{
+  const filtered = GAME_MEMES.filter(m=>{
     if(gameFilter==='all') return true;
     if(gameFilter==='talk') return m.type==='口播句式';
     if(gameFilter==='voice') return m.type==='配音梗';
     if(gameFilter==='tpl') return m.type==='创意模板';
     return m.date===ym;
   });
+  // 换一批：默认展示 8 条，点「更新热梗库」换一批
+  const list = gameFilter==='all' ? getBatch(filtered, 8, 'game') : filtered;
   $('#gameState').textContent = '今日已更新';
   $('#gameState').className = 'state-badge ok';
-  $('#gameTime').textContent = '更新于 '+(now.getMonth()+1)+'月'+now.getDate()+'日 · 共 '+GAME_MEMES.length+' 条 · 当前展示 '+list.length+' 条';
+  $('#gameTime').textContent = '更新于 '+(now.getMonth()+1)+'月'+now.getDate()+'日 · 共 '+GAME_MEMES.length+' 条 · 当前展示 '+list.length+' 条'+(gameFilter==='all'?' · 点「更新热梗库」换一批':'');
   if(!list.length){ $('#gameList').innerHTML = '<div class="empty">本月暂无新梗收录，明天再来看看～</div>'; return; }
   $('#gameList').innerHTML = list.map(m=>`
     <div class="card">
@@ -1091,14 +1190,121 @@ const ABSTRACT_MEMES = [
     source:'B站「乌啦解说」8月6日盘点视频（16万播放）等多家盘点号',
     origin:'8 月初已诞生多批新抽象梗，B站盘点合集热播；具体梗名以盘点视频为准，每日任务持续补全。',
     usage:'盘点类选题自带流量；跟进 B站/抖音盘点号掌握最新抽象梗。', tags:['盘点','待补全'],
-    link:'https://search.bilibili.com/all?keyword=%E5%85%AB%E6%9C%88%E5%9B%9B%E5%A4%A7%E6%8A%BD%E8%B1%A1%E7%83%AD%E6%A2%97', linkLabel:'B站站内搜索·八月抽象热梗' }
+    link:'https://search.bilibili.com/all?keyword=%E5%85%AB%E6%9C%88%E5%9B%9B%E5%A4%A7%E6%8A%BD%E8%B1%A1%E7%83%AD%E6%A2%97', linkLabel:'B站站内搜索·八月抽象热梗' },
+  { id:'a7', name:'「龙虾」(OpenClaw)', time:'2026年7月', mkey:'2026-07', type:'科技梗',
+    source:'开源 AI 智能体 OpenClaw 昵称，图标为红色龙虾',
+    origin:'开源 AI 智能体 OpenClaw 昵称「龙虾」，2026 年科技圈热潮。',
+    usage:'游戏广告用「养龙虾」比喻 AI 辅助/智能托管玩法。', tags:['科技','AI'],
+    link:'', linkLabel:'' },
+  { id:'a8', name:'「酸黄瓜」', time:'2026年7月', mkey:'2026-07', type:'自嘲热词',
+    source:'网络自嘲文化',
+    origin:'自嘲普通、收入不高，「酸黄瓜打工人」形象。',
+    usage:'休闲游戏广告用「酸黄瓜打工人」角色拉近与泛用户距离。', tags:['自嘲','打工人'],
+    link:'', linkLabel:'' },
+  { id:'a9', name:'「哭哭马」', time:'2026年7月', mkey:'2026-07', type:'表情包',
+    source:'委屈脸马玩偶，丧萌自嘲文化',
+    origin:'委屈脸马玩偶走红，丧萌自嘲文化代表。',
+    usage:'游戏广告用哭哭马表现抽卡/强化失败的丧感，制造共鸣。', tags:['表情包','丧萌'],
+    link:'', linkLabel:'' },
+  { id:'a10', name:'「含机量爆表」', time:'2026年7月', mkey:'2026-07', type:'造梗',
+    source:'AI/机器人占比高的调侃说法',
+    origin:'形容 AI/机器人占比高的调侃说法。',
+    usage:'科幻/机甲类游戏广告用「含机量爆表」强调科技感。', tags:['科幻','机甲'],
+    link:'', linkLabel:'' },
+  { id:'a11', name:'「我要验牌」', time:'2026年7月', mkey:'2026-07', type:'造梗',
+    source:'不服气、要较真的抽象表达',
+    origin:'不服气、要较真的抽象表达。',
+    usage:'卡牌/棋牌类广告用「我要验牌」表现公平性/真随机。', tags:['卡牌','较真'],
+    link:'', linkLabel:'' },
+  { id:'a12', name:'「涂山我罩的」', time:'2026年7月', mkey:'2026-07', type:'社交宣言',
+    source:'霸气护短社交宣言，源自狐妖/涂山文化',
+    origin:'霸气护短社交宣言，源自狐妖/涂山文化。',
+    usage:'国风/仙侠类广告用「××我罩的」建立公会/帮派归属感。', tags:['国风','仙侠'],
+    link:'', linkLabel:'' },
+  { id:'a13', name:'「肯优麦瑞蜜」', time:'2026年7月', mkey:'2026-07', type:'生活梗',
+    source:'KFC/麦当劳/必胜客首字拼合',
+    origin:'KFC/麦当劳/必胜客首字拼合，快餐轮着吃的干饭人快乐。',
+    usage:'游戏广告联动快餐品牌或做干饭人主题活动。', tags:['生活','干饭'],
+    link:'', linkLabel:'' },
+  { id:'a14', name:'「外卖三国杀」', time:'2026年7月', mkey:'2026-07', type:'行业梗',
+    source:'美团/饿了么/抖音外卖平台大战',
+    origin:'美团/饿了么/抖音外卖平台大战，薅羊毛文化。',
+    usage:'游戏广告用「三国杀」比喻阵营对抗/公会战玩法。', tags:['行业','阵营'],
+    link:'', linkLabel:'' },
+  { id:'a15', name:'「精神离职」', time:'2026年7月', mkey:'2026-07', type:'职场梗',
+    source:'人在工位心已辞职的打工状态',
+    origin:'人在工位心已辞职的打工状态。',
+    usage:'休闲游戏广告用「精神离职来玩一把」做号召，击中职场情绪。', tags:['职场','打工人'],
+    link:'', linkLabel:'' },
+  { id:'a16', name:'「不讲不讲」', time:'2026年7月', mkey:'2026-07', type:'语气热词',
+    source:'打断/收住话题的通用语气梗',
+    origin:'打断/收住话题的通用语气梗。',
+    usage:'游戏广告剧情留悬念用「细节不讲不讲」制造好奇。', tags:['悬念','语气'],
+    link:'', linkLabel:'' },
+  { id:'a17', name:'「我将辞职在家研究…」', time:'2026年7月', mkey:'2026-07', type:'句式模板',
+    source:'夸张表达「太值得研究了」的高频模板梗',
+    origin:'夸张表达「太值得研究了」的高频模板梗。',
+    usage:'游戏广告用「这游戏我将辞职在家研究」表现沉迷度高。', tags:['句式','夸张'],
+    link:'', linkLabel:'' },
+  { id:'a18', name:'「做完你的做你的」', time:'2026年7月', mkey:'2026-07', type:'万能模板',
+    source:'景德镇鸡排主理人李俊永安抚顾客名场面',
+    origin:'景德镇鸡排主理人安抚顾客名场面走红。',
+    usage:'游戏广告表现高并发/多线操作时用「做完你的做你的」。', tags:['万能','名场面'],
+    link:'', linkLabel:'' },
+  { id:'a19', name:'「爱你老己」', time:'2026年7月', mkey:'2026-07', type:'自我关怀',
+    source:'2025末到2026初走红的悦己表达',
+    origin:'方言版「爱自己」的悦己表达。',
+    usage:'休闲/治愈类广告用「记得爱你老己」呼应情感诉求。', tags:['治愈','悦己'],
+    link:'', linkLabel:'' },
+  { id:'a20', name:'「低山臭水遇知音」', time:'2026年7月', mkey:'2026-07', type:'抽象自嘲',
+    source:'「高山流水遇知音」的反差改写',
+    origin:'「高山流水遇知音」的反差改写，接地气共鸣表达。',
+    usage:'游戏社交功能广告用「低山臭水遇知音」表现找搭子的快乐。', tags:['社交','反差'],
+    link:'', linkLabel:'' },
+  { id:'a21', name:'「如何呢又能怎」', time:'2026年7月', mkey:'2026-07', type:'摆烂文学',
+    source:'无奈+轻度摆烂幽默',
+    origin:'2025 年度十大网络流行语，无奈+轻度摆烂幽默。',
+    usage:'游戏广告表现 PVP 翻车/抽卡保底时用「如何呢又能怎」制造共鸣。', tags:['摆烂','共鸣'],
+    link:'', linkLabel:'' },
+  { id:'a22', name:'「活人感」', time:'2026年7月', mkey:'2026-07', type:'社交评价',
+    source:'《咬文嚼字》2025 十大流行语',
+    origin:'形容真实不机械的状态。',
+    usage:'游戏广告强调「有活人感的社交/真人匹配」区别于 AI。', tags:['社交','真实'],
+    link:'', linkLabel:'' },
+  { id:'a23', name:'「赛博对账」', time:'2026年7月', mkey:'2026-07', type:'社交梗',
+    source:'《咬文嚼字》2025 十大流行语',
+    origin:'网友核对共同经历的梗。',
+    usage:'游戏广告社区运营用「来赛博对账」号召老玩家分享回忆。', tags:['怀旧','社区'],
+    link:'', linkLabel:'' },
+  { id:'a24', name:'「预制XX」', time:'2026年7月', mkey:'2026-07', type:'批判热词',
+    source:'从预制菜延伸出预制人生/预制朋友圈等用法',
+    origin:'从预制菜延伸出预制人生/预制朋友圈等用法。',
+    usage:'游戏广告反套路营销用「拒绝预制，真随机」强调核心玩法。', tags:['反套路','批判'],
+    link:'', linkLabel:'' },
+  { id:'a25', name:'「真没空陪你闹了」', time:'2026年7月', mkey:'2026-07', type:'态度句',
+    source:'通用态度句，表达「懒得继续消耗」',
+    origin:'通用态度句，表达「懒得继续消耗」。',
+    usage:'游戏广告用「真没空陪你闹了，快上号」制造紧迫感。', tags:['态度','紧迫感'],
+    link:'', linkLabel:'' },
+  { id:'a26', name:'「后来她没有再游泳而是当了特种兵」', time:'2026年8月', mkey:'2026-08', type:'句式模板',
+    source:'2026年5月微博走红，表达「人生剧变」的文案模板',
+    origin:'表达「人生剧变」的文案模板。',
+    usage:'游戏广告用该句式表现角色转职/版本大更新/降维打击。', tags:['句式','剧变'],
+    link:'', linkLabel:'' },
+  { id:'a27', name:'「坐高丽菜煮蛋那桌」', time:'2026年7月', mkey:'2026-07', type:'抽象造梗',
+    source:'2026 上半年网络流行语',
+    origin:'无厘头场景描述，抽象造梗。',
+    usage:'游戏广告用抽象场景制造无厘头记忆点，配合搞笑画面。', tags:['抽象','无厘头'],
+    link:'', linkLabel:'' }
 ];
 let absFilter = 'fresh';
 function renderAbs(){
-  const list = ABSTRACT_MEMES.filter(m=> absFilter==='all' || (m.mkey==='2026-08'||m.mkey==='2026-07'));
+  const filtered = ABSTRACT_MEMES.filter(m=> absFilter==='all' || (m.mkey==='2026-08'||m.mkey==='2026-07'));
+  // 换一批：默认展示 8 条，点「更新热梗库」换一批
+  const list = absFilter==='all' ? getBatch(filtered, 8, 'abs') : filtered;
   $('#absState').textContent = '今日已更新';
   $('#absState').className = 'state-badge ok';
-  $('#absTime').textContent = '共 '+ABSTRACT_MEMES.length+' 条 · 当前展示 '+list.length+' 条';
+  $('#absTime').textContent = '共 '+ABSTRACT_MEMES.length+' 条 · 当前展示 '+list.length+' 条'+(absFilter==='all'?' · 点「更新热梗库」换一批':'');
   if(!list.length){ $('#absList').innerHTML = '<div class="empty">暂无符合时效的抽象梗，明天再来～</div>'; return; }
   $('#absList').innerHTML = list.map(m=>`
     <div class="card">
@@ -1159,14 +1365,117 @@ const HOT_BGM = [
   { id:'b10', name:'《哈兰德之歌》（哈哈哈哈兰德，谐音改编《Moskau》）', time:'2026年6-7月', mkey:'2026-06', type:'抽象梗',
     source:'2026 美加墨世界杯×哈兰德谐音梗，5月底爆火、世界杯期间（6-7月）霸榜，抖音播放 2.8 亿（ZAKER/哈兰德本人抖音）',
     usage:'绑定「哈哈哈哈兰德」谐音梗：体育/搞笑/抽象二创卡点专用，跟哈兰德、世界杯、整活内容直接套用。', tags:['世界杯','谐音梗','二创'],
-    link:'https://m.douyin.com/share/video/7648151765308788020', linkLabel:'抖音·哈兰德本人回应视频' }
+    link:'https://m.douyin.com/share/video/7648151765308788020', linkLabel:'抖音·哈兰德本人回应视频' },
+  { id:'b11', name:'《跳楼机》LBI利比', time:'2026年7月', mkey:'2026-07', type:'抒情',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'情感向游戏剧情广告，角色故事/回忆杀剪辑。', tags:['抒情','回忆杀'],
+    link:'', linkLabel:'' },
+  { id:'b12', name:'《Dança do Verão》', time:'2026年7月', mkey:'2026-07', type:'卡点',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'夏日主题活动广告，休闲/派对游戏，沙滩泳池场景。', tags:['夏日','派对'],
+    link:'', linkLabel:'' },
+  { id:'b13', name:'《Heaven Jumpstyle》', time:'2026年7月', mkey:'2026-07', type:'卡点',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'高能量跳跃/动作游戏，夜店风格转场。', tags:['燃向','jumpstyle'],
+    link:'', linkLabel:'' },
+  { id:'b14', name:'《恋人》李荣浩', time:'2026年7月', mkey:'2026-07', type:'抒情',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'情感向/恋爱养成类游戏广告，温馨情侣场景。', tags:['恋爱','治愈'],
+    link:'', linkLabel:'' },
+  { id:'b15', name:'《Dear D（亲爱的告诉你）》项睿娴', time:'2026年7月', mkey:'2026-07', type:'抒情',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'女性向/换装/养成游戏广告，温柔情感独白场景。', tags:['女性向','温柔'],
+    link:'', linkLabel:'' },
+  { id:'b16', name:'《是你没选我啊》', time:'2026年7月', mkey:'2026-07', type:'抒情',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'失恋/反转剧情游戏广告，角色离别剧情，情绪感染力强。', tags:['伤感','反转'],
+    link:'', linkLabel:'' },
+  { id:'b17', name:'《雨过后的风景》Dizzy Dizzo蔡诗芸', time:'2026年7月', mkey:'2026-07', type:'治愈',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'从低谷到逆袭的游戏剧情广告，旅行探索类场景。', tags:['治愈','励志'],
+    link:'', linkLabel:'' },
+  { id:'b18', name:'《海屿你》马也_Crabbit', time:'2026年7月', mkey:'2026-07', type:'抒情',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'海洋/天空/奇幻场景游戏广告，浪漫剧情剪辑。', tags:['空灵','浪漫'],
+    link:'', linkLabel:'' },
+  { id:'b19', name:'《一半一半》Top Barry', time:'2026年7月', mkey:'2026-07', type:'轻松',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'日常/生活模拟类游戏广告，轻松治愈记录风格。', tags:['轻松','日常'],
+    link:'', linkLabel:'' },
+  { id:'b20', name:'《Montagem Pegadora》', time:'2026年7月', mkey:'2026-07', type:'卡点',
+    source:'2026 抖音最火 phonk 之一（hitpaw 榜单收录）',
+    usage:'动作游戏高光剪辑，巴西 phonk 风格卡点。', tags:['phonk','燃向'],
+    link:'', linkLabel:'' },
+  { id:'b21', name:'《Montagem Alquimia》', time:'2026年7月', mkey:'2026-07', type:'卡点',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'魔法/炼金/奇幻游戏广告，重 bass 卡点。', tags:['phonk','奇幻'],
+    link:'', linkLabel:'' },
+  { id:'b22', name:'《听闻山顶来的风》DJ版', time:'2026年7月', mkey:'2026-07', type:'国风',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'国风/武侠/仙侠类游戏广告，结合「山风」意境的燃向剪辑。', tags:['国风','燃向'],
+    link:'', linkLabel:'' },
+  { id:'b23', name:'《CAOS CIRÚRGICO》', time:'2026年7月', mkey:'2026-07', type:'卡点',
+    source:'2026 巴西 phonk 代表作（hitpaw 榜单收录）',
+    usage:'射击/格斗类游戏高燃卡点。', tags:['phonk','射击'],
+    link:'', linkLabel:'' },
+  { id:'b24', name:'《像晴天像雨天》汪苏泷', time:'2026年7月', mkey:'2026-07', type:'抒情',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'情感向游戏广告，《难哄》电视剧联动素材。', tags:['恋爱','治愈'],
+    link:'', linkLabel:'' },
+  { id:'b25', name:'《我走后》en王翊恩', time:'2026年7月', mkey:'2026-07', type:'抒情',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'角色告别/版本更迭广告，情绪向宣传片。', tags:['伤感','告别'],
+    link:'', linkLabel:'' },
+  { id:'b26', name:'《Gut Genug》Rayan Djima', time:'2026年7月', mkey:'2026-07', type:'搞怪',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'被网友 AI 合成「中国人能飞」版本，适合搞笑二创。', tags:['洗脑','搞怪'],
+    link:'', linkLabel:'' },
+  { id:'b27', name:'《白鸽乌鸦相爱的戏码》潘成', time:'2026年7月', mkey:'2026-07', type:'国风',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'国风剧情向游戏广告，虐心宿命剧情场景。', tags:['国风','虐心'],
+    link:'', linkLabel:'' },
+  { id:'b28', name:'《春涧》淺影阿', time:'2026年7月', mkey:'2026-07', type:'国风',
+    source:'2026 抖音热歌合集（hitpaw 榜单收录）',
+    usage:'国风/古风/水墨风格游戏广告，春日花海场景。', tags:['国风','治愈'],
+    link:'', linkLabel:'' },
+  { id:'b29', name:'《就吃就喝没钱就赊》栀子花 DJ版', time:'2026年7月', mkey:'2026-07', type:'搞怪',
+    source:'2026 抖音热梗 DJ 版（hitpaw 榜单收录）',
+    usage:'休闲/模拟经营类游戏广告，轻松搞笑日常场景。', tags:['搞怪','休闲'],
+    link:'', linkLabel:'' }
 ];
 let bgmFilter = 'all';
+
+/* ============ 换一批逻辑：刷新按钮每次抽不同批次 ============ */
+const __batchState = {};
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function getBatch(arr, count, key){
+  // 同一批内稳定：只在 reshuffleAll() 后换一批
+  if(!__batchState[key] || __batchState[key].count !== count){
+    const pool = shuffleArr(arr);
+    __batchState[key] = { pool: pool.slice(0, count), count, version: (__batchState[key]?.version||0) };
+  }
+  return __batchState[key].pool;
+}
+function reshuffleAll(){
+  const keys = Object.keys(__batchState);
+  keys.forEach(k=>{ __batchState[k].version++; __batchState[k].pool = shuffleArr(__batchState[k].pool.concat(__batchState[k].pool)).slice(0, __batchState[k].count); });
+  // 重新洗所有池子
+  for(const k in __batchState){ delete __batchState[k]; }
+}
 function renderBgm(){
-  const list = HOT_BGM.filter(m=> bgmFilter==='all' || m.type===bgmFilter);
+  const filtered = HOT_BGM.filter(m=> bgmFilter==='all' || m.type===bgmFilter);
+  // 换一批：默认展示 8 首，点「更新热梗库」换一批
+  const list = bgmFilter==='all' ? getBatch(filtered, 8, 'bgm') : filtered;
   $('#bgmState').textContent = '今日已更新';
   $('#bgmState').className = 'state-badge ok';
-  $('#bgmTime').textContent = '共 '+HOT_BGM.length+' 首 · 当前展示 '+list.length+' 首';
+  $('#bgmTime').textContent = '共 '+HOT_BGM.length+' 首 · 当前展示 '+list.length+' 首'+(bgmFilter==='all'?' · 点「更新热梗库」换一批':'');
   if(!list.length){ $('#bgmList').innerHTML = '<div class="empty">该分类暂无收录</div>'; return; }
   $('#bgmList').innerHTML = list.map(m=>`
     <div class="card">
@@ -1405,7 +1714,8 @@ function renderDailyIdeas(){
     ...GAME_MEMES.filter(m=>m.date===ym),
     ...ABSTRACT_MEMES.filter(m=>m.mkey==='2026-08'||m.mkey==='2026-07')
   ].map(m=>({ title:m.name, desc:m.usage, cats:[m.type,'游戏制作向'], link:m.link, linkLabel:m.linkLabel }));
-  let angles = pool.length>=4 ? pickN(pool, 4, seed) : pickN(ANGLE_TEMPLATES, 4, seed).map(a=>({title:a.title, desc:a.desc, cats:a.cats}));
+  // 每日灵感也换一批：4 条随机
+  const angles = pool.length>=4 ? getBatch(pool, 4, 'daily') : pickN(ANGLE_TEMPLATES, 4, seed).map(a=>({title:a.title, desc:a.desc, cats:a.cats}));
   $('#dailyIdeas').innerHTML = angles.map((a,i)=>`
     <div class="card">
       <div class="t">${i+1}. ${esc(a.title)}</div>
@@ -1593,10 +1903,16 @@ CREATIVE_FRAMEWORKS._default = [
   {id:'tips',name:'干货攻略',openers:['还有人没玩{product}吗？今天这条，给你盘明白了。','{product}新手最容易踩的坑，我帮你们试过了。看这条少走一周弯路。','玩了两周，给你几条不剧透但很有用的建议。'],closers:['记住这几点，直接省一周时间。还有啥不懂的评论区问。','按这个节奏来，新手期很快就过了。','收藏一下，新手期每天用得到。'],body:['分条列出，像给朋友发语音','每条配一句"为什么"，不是干列表','语气靠谱但不装']},
   {id:'contrast',name:'对比反差',openers:['本来以为就是个普通手游，结果玩下来{product}比我预期多了好几层。','我对这类游戏的刻板印象全被{product}打碎了。','之前玩过类似的，以为{product}就是抄的——结果打脸了。'],closers:['所以说，别被表面骗了，比你想的好玩多了。','格局打开，好游戏不分类型。试试。','别拿老眼光看新游戏。下一个。'],body:['先说常见刻板印象，然后打脸','用具体例子证明"这游戏不一样"','语气可以带点小骄傲']},
   {id:'emotion',name:'情感共鸣',openers:['玩{product}的时候，有一个瞬间真的被戳中了——不是因为炫，是因为太真实。','说实话玩了这么多年手游，能让我记住名字的，{product}是少数几个。','好的游戏不一定轰动，但会在某个瞬间打动你。'],closers:['去试试，说不定你也会找到那个打动你的瞬间。','不吹不黑，{product}值得给个机会。','玩过的都懂我在说什么。'],body:['找到一个真实情感切入点','用自己的感受说话，不用官方腔','让观众觉得"这不就是我吗"']},
-  {id:'social',name:'社交邀请',openers:['一个人玩没意思，来{product}，人多才好玩。','已经拉了三个人进{product}，现在每天一起上线。','{product}最好玩的部分其实是跟朋友一起的时候。'],closers:['拉上朋友一起体验翻倍。来试试。','自己玩三星，跟朋友玩五星。去试试。','兄弟一起玩的游戏才是好游戏。'],body:['强调社交带来的额外乐趣','用拉朋友入坑的真实经历','让观众产生"我也想找人一起"的冲动']}
+  {id:'social',name:'社交邀请',openers:['一个人玩没意思，来{product}，人多才好玩。','已经拉了三个人进{product}，现在每天一起上线。','{product}最好玩的部分其实是跟朋友一起的时候。'],closers:['拉上朋友一起体验翻倍。来试试。','自己玩三星，跟朋友玩五星。去试试。','兄弟一起玩的游戏才是好游戏。'],body:['强调社交带来的额外乐趣','用拉朋友入坑的真实经历','让观众产生"我也想找人一起"的冲动']},
+  {id:'blaze',name:'燃向混剪',openers:['（开场：高能混剪——满屏数值/爆装/击杀）这才是更适合{audience}的中式爽游啊。','（开场：连招/击杀/爆率混剪卡点）别的不说，先看这波操作。','（开场：高燃BGM+名场面快剪）{product}的正确打开方式，是这样的。'],closers:['这才是国产手游该有的样子。上号，一起爽。','看完这波，手已经开始痒了。来，下一个就是你。','爽就完了，玩过的人都说真。去试试。'],body:['用混剪开场，先给视觉暴击再说话','台词短、密、燃，像游戏里连招一样','把卖点变成"爽点"，不解释直接上']},
+  {id:'nostalgia',name:'情怀回忆',openers:['还记得当年守在电脑前打{product}的日子吗？那时候没有花哨的特效，但快乐是真的。','老玩家集合！当年一起玩{product}的人，现在还在吗？','有些游戏玩的是青春。{product}就是。登上去那一刻，回忆杀。'],closers:['时光一晃，熟悉的画面还在。那些年少的热爱，在这里继续。','不是新游戏，是把一代人的回忆重新捧回掌心。回来看看吧。','那些陪你吵到凌晨的队友，还在等你上线。'],body:['用一句具体的旧日记忆开场，不空洞怀旧','对比"当年"和"现在"，点出不变的核心','语气温暖不煽情，像老友叙旧']},
+  {id:'pet',name:'萌宠视角',openers:['别人穿越当勇者，你穿越成一只萌宠。在{product}里，你才是被围着的那个。','在{product}，你不用当主角，当个团宠就行——带队出门打怪，回家晒暖阳。','这游戏最爽的玩法：躺着。没错，在{product}里躺着也能变强。'],closers:['当萌宠的日子，好像比你想象的要爽一点。去游戏里亲自试试。','不用肝不用蹲，上线一键收菜躺平变强。','这游戏主打一个宠你。去试试。'],body:['用"反差身份"制造好奇：当萌宠/当咸鱼/当老板','强调轻松、被宠、不肝的体验','把卖点翻译成"你被照顾的感觉"']},
+  {id:'drama',name:'剧情对话',openers:['（内录制作：两个角色对话）A：不好了！隔壁服转来一个高手，吸走了好多玩家！B：可我早就退游了……A：你队友还在！B：快帮我取回我的账号！','（画面：角色对话演绎）A：这游戏不是说要凉了吗？B：谁说的，你看这新版本——','（内录对话开场）A：你玩的这是什么游戏？B：{product}啊，一玩一个不吱声。'],closers:['（转场：高能画面）看到没，就是这么香。想要同款体验？去试试。','（转场：游戏实机）刚才那出戏，只有{product}能演出来。','别光看戏，自己上号演一把。'],body:['用角色对话/小剧场代替旁白，活人感拉满','对话要短、有来有回，像真实聊天','转场到游戏实机，对话埋的钩子兑现']},
+  {id:'bgm',name:'BGM改词',openers:['（BGM起：{meme}）把原词改成{product}版本——{product}能飞，{product}能飞！','（卡点BGM+飞行/高能画面）不会还有人玩{product}还在乖乖走路吧？','（热歌BGM改编）这首歌改个词，唱的就是{product}。'],closers:['学会的赶紧上号飞起来吧！','谁说{product}没有自己的BGM？哈哈哈哈哈。','（转场卡BGM+混剪）听懂掌声，上号！'],body:['把热门BGM/热梗改词成游戏名相关','配合画面卡点，歌词和玩法强绑定','结尾留"学会的赶紧上号"式互动CTA']},
+  {id:'marketing',name:'营销号口播',openers:['当你以为{product}只是又一款普通手游……','你以为{product}只做了A？那你太小看它了。','别的游戏做X，{product}直接做Y——这就是差距。'],closers:['良心好游，真的太加分了。','玩{product}的玩家真的吃得太好了。','别的游戏还在卷，{product}已经next level了。'],body:['用"当你以为…实则…"制造反转钩子','每段一个"更离谱的是"递进爆料','结尾用"太加分了/吃太好了"式评价收']}
 ];
 
-function splitPoints(points){ return points.map(p=>p.split(/[，,。;；]/).map(s=>s.trim()).filter(Boolean).slice(0,2)).flat(); }
+function splitPoints(points){ return points.map(p=>p.trim()).filter(Boolean); }
 
 function pickFrameworks(genre){
   const pool = CREATIVE_FRAMEWORKS[genre] || CREATIVE_FRAMEWORKS._default;
@@ -1607,8 +1923,10 @@ function pickFrameworks(genre){
   return picked;
 }
 
-function buildScript(fw, product, points, P, target){
-  const opener = fw.openers[Math.floor(Math.random()*fw.openers.length)].replace(/\{product\}/g, product).replace(/\{meme\}/g, P.memes[Math.floor(Math.random()*P.memes.length)]);
+function buildScript(fw, product, points, P, target, userMeme, audience){
+  // Use user-selected meme if available, otherwise pick random from genre pool
+  const meme = userMeme || P.memes[Math.floor(Math.random()*P.memes.length)];
+  const opener = fw.openers[Math.floor(Math.random()*fw.openers.length)].replace(/\{product\}/g, product).replace(/\{meme\}/g, meme).replace(/\{audience\}/g, audience||'');
   const closer = fw.closers[Math.floor(Math.random()*fw.closers.length)].replace(/\{product\}/g, product);
   const sp = splitPoints(points);
   const fills = [...P.fills].sort(()=>Math.random()-0.5);
@@ -1658,13 +1976,14 @@ function genScript(){
   const target = parseInt($('#sWords').value)||180;
   const P = AUDIENCE_PROFILES[cat] || AUDIENCE_PROFILES['MMO'];
   const audience = aud || P.pic;
+  const userMeme = $('#sMeme').value.trim() || null;
 
   // Pick 3 diverse creative directions from this genre's pool
   const frameworks = pickFrameworks(cat);
 
-  const v1 = buildScript(frameworks[0], product, points, P, target);
-  const v2 = buildScript(frameworks[1], product, points, P, target);
-  const v3 = buildScript(frameworks[2], product, points, P, target);
+  const v1 = buildScript(frameworks[0], product, points, P, target, userMeme, audience);
+  const v2 = buildScript(frameworks[1], product, points, P, target, userMeme, audience);
+  const v3 = buildScript(frameworks[2], product, points, P, target, userMeme, audience);
   const s1 = scrubSensitive(v1.speech), s2 = scrubSensitive(v2.speech), s3 = scrubSensitive(v3.speech);
   const totalScrub = s1.n + s2.n + s3.n;
 
@@ -1825,8 +2144,10 @@ document.addEventListener('click', e=>{
       toast('已收藏到灵感库'); renderVault();
     }
     if(act==='idea'){
-      addItem('idea', '选题角度：'+title, '用这个热梗做开场/切入点，30 秒内切回产品卖点。\n拍摄要点：前 3 秒抛梗，中间转产品，结尾 CTA。', ['选题','蹭热梗'], 'trend');
-      toast('选题已存入灵感库，可去脚本工坊细化'); renderVault();
+      // 「用它写脚本」：跳转到脚本工坊，填入热梗
+      $('#sMeme').value = title;
+      switchTab('script');
+      toast('热梗已填入脚本工坊的「选用热梗」栏，选好游戏后生成');
     }
     return;
   }
@@ -1876,10 +2197,10 @@ document.addEventListener('click', e=>{
   if(cp){ copyText(cp.dataset.copy); return; }
   const di = e.target.closest('[data-idea]');
   if(di){
-    $('#sProduct').value = di.dataset.idea.replace(/^[0-9]+\.\s*/,'');
-    $('#sPoints').value = '';
+    // 「用它写脚本」：填入热梗栏，不覆盖游戏名
+    $('#sMeme').value = di.dataset.idea.replace(/^[0-9]+\.\s*/,'');
     switchTab('script');
-    toast('选题已填入脚本工坊');
+    toast('热梗已填入脚本工坊「选用热梗」栏，选好游戏后点生成');
     return;
   }
   const fc = e.target.closest('.fchip');
@@ -1903,11 +2224,12 @@ function switchTab(name){
 $('#btnRefresh').addEventListener('click', ()=>refreshTrends(true));
 $('#btnManualRefresh').addEventListener('click', ()=>{
   const btn = $('#btnManualRefresh');
-  btn.textContent = '⟳ 正在更新…';
+  btn.textContent = '⟳ 正在换一批…';
   btn.disabled = true;
+  reshuffleAll();
   renderTrends(); renderMini(); renderGame(); renderAbs(); renderBgm(); renderDailyIdeas();
-  setTimeout(()=>{ btn.textContent = '🔄 更新热梗库'; btn.disabled = false; toast('✅ 热梗库已刷新（100% 2026年梗）'); }, 800);
-  toast('正在刷新全部热梗数据…');
+  setTimeout(()=>{ btn.textContent = '🔄 更新热梗库'; btn.disabled = false; toast('✅ 已换一批新热梗（共 '+((GAME_MEMES.length||0)+(ABSTRACT_MEMES.length||0)+(HOT_BGM.length||0))+' 条备选，每批随机展示）'); }, 600);
+  toast('正在抽取新一批热梗…');
 });
 $('#btnDouyinSearch').addEventListener('click', ()=>{
   const d = new Date();
@@ -1920,25 +2242,18 @@ $('#btnSearchGame').addEventListener('click', async ()=>{
   const btn = $('#btnSearchGame');
   btn.textContent = '⟳ 正在查询游戏信息…';
   btn.disabled = true;
+  const confirmArea = $('#queryConfirm');
+  confirmArea.style.display = 'none';
   try{
     const resp = await fetch('http://127.0.0.1:9876/query?game='+encodeURIComponent(kw));
     const data = await resp.json();
     if(data.category){
-      // Auto-select game type
-      const sel = $('#sCat');
-      const opts = Array.from(sel.options).map(o=>o.value);
-      if(opts.includes(data.category)){
-        sel.value = data.category;
-        sel.dispatchEvent(new Event('change'));
-      }
-      // Fill selling points
-      if(data.sellingPoints && data.sellingPoints.length > 0){
-        $('#sPoints').value = data.sellingPoints.slice(0,3).join('\n');
-      }
-      // Update audience preview
+      // Store result, show confirmation UI
+      window.__pendingQuery = { kw, category: data.category, confidence: data.confidence||'medium', sellingPoints: (data.sellingPoints||[]).map(s=>String(s).trim()).filter(Boolean) };
       const P = AUDIENCE_PROFILES[data.category] || AUDIENCE_PROFILES['MMO'];
-      $('#audPreview').innerHTML = '🎯 <b>'+data.category+'</b> ('+(data.confidence==='high'?'高置信度':data.confidence==='medium'?'中等置信度':'需确认')+') — '+P.pic+'；爽点：'+P.loves+'；雷区：'+P.hates+'。已自动匹配类型和卖点。';
-      toast('✅ 已自动匹配：'+data.category+(data.sellingPoints.length>0?' + '+data.sellingPoints.length+'条卖点':''));
+      confirmArea.innerHTML = '<b>🔍 查询结果：</b>「'+kw+'」→ <b style="color:var(--deep)">'+data.category+'</b> ('+(data.confidence==='high'?'高置信度':data.confidence==='medium'?'中等置信度':'低置信度')+')<br><span style="font-size:12px;color:var(--tx3)">受众：'+P.pic+' · 爽点：'+P.loves+' · 雷区：'+P.hates+'</span><br><div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary sm" id="btnQueryOk">✅ 正确，填入</button><button class="btn ghost sm" id="btnQueryNo">❌ 不对，我手动选</button></div>';
+      confirmArea.style.display = 'block';
+      toast('查到：'+data.category+'——确认是否正确？');
     } else {
       toast('⚠️ 未能识别游戏类型，请手动选择');
     }
@@ -1948,6 +2263,27 @@ $('#btnSearchGame').addEventListener('click', async ()=>{
   }
   btn.textContent = '🔎 查游戏信息（自动匹配类型）';
   btn.disabled = false;
+});
+// Confirmation buttons (delegated)
+document.addEventListener('click', e=>{
+  if(e.target.closest('#btnQueryOk')){
+    const q = window.__pendingQuery; if(!q) return;
+    const sel = $('#sCat');
+    const opts = Array.from(sel.options).map(o=>o.value);
+    if(opts.includes(q.category)){ sel.value = q.category; sel.dispatchEvent(new Event('change')); }
+    if(q.sellingPoints.length>0){
+      $('#sPoints').value = q.sellingPoints.slice(0,4).join('\n');
+    }
+    const P = AUDIENCE_PROFILES[q.category] || AUDIENCE_PROFILES['MMO'];
+    $('#audPreview').innerHTML = '🎯 <b>'+q.category+'</b> ('+q.confidence+'置信度) — '+P.pic+'；爽点：'+P.loves+'；雷区：'+P.hates+'。可点击「生成3个版本」写稿。';
+    $('#queryConfirm').style.display = 'none';
+    toast('✅ 已填入：'+q.category+(q.sellingPoints.length>0?' + '+q.sellingPoints.length+'条卖点':''));
+  }
+  if(e.target.closest('#btnQueryNo')){
+    $('#queryConfirm').style.display = 'none';
+    window.__pendingQuery = null;
+    toast('已取消，请手动选择游戏类型');
+  }
 });
 $('#btnScriptSample').addEventListener('click', ()=>{
   const v1 = '最近老刷到夜幕之下\n没忍住下载玩了两天\n直接给我整上头了\n\n先说结论\n这游戏 真的可以\n\n你不当小白花女主\n你直接是掌权的那个\n开局就是一场复仇\n从废弃仓库捡起钥匙那一刻\n故事就开始了\n\n意式风情的背景\n剧情好看到想通宵\n五位风格完全不同的男角色\n温柔的危险的忠犬的\n总有一款戳你\n\n立绘精致 抽卡保底也实在\n不逼氪 慢慢玩也能攒\n反正我这两天是没停下来\n\n也不是打广告\n就是觉得挺好 想跟你们说一声\n闲着也是闲着\n去试试呗 不好玩你来骂我';
