@@ -469,7 +469,7 @@
     <div class="tab" data-tab="game">游戏热梗</div>
     <div class="tab" data-tab="abstract">抽象热梗</div>
     <div class="tab" data-tab="bgm">热门BGM</div>
-    <div class="tab" data-tab="check">敏感词筛查</div>
+    <div class="tab" data-tab="check">内容审核</div>
     <div class="tab" data-tab="script">脚本工坊</div>
     <div class="tab" data-tab="vault">灵感库</div>
   </nav>
@@ -591,17 +591,17 @@
 
   <!-- ============ 敏感词筛查 ============ -->
   <section class="page" id="page-check">
-    <h2 class="sec"><span class="bar"></span>信息流广告敏感词筛查 <span class="sub">把脚本/标题/口播稿贴进来，自动匹配广告法违禁词与平台红线</span></h2>
+    <h2 class="sec"><span class="bar"></span>视频文案审核筛查 <span class="sub">按头条/快手/B站/小红书/爱奇艺平台红线检测脚本和口播稿</span></h2>
     <div class="grid" style="grid-template-columns:1.4fr 1fr;align-items:start">
       <div class="card">
         <div class="t">待检测文案</div>
-        <div class="field" style="margin-top:10px"><textarea id="checkText" style="min-height:240px" placeholder="粘贴脚本 / 标题 / 口播稿 / 落地页文案…"></textarea></div>
+        <div class="field" style="margin-top:10px"><textarea id="checkText" style="min-height:240px" placeholder="粘贴脚本 / 口播稿 / 视频文案 / 标题…"></textarea></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn primary" id="btnCheck">🔍 开始筛查</button>
           <button class="btn ghost" id="btnCheckClear">清空</button>
-          <button class="btn ghost" id="btnCheckSample">载入示例脚本</button>
+          <button class="btn ghost" id="btnCheckSample">载入违规示例</button>
         </div>
-        <div class="d" style="margin-top:12px;font-size:12px;color:var(--tx3)">内置词库按《广告法》违禁词与主流平台审核红线整理，仅供参考；正式投放前请以平台最新规则为准。</div>
+        <div class="d" style="margin-top:12px;font-size:12px;color:var(--tx3)">按头条/快手/B站/小红书/爱奇艺等主流视频平台审核红线整理，覆盖色情擦边、涉政言论、拉踩竞争、虚假宣传、导向不良等类目。正式投放前请以平台最新规则为准。</div>
       </div>
       <div>
         <div class="card" id="checkResult" style="display:none">
@@ -609,11 +609,11 @@
           <div id="checkList" style="margin-top:10px"></div>
         </div>
         <div class="card" style="margin-top:14px">
-          <div class="t">风险等级说明</div>
+          <div class="t">审核等级说明</div>
           <div class="d" style="font-size:13px;line-height:2.2">
-            <span class="chip red">红 · 必删</span> 广告法明令禁止 / 平台红线<br>
-            <span class="chip yellow">橙 · 慎用</span> 夸大诱导，易被限流驳回<br>
-            <span class="chip green">绿 · 提示</span> 建议替换的更稳妥说法
+            <span class="chip red">红 · 必删</span> 色情擦边 / 涉政 / 拉踩 / 虚假宣传 / 侵权<br>
+            <span class="chip yellow">橙 · 慎用</span> 导向不良 / 夸大 / 未成年人 / 诱导<br>
+            <span class="chip green">绿 · 提示</span> 建议优化表述方式
           </div>
         </div>
       </div>
@@ -1186,73 +1186,128 @@ function renderBgm(){
     </div>`).join('');
 }
 
-/* ============ 信息流敏感词筛查 ============ */
+/* ============ 视频平台内容审核筛查（头条/快手/B站/小红书/爱奇艺红线） ============ */
 const SENSITIVE_WORDS = [
-  {w:'最好', cat:'绝对化用语', lvl:'red', tip:'「最」字头广告法敏感，改为可证实的客观描述'},
-  {w:'最强', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'最低价', cat:'绝对化用语', lvl:'red', tip:'需平台比价证明'},
-  {w:'最便宜', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'最优质', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'最受欢迎', cat:'绝对化用语', lvl:'red', tip:'需数据支撑'},
-  {w:'全网第一', cat:'绝对化用语', lvl:'red', tip:'需权威平台证明'},
-  {w:'全国第一', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'销量第一', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'第一名', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'首个', cat:'绝对化用语', lvl:'red', tip:'首个/首家 需证明'},
-  {w:'第一家', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'顶级', cat:'绝对化用语', lvl:'red', tip:'顶级/顶级品牌 涉嫌绝对化'},
-  {w:'国家级', cat:'绝对化用语', lvl:'red', tip:'国家级/世界级 属绝对化用语'},
-  {w:'世界级', cat:'绝对化用语', lvl:'red', tip:'同左'},
-  {w:'唯一', cat:'绝对化用语', lvl:'red', tip:'唯一/仅此一家 需证明'},
-  {w:'独一无二', cat:'绝对化用语', lvl:'red', tip:'绝对化'},
-  {w:'极致', cat:'绝对化用语', lvl:'red', tip:'极致体验 属夸大'},
-  {w:'绝对', cat:'绝对化用语', lvl:'red', tip:'绝对安全/绝对有效 违禁'},
-  {w:'100%', cat:'绝对化用语', lvl:'red', tip:'100%有效/纯天然 需检测证明'},
-  {w:'百分百', cat:'绝对化用语', lvl:'red', tip:'同 100%'},
-  {w:'永久', cat:'绝对化用语', lvl:'red', tip:'永久有效 违禁'},
-  {w:'根治', cat:'医疗红线', lvl:'red', tip:'根治/治愈 涉医疗功效，普通商品禁用'},
-  {w:'治愈', cat:'医疗红线', lvl:'red', tip:'同左'},
-  {w:'药到病除', cat:'医疗红线', lvl:'red', tip:'医疗功效承诺'},
-  {w:'包治', cat:'医疗红线', lvl:'red', tip:'包治百病 违禁'},
-  {w:'疗效', cat:'医疗红线', lvl:'red', tip:'疗效/特效 需药械资质'},
-  {w:'特效', cat:'医疗红线', lvl:'red', tip:'同左'},
-  {w:'央视', cat:'身份冒用', lvl:'red', tip:'央视推荐/央视同款 冒用权威身份'},
-  {w:'人民日报', cat:'身份冒用', lvl:'red', tip:'冒用官方媒体'},
-  {w:'国家领导人', cat:'身份冒用', lvl:'red', tip:'严禁使用领导人形象/名义'},
-  {w:'解放军', cat:'身份冒用', lvl:'red', tip:'严禁军事形象营销'},
-  {w:'警察', cat:'身份冒用', lvl:'red', tip:'严禁制服/警务形象'},
-  {w:'731', cat:'敏感事件', lvl:'red', tip:'历史红线，严禁使用'},
-  {w:'杀妻', cat:'敏感事件', lvl:'red', tip:'涉真实恶性案件，严禁玩梗'},
-  {w:'稳赚', cat:'金融红线', lvl:'red', tip:'投资承诺收益 违禁'},
-  {w:'保本', cat:'金融红线', lvl:'red', tip:'保本保收益 违禁'},
-  {w:'零风险', cat:'金融红线', lvl:'red', tip:'零风险 违禁'},
-  {w:'高回报', cat:'金融红线', lvl:'red', tip:'承诺高回报 违禁'},
-  {w:'免费领取', cat:'虚假诱导', lvl:'orange', tip:'需真实活动，否则涉嫌虚假宣传'},
-  {w:'点击领奖', cat:'虚假诱导', lvl:'orange', tip:'诱导点击，易判违规'},
-  {w:'再不买', cat:'虚假诱导', lvl:'orange', tip:'虚假紧迫感'},
-  {w:'仅限今天', cat:'虚假诱导', lvl:'orange', tip:'限时限量需真实'},
-  {w:'限量', cat:'虚假诱导', lvl:'orange', tip:'限量需真实库存'},
-  {w:'错过后悔', cat:'虚假诱导', lvl:'orange', tip:'夸大损失焦虑'},
-  {w:'手慢无', cat:'虚假诱导', lvl:'orange', tip:'同左'},
-  {w:'立刻见效', cat:'夸大宣传', lvl:'orange', tip:'即时效果需检测证明'},
-  {w:'一用就灵', cat:'夸大宣传', lvl:'orange', tip:'同左'},
-  {w:'永不反弹', cat:'夸大宣传', lvl:'orange', tip:'绝对化效果'},
-  {w:'无副作用', cat:'医疗红线', lvl:'orange', tip:'需临床试验证明'},
-  {w:'纯天然', cat:'夸大宣传', lvl:'orange', tip:'需检测，易被审核放大镜盯上'},
-  {w:'专家推荐', cat:'身份冒用', lvl:'orange', tip:'需真实专家授权'},
-  {w:'明星同款', cat:'身份冒用', lvl:'orange', tip:'需授权，否则肖像/名誉风险'},
-  {w:'全网爆款', cat:'夸大宣传', lvl:'orange', tip:'需销量数据支撑'},
-  {w:'天花板', cat:'夸大宣传', lvl:'orange', tip:'最强语义，平台审核易驳回'},
-  {w:'无敌', cat:'夸大宣传', lvl:'orange', tip:'同左'},
-  {w:'独家', cat:'夸大宣传', lvl:'orange', tip:'独家/首发 需事实支撑'},
-  {w:'史无前例', cat:'绝对化用语', lvl:'orange', tip:'绝对化'},
-  {w:'空前绝后', cat:'绝对化用语', lvl:'orange', tip:'绝对化'},
-  {w:'高品质', cat:'模糊表述', lvl:'green', tip:'可用「通过XX检测」等具体描述替代'},
-  {w:'一流', cat:'模糊表述', lvl:'green', tip:'尽量给出可验证细节'},
-  {w:'划算', cat:'模糊表述', lvl:'green', tip:'用具体价格对比替代'},
-  {w:'好用', cat:'模糊表述', lvl:'green', tip:'用真实使用场景替代'},
-  {w:'全新升级', cat:'模糊表述', lvl:'green', tip:'需有明确升级点说明'},
-  {w:'全新上市', cat:'模糊表述', lvl:'green', tip:'用具体版本/时间替代'}
+  // === 红色：必删（平台红线，直接不过审） ===
+  // -- 色情擦边 / 性暗示 --
+  {w:'美女', cat:'色情擦边', lvl:'red', tip:'涉擦边诱导，替换为具体角色名或画面描述'},
+  {w:'少妇', cat:'色情擦边', lvl:'red', tip:'涉擦边诱导，严禁使用'},
+  {w:'性感', cat:'色情擦边', lvl:'red', tip:'涉擦边，替换为服装/外观具体描述'},
+  {w:'诱惑', cat:'色情擦边', lvl:'red', tip:'涉嫌性暗示，替换为吸引/打动等中性词'},
+  {w:'裸', cat:'色情擦边', lvl:'red', tip:'涉嫌色情内容，严禁'},
+  {w:'黑丝', cat:'色情擦边', lvl:'red', tip:'涉嫌擦边诱导'},
+  {w:'制服', cat:'色情擦边', lvl:'red', tip:'制服诱惑类擦边，严禁'},
+  {w:'激情', cat:'色情擦边', lvl:'red', tip:'涉性暗示，替换为热血/高燃'},
+  {w:'床', cat:'色情擦边', lvl:'red', tip:'涉性暗示场景'},
+  {w:'呻吟', cat:'色情擦边', lvl:'red', tip:'严禁'},
+  {w:'骚', cat:'色情擦边', lvl:'red', tip:'低俗用语，严禁'},
+  {w:'浪', cat:'色情擦边', lvl:'red', tip:'低俗用语'},
+  // -- 涉政 / 敏感 --
+  {w:'习近平', cat:'涉政言论', lvl:'red', tip:'严禁涉及领导人'},
+  {w:'毛主席', cat:'涉政言论', lvl:'red', tip:'严禁涉及领导人'},
+  {w:'共产党', cat:'涉政言论', lvl:'red', tip:'严禁政治相关表述'},
+  {w:'台湾独立', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'台独', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'藏独', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'疆独', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'法轮功', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'六四', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'天安门', cat:'涉政言论', lvl:'red', tip:'严禁涉及敏感事件'},
+  {w:'8964', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'民主运动', cat:'涉政言论', lvl:'red', tip:'严禁'},
+  {w:'维权', cat:'涉政言论', lvl:'red', tip:'涉嫌敏感话题'},
+  {w:'上访', cat:'涉政言论', lvl:'red', tip:'涉嫌敏感话题'},
+  {w:'人权', cat:'涉政言论', lvl:'red', tip:'涉嫌敏感话题'},
+  // -- 国家标志 / 品牌侵权 --
+  {w:'国旗', cat:'国家标志', lvl:'red', tip:'严禁使用国旗图案或文字'},
+  {w:'国徽', cat:'国家标志', lvl:'red', tip:'严禁使用国徽图案或文字'},
+  {w:'人民币', cat:'违规内容', lvl:'red', tip:'严禁出现人民币/红包/到账截图'},
+  {w:'红包', cat:'违规内容', lvl:'red', tip:'严禁红包样式图案或文字诱导'},
+  {w:'到账', cat:'违规内容', lvl:'red', tip:'严禁第三方到账截图类诱导'},
+  {w:'提现', cat:'违规内容', lvl:'red', tip:'严禁提现类诱导文案'},
+  // -- 拉踩竞争 --
+  {w:'完爆', cat:'拉踩竞争', lvl:'red', tip:'禁止拉踩同类游戏，可并列提及（如"XX玩家有福了"）'},
+  {w:'吊打', cat:'拉踩竞争', lvl:'red', tip:'禁止贬低竞品'},
+  {w:'碾压', cat:'拉踩竞争', lvl:'red', tip:'禁止攻击性对比'},
+  {w:'秒杀', cat:'拉踩竞争', lvl:'red', tip:'禁止用秒杀对比竞品'},
+  {w:'垃圾游戏', cat:'拉踩竞争', lvl:'red', tip:'禁止贬低其他游戏'},
+  {w:'不如', cat:'拉踩竞争', lvl:'red', tip:'"XX不如我们"类表述涉嫌拉踩'},
+  // -- 虚假宣传 / 夸大 --
+  {w:'送648', cat:'虚假宣传', lvl:'red', tip:'虚假福利承诺，平台严查'},
+  {w:'送1000抽', cat:'虚假宣传', lvl:'red', tip:'虚假福利承诺'},
+  {w:'日入过万', cat:'虚假宣传', lvl:'red', tip:'虚假收益承诺'},
+  {w:'月入十万', cat:'虚假宣传', lvl:'red', tip:'虚假收益承诺'},
+  {w:'稳赚不赔', cat:'虚假宣传', lvl:'red', tip:'虚假承诺'},
+  {w:'必出SSR', cat:'虚假宣传', lvl:'red', tip:'概率相关虚假承诺'},
+  {w:'百分百出', cat:'虚假宣传', lvl:'red', tip:'概率相关虚假承诺'},
+  {w:'人人都有', cat:'虚假宣传', lvl:'red', tip:'虚假福利承诺'},
+  // -- 侵权 / 盗用 --
+  {w:'盗用', cat:'侵权风险', lvl:'red', tip:'禁止盗用他人素材'},
+  {w:'搬运', cat:'侵权风险', lvl:'red', tip:'禁止直接搬运达人稿件，需授权'},
+  // -- 负面社会事件 --
+  {w:'杀妻', cat:'社会负面', lvl:'red', tip:'严禁涉及真实恶性案件'},
+  {w:'碎尸', cat:'社会负面', lvl:'red', tip:'严禁'},
+  {w:'731', cat:'社会负面', lvl:'red', tip:'历史敏感，严禁'},
+  {w:'南京大屠杀', cat:'社会负面', lvl:'red', tip:'严禁'},
+  // -- 脏话 / 辱骂 --
+  {w:'傻逼', cat:'粗俗语言', lvl:'red', tip:'脏话，严禁'},
+  {w:'卧槽', cat:'粗俗语言', lvl:'red', tip:'粗俗用语，替换为感叹词'},
+  {w:'尼玛', cat:'粗俗语言', lvl:'red', tip:'辱骂性用语，严禁'},
+  {w:'妈的', cat:'粗俗语言', lvl:'red', tip:'脏话，严禁'},
+  {w:'操', cat:'粗俗语言', lvl:'red', tip:'脏话，严禁'},
+  {w:'滚', cat:'粗俗语言', lvl:'red', tip:'攻击性用语'},
+  {w:'废物', cat:'粗俗语言', lvl:'red', tip:'辱骂性用语'},
+  {w:'脑残', cat:'粗俗语言', lvl:'red', tip:'辱骂性用语'},
+
+  // === 橙色：慎用（审核风险，易被驳回/限流） ===
+  // -- 导向不良 --
+  {w:'通宵', cat:'导向不良', lvl:'orange', tip:'涉及不良作息引导，替换为"玩到尽兴"等'},
+  {w:'熬夜', cat:'导向不良', lvl:'orange', tip:'涉及不良作息引导'},
+  {w:'爆肝', cat:'导向不良', lvl:'orange', tip:'过度游戏导向，替换为"投入"等'},
+  {w:'肝', cat:'导向不良', lvl:'orange', tip:'"肝游戏"类引导过度投入'},
+  {w:'上瘾', cat:'导向不良', lvl:'orange', tip:'"玩上瘾"涉及沉迷引导，替换为"越玩越有意思"'},
+  {w:'沉迷', cat:'导向不良', lvl:'orange', tip:'涉及沉迷引导'},
+  {w:'戒不掉', cat:'导向不良', lvl:'orange', tip:'涉及沉迷引导'},
+  {w:'停不下来', cat:'导向不良', lvl:'orange', tip:'涉及沉迷引导，替换为"舍不得放下"'},
+  {w:'氪金', cat:'导向不良', lvl:'orange', tip:'"氪金"可能被判定鼓励付费，替换为"充值"或"投入"'},
+  {w:'氪佬', cat:'导向不良', lvl:'orange', tip:'可能被判定鼓励大额付费'},
+  {w:'赌', cat:'导向不良', lvl:'orange', tip:'涉赌风险，抽卡类避免用"赌"字'},
+  // -- 未成年人 --
+  {w:'小学生', cat:'未成年人', lvl:'orange', tip:'涉及未成年人，慎用'},
+  {w:'初中生', cat:'未成年人', lvl:'orange', tip:'涉及未成年人，慎用'},
+  {w:'小朋友', cat:'未成年人', lvl:'orange', tip:'涉及未成年人保护'},
+  {w:'未成年', cat:'未成年人', lvl:'orange', tip:'敏感词，注意合规表述'},
+  // -- 夸大 --
+  {w:'最强', cat:'夸大宣传', lvl:'orange', tip:'绝对化用语，替换为"很强""优秀"'},
+  {w:'无敌', cat:'夸大宣传', lvl:'orange', tip:'绝对化用语，慎用'},
+  {w:'天花板', cat:'夸大宣传', lvl:'orange', tip:'绝对化语义，替换为"顶尖""一线"'},
+  {w:'第一', cat:'夸大宣传', lvl:'orange', tip:'"XX第一"需数据支撑，否则易驳回'},
+  {w:'首家', cat:'夸大宣传', lvl:'orange', tip:'需证明，否则慎用'},
+  {w:'唯一', cat:'夸大宣传', lvl:'orange', tip:'需证明'},
+  {w:'绝对', cat:'夸大宣传', lvl:'orange', tip:'绝对化表述，慎用'},
+  {w:'永久', cat:'夸大宣传', lvl:'orange', tip:'"永久有效"类，平台审核重点'},
+  // -- 诱导 --
+  {w:'免费领', cat:'诱导风险', lvl:'orange', tip:'需真实活动支撑，否则涉嫌虚假诱导'},
+  {w:'点击领取', cat:'诱导风险', lvl:'orange', tip:'诱导点击，易被驳回'},
+  {w:'仅限今天', cat:'诱导风险', lvl:'orange', tip:'虚假紧迫感'},
+  {w:'错过就没了', cat:'诱导风险', lvl:'orange', tip:'虚假紧迫感'},
+  {w:'手慢无', cat:'诱导风险', lvl:'orange', tip:'虚假紧迫感'},
+  {w:'再不玩就', cat:'诱导风险', lvl:'orange', tip:'虚假紧迫感'},
+  // -- 粗俗 --
+  {w:'靠', cat:'粗俗语言', lvl:'orange', tip:'粗俗口头禅，尽量替换'},
+  {w:'特么', cat:'粗俗语言', lvl:'orange', tip:'粗俗用语'},
+  {w:'屁', cat:'粗俗语言', lvl:'orange', tip:'粗俗用语'},
+  // -- 其他 --
+  {w:'血', cat:'暴力暗示', lvl:'orange', tip:'可能被判定暴力/血腥，慎用'},
+  {w:'杀', cat:'暴力暗示', lvl:'orange', tip:'可能被判定暴力，替换为"击败""拿下"'},
+  {w:'死', cat:'负面暗示', lvl:'orange', tip:'负面情绪用语，慎用'},
+  {w:'自杀', cat:'负面暗示', lvl:'orange', tip:'严禁，可能触发平台最高审核'},
+
+  // === 绿色：提示（可优化表述） ===
+  {w:'最好', cat:'优化表述', lvl:'green', tip:'建议用"很赞""值得一试"等具体描述替代'},
+  {w:'划算', cat:'优化表述', lvl:'green', tip:'建议用具体性价比描述替代'},
+  {w:'好用', cat:'优化表述', lvl:'green', tip:'建议用具体体验描述替代'},
+  {w:'全新', cat:'优化表述', lvl:'green', tip:'建议说明具体更新内容'},
 ];
 function runCheck(){
   const text = $('#checkText').value;
@@ -1264,11 +1319,11 @@ function runCheck(){
   const reds = hits.filter(h=>h.lvl==='red').length;
   const oranges = hits.filter(h=>h.lvl==='orange').length;
   const greens = hits.filter(h=>h.lvl==='green').length;
-  let verdict = '✅ 未发现明显敏感词';
-  if(reds) verdict = '🚨 有 '+reds+' 处必删风险词，投放前务必修改';
-  else if(oranges) verdict = '⚠️ 有 '+oranges+' 处慎用词，建议替换后再投';
-  else if(greens) verdict = '💡 仅少量提示级表述，可优化';
-  $('#checkSummary').textContent = '筛查结果：共命中 '+hits.length+' 处（红 '+reds+' · 橙 '+oranges+' · 绿 '+greens+'）';
+  let verdict = '✅ 未发现审核风险词';
+  if(reds) verdict = '🚨 有 '+reds+' 处必删风险（色情擦边/涉政/拉踩/虚假宣传），必须修改后再投';
+  else if(oranges) verdict = '⚠️ 有 '+oranges+' 处审核风险（导向不良/夸大/诱导），建议修改后投放';
+  else if(greens) verdict = '💡 仅少量可优化表述，整体风险可控';
+  $('#checkSummary').textContent = '审核结果：命中 '+hits.length+' 处（必删 '+reds+' · 风险 '+oranges+' · 提示 '+greens+'）';
   $('#checkResult').style.display = 'block';
   const LVL = {red:'chip red', orange:'chip yellow', green:'chip green'};
   const LVLN = {red:'红·必删', orange:'橙·慎用', green:'绿·提示'};
@@ -1878,7 +1933,7 @@ $('#btnScriptSample').addEventListener('click', ()=>{
 $('#btnCheck').addEventListener('click', runCheck);
 $('#btnCheckClear').addEventListener('click', ()=>{ $('#checkText').value=''; $('#checkResult').style.display='none'; });
 $('#btnCheckSample').addEventListener('click', ()=>{
-  $('#checkText').value = '这是全网第一的好产品，效果立刻见效，彻底根治你的烦恼！央视推荐，官方指定，仅限今天免费领取，错过后悔一辈子！';
+  $('#checkText').value = '通宵爆肝这款仙侠，美女师姐在线陪玩，性感时装诱惑拉满，完爆同行所有游戏！最强画质天花板，免费领648充值，不玩你就亏大了，错过就没了！';
   runCheck();
 });
 $('#btnCheckScript').addEventListener('click', ()=>{
