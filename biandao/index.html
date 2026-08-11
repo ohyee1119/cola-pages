@@ -76,64 +76,86 @@
   body[data-style="business"] .rank{border-radius:4px;width:26px;height:26px;font-size:12px}
   body[data-style="business"] .toolbar input[type=search]{border-radius:4px}
 
-  /* ===== 风格：简约型 ===== */
+  /* ===== 风格：简约型（高级简约） ===== */
   body[data-style="minimal"]{
-    --bg:#fafafa; --card:#fff; --card2:#f5f5f5; --card3:#fafafa;
-    --line:#e8e8e8; --line2:#d4d4d4;
-    --tx:#1a1a1a; --tx2:#6b6b6b; --tx3:#a3a3a3;
-    --pink:#1a1a1a; --pink2:#333; --pink3:#d4d4d4;
-    --deep:#1a1a1a; --amber:#6b6b6b;
-    --grad:linear-gradient(135deg,#333,#1a1a1a);
-    --logo:#1a1a1a; --header-bg:rgba(250,250,250,.95); --dot:transparent;
-    --r:0px; --shadow:none;
+    --bg:#f8f7f4; --card:#fff; --card2:#f3f1ed; --card3:#faf9f7;
+    --line:#e8e5df; --line2:#d5d1c8;
+    --tx:#2c2c2c; --tx2:#6b6b6b; --tx3:#a3a09a;
+    --pink:#3b82c4; --pink2:#2563a0; --pink3:#d4d0c8;
+    --deep:#2563a0; --amber:#b08a1e;
+    --grad:linear-gradient(135deg,#3b82c4,#2563a0);
+    --logo:#1a1a1a; --header-bg:rgba(248,247,244,.96); --dot:transparent;
+    --r:6px; --shadow:0 1px 3px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.02);
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
     font-size:15px; line-height:1.85; font-weight:400;
-    background-image:none;
+    background-image:none; letter-spacing:.01em;
   }
-  body[data-style="minimal"] .wrap{max-width:860px;padding:0 32px 80px}
-  body[data-style="minimal"] .grid{gap:0}
-  body[data-style="minimal"] .grid>.card{border:none;border-bottom:1px solid var(--line);box-shadow:none;padding:28px 0;background:transparent}
-  body[data-style="minimal"] .grid>.card:hover{border-bottom-color:var(--tx)}
+  body[data-style="minimal"] .wrap{max-width:900px;padding:0 40px 100px}
+  body[data-style="minimal"] .grid{gap:20px}
+  body[data-style="minimal"] .grid>.card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);padding:24px 26px;transition:all .25s ease;
+  }
+  body[data-style="minimal"] .grid>.card:hover{
+    border-color:var(--line2);box-shadow:0 4px 16px rgba(0,0,0,.06);
+    transform:translateY(-2px);
+  }
   body[data-style="minimal"] header{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none;box-shadow:none}
-  body[data-style="minimal"] .head-in{padding:16px 32px}
-  body[data-style="minimal"] .logo{font-size:20px;font-weight:700;font-family:inherit;gap:0}
-  body[data-style="minimal"] .logo .dot{display:none}
-  body[data-style="minimal"] .logo small{display:none}
-  body[data-style="minimal"] nav.tabs{padding:0 32px;gap:0;border-bottom:1px solid var(--line)}
-  body[data-style="minimal"] .tab{padding:10px 20px;font-size:13px;border-radius:0;color:var(--tx3);font-weight:600;border:none;border-bottom:2px solid transparent}
+  body[data-style="minimal"] .head-in{padding:18px 40px}
+  body[data-style="minimal"] .logo{font-size:19px;font-weight:600;font-family:inherit;gap:8px;letter-spacing:-.3px}
+  body[data-style="minimal"] .logo .dot{width:7px;height:7px;background:var(--pink);box-shadow:none;border-radius:50%}
+  body[data-style="minimal"] .logo small{font-size:11px;font-weight:400;color:var(--tx3);letter-spacing:.3px}
+  body[data-style="minimal"] nav.tabs{padding:0 40px;gap:4px;border-bottom:1px solid var(--line)}
+  body[data-style="minimal"] .tab{padding:10px 18px;font-size:13px;border-radius:0;color:var(--tx2);font-weight:500;border:none;border-bottom:2px solid transparent;letter-spacing:.3px}
   body[data-style="minimal"] .tab:hover{color:var(--tx);background:transparent}
-  body[data-style="minimal"] .tab.active{color:var(--tx);background:transparent;border-bottom-color:var(--tx);box-shadow:none;font-weight:700}
-  body[data-style="minimal"] .hero{border:none;border-bottom:1px solid var(--line);background:transparent;padding:40px 0 24px;border-radius:0;box-shadow:none}
-  body[data-style="minimal"] .hero h1{font-size:32px;font-family:inherit;font-weight:300;letter-spacing:-.5px}
-  body[data-style="minimal"] .hero .yi{border:none;background:transparent;padding:0;font-weight:400;color:var(--tx2);font-family:inherit;font-size:13px}
-  body[data-style="minimal"] .hero .quote{color:var(--tx3);font-family:inherit;font-weight:400;font-size:14px}
-  body[data-style="minimal"] h2.sec{font-size:12px;font-family:inherit;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:2px;margin:36px 0 20px;border:none;padding:0}
-  body[data-style="minimal"] .btn{border-radius:0;padding:10px 24px;font-size:13px;font-weight:600;box-shadow:none;border:1px solid var(--tx)}
-  body[data-style="minimal"] .btn.primary{background:var(--tx);border-color:var(--tx);color:#fff}
-  body[data-style="minimal"] .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx);box-shadow:none}
-  body[data-style="minimal"] .btn.ghost:hover{color:#fff;background:var(--tx);border-color:var(--tx)}
-  body[data-style="minimal"] .card .t{font-family:inherit;font-size:16px;font-weight:600}
-  body[data-style="minimal"] .card .d{font-size:14px;line-height:1.8}
-  body[data-style="minimal"] .fchip{border-radius:0;padding:7px 16px;font-size:12px;font-weight:600;border:1px solid var(--line)}
-  body[data-style="minimal"] .fchip.active{background:var(--tx);border-color:var(--tx);box-shadow:none}
-  body[data-style="minimal"] input,body[data-style="minimal"] select,body[data-style="minimal"] textarea{border-radius:0;font-size:14px;padding:12px 16px;border:1px solid var(--line);background:var(--bg)}
-  body[data-style="minimal"] input:focus,body[data-style="minimal"] select:focus,body[data-style="minimal"] textarea:focus{border-color:var(--tx);box-shadow:none}
-  body[data-style="minimal"] .trend-list{border-radius:0;border:1px solid var(--line)}
-  body[data-style="minimal"] .trend-row{padding:14px 20px;border-bottom:1px solid var(--line)}
-  body[data-style="minimal"] .chip{border-radius:0;font-size:10px;padding:2px 10px;text-transform:uppercase;letter-spacing:.5px}
-  body[data-style="minimal"] section.page{padding-top:0}
-  body[data-style="minimal"] .script-wrap{border-radius:0;background-image:none;background:var(--bg);border:1px solid var(--line)}
-  body[data-style="minimal"] .aud-box{border-radius:0}
-  body[data-style="minimal"] .modal-box{border-radius:0}
-  body[data-style="minimal"] .stat{border-radius:0;padding:16px 20px;border:1px solid var(--line)}
-  body[data-style="minimal"] .rank{border-radius:0;width:28px;height:28px;font-size:12px;font-weight:600}
-  body[data-style="minimal"] .toast{border-radius:0}
-  body[data-style="minimal"] .badge-live{border-radius:0;font-size:10px;letter-spacing:.5px}
-  body[data-style="minimal"] .theme-ctl select{border-radius:0;font-size:10px}
-  body[data-style="minimal"] .toolbar input[type=search]{border-radius:0}
-  body[data-style="minimal"] .title-item{border-radius:0}
-  body[data-style="minimal"] table.shot{border-radius:0}
-  body[data-style="minimal"] ::selection{background:var(--tx);color:#fff}
-  body[data-style="minimal"] ::-webkit-scrollbar-thumb{background:var(--line);border-radius:0}
+  body[data-style="minimal"] .tab.active{color:var(--pink);background:transparent;border-bottom-color:var(--pink);box-shadow:none;font-weight:600}
+  body[data-style="minimal"] .hero{border:1px solid var(--line);border-left:3px solid var(--pink);background:var(--card);padding:32px 30px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+  body[data-style="minimal"] .hero h1{font-size:26px;font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.3px;color:var(--tx)}
+  body[data-style="minimal"] .hero .yi{
+    border:1px solid var(--line);background:var(--card2);padding:6px 18px;font-weight:400;
+    color:var(--tx2);font-family:inherit;font-size:13px;border-radius:4px;letter-spacing:.3px;
+  }
+  body[data-style="minimal"] .hero .quote{color:var(--tx3);font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:15px;font-style:italic}
+  body[data-style="minimal"] h2.sec{
+    font-size:11px;font-family:inherit;font-weight:600;color:var(--tx3);
+    text-transform:uppercase;letter-spacing:2.5px;margin:40px 0 18px;
+    border:none;padding:0 0 10px;border-bottom:1px solid var(--line);
+  }
+  body[data-style="minimal"] .btn{border-radius:6px;padding:10px 22px;font-size:13px;font-weight:500;box-shadow:none;border:1px solid var(--line2);letter-spacing:.3px}
+  body[data-style="minimal"] .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff}
+  body[data-style="minimal"] .btn.primary:hover{background:var(--pink2);border-color:var(--pink2)}
+  body[data-style="minimal"] .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--tx);box-shadow:none}
+  body[data-style="minimal"] .btn.ghost:hover{color:var(--pink);border-color:var(--pink);background:var(--card3)}
+  body[data-style="minimal"] .card .t{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:400;color:var(--tx);letter-spacing:-.2px}
+  body[data-style="minimal"] .card .d{font-size:14px;line-height:1.85;color:var(--tx2)}
+  body[data-style="minimal"] .fchip{border-radius:6px;padding:7px 16px;font-size:12px;font-weight:500;border:1px solid var(--line);letter-spacing:.3px}
+  body[data-style="minimal"] .fchip.active{background:var(--tx);border-color:var(--tx);box-shadow:none;color:#fff}
+  body[data-style="minimal"] input,body[data-style="minimal"] select,body[data-style="minimal"] textarea{
+    border-radius:6px;font-size:14px;padding:10px 14px;border:1px solid var(--line);
+    background:var(--card);font-weight:400;
+  }
+  body[data-style="minimal"] input:focus,body[data-style="minimal"] select:focus,body[data-style="minimal"] textarea:focus{
+    border-color:var(--pink);box-shadow:0 0 0 3px rgba(59,130,196,.08);
+  }
+  body[data-style="minimal"] .trend-list{border-radius:8px;border:1px solid var(--line)}
+  body[data-style="minimal"] .trend-row{padding:14px 22px;border-bottom:1px solid var(--line)}
+  body[data-style="minimal"] .chip{border-radius:4px;font-size:10px;padding:2px 10px;letter-spacing:.5px;font-weight:500}
+  body[data-style="minimal"] section.page{padding-top:8px}
+  body[data-style="minimal"] .script-wrap{border-radius:8px;background-image:none;background:var(--card3);border:1px solid var(--line)}
+  body[data-style="minimal"] .aud-box{border-radius:8px}
+  body[data-style="minimal"] .modal-box{border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.1)}
+  body[data-style="minimal"] .stat{border-radius:8px;padding:16px 22px;border:1px solid var(--line)}
+  body[data-style="minimal"] .stat b{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+  body[data-style="minimal"] .rank{border-radius:6px;width:28px;height:28px;font-size:12px;font-weight:500}
+  body[data-style="minimal"] .toast{border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+  body[data-style="minimal"] .badge-live{border-radius:4px;font-size:10px;letter-spacing:.5px}
+  body[data-style="minimal"] .theme-ctl select{border-radius:6px;font-size:11px}
+  body[data-style="minimal"] .toolbar input[type=search]{border-radius:6px}
+  body[data-style="minimal"] .title-item{border-radius:6px;border-left:3px solid var(--pink)}
+  body[data-style="minimal"] table.shot{border-radius:8px}
+  body[data-style="minimal"] ::selection{background:rgba(59,130,196,.15)}
+  body[data-style="minimal"] ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  body[data-style="minimal"] h2.sec .sub{font-size:11px;font-weight:400;text-transform:none;letter-spacing:.3px}
 
   /* 商务/简约/微信/飞书/纯色去手账装饰 */
   body[data-style="business"] .grid>.card, body[data-style="minimal"] .grid>.card,
@@ -605,7 +627,7 @@
         <div class="t" style="font-size:16px">脚本生成器</div>
         <div class="d" style="margin-bottom:16px">填游戏名 → 发我确认类型 → 生成 <b>3 个版本</b>原生口播稿（活人感 · 无广告腔 · 短句分行）</div>
         <div class="field"><label>游戏名</label><input id="sProduct" placeholder="例如：超自然行动组 / 三角洲行动"></div>
-        <button class="btn ghost" id="btnSearchGame" style="width:100%;justify-content:center;margin-bottom:10px">🔎 查游戏信息（我帮你确认类型，不用自己搜）</button>
+        <button class="btn ghost" id="btnSearchGame" style="width:100%;justify-content:center;margin-bottom:10px">🔎 查游戏信息（自动匹配类型）</button>
         <div class="row2">
           <div class="field"><label>游戏类型</label>
             <select id="sCat">
@@ -632,7 +654,7 @@
         <button class="btn primary" id="btnGen" style="width:100%;justify-content:center;font-size:14px;padding:12px">⚡ 生成 3 个版本 <span style="opacity:.85">（消耗 2 积分）</span></button>
         <div class="d" style="margin-top:10px;font-size:12.5px;color:var(--tx3)">每日赠送 1000 积分 · 生成一次（3 个版本）扣 2 · 剩余 <b id="creditHint" style="color:var(--deep)">1000</b> 积分（每天可写约 500 组）</div>
         <button class="btn ghost" id="btnCheckScript" style="width:100%;justify-content:center;margin-top:10px">🚨 检测当前脚本敏感词</button>
-        <div class="d" style="margin-top:12px;font-size:12px;color:var(--tx3)">工作流：填好游戏名点「查游戏信息」→ 把复制的请求发我 → 我联网查好游戏类型和卖点、自动帮你定类型 → 你确认后我写稿（也可以自己在网站生成）。</div>
+        <div class="d" style="margin-top:12px;font-size:12px;color:var(--tx3)">工作流：填游戏名点「查游戏信息」→ 自动联网搜索匹配类型和卖点 → 确认后点「生成3个版本」写稿。</div>
       </div>
 
       <div>
@@ -1804,12 +1826,40 @@ $('#btnDouyinSearch').addEventListener('click', ()=>{
   window.open('https://www.douyin.com/search/'+encodeURIComponent(d.getFullYear()+'年'+(d.getMonth()+1)+'月热梗'), '_blank');
   toast('已打开抖音搜索页（需要登录抖音账号）');
 });
-$('#btnSearchGame').addEventListener('click', ()=>{
+$('#btnSearchGame').addEventListener('click', async ()=>{
   const kw = $('#sProduct').value.trim();
   if(!kw){ toast('先填游戏名'); return; }
-  const req = '编导助手，帮我查一下游戏【'+kw+'】：\n1. 游戏类型（角色养成/策略战斗/MMO/搜打撤…）\n2. 核心玩法一句话\n3. 目标受众\n4. 3 条能写进口播稿的卖点\n查好发我，我确认后你直接写三版本脚本。';
-  copyText(req);
-  toast('已复制查询请求，粘贴发给我即可，我查完自动帮你定好类型');
+  const btn = $('#btnSearchGame');
+  btn.textContent = '⟳ 正在查询游戏信息…';
+  btn.disabled = true;
+  try{
+    const resp = await fetch('http://127.0.0.1:9876/query?game='+encodeURIComponent(kw));
+    const data = await resp.json();
+    if(data.category){
+      // Auto-select game type
+      const sel = $('#sCat');
+      const opts = Array.from(sel.options).map(o=>o.value);
+      if(opts.includes(data.category)){
+        sel.value = data.category;
+        sel.dispatchEvent(new Event('change'));
+      }
+      // Fill selling points
+      if(data.sellingPoints && data.sellingPoints.length > 0){
+        $('#sPoints').value = data.sellingPoints.slice(0,3).join('\n');
+      }
+      // Update audience preview
+      const P = AUDIENCE_PROFILES[data.category] || AUDIENCE_PROFILES['MMO'];
+      $('#audPreview').innerHTML = '🎯 <b>'+data.category+'</b> ('+(data.confidence==='high'?'高置信度':data.confidence==='medium'?'中等置信度':'需确认')+') — '+P.pic+'；爽点：'+P.loves+'；雷区：'+P.hates+'。已自动匹配类型和卖点。';
+      toast('✅ 已自动匹配：'+data.category+(data.sellingPoints.length>0?' + '+data.sellingPoints.length+'条卖点':''));
+    } else {
+      toast('⚠️ 未能识别游戏类型，请手动选择');
+    }
+  }catch(e){
+    toast('⚠️ 查询服务未启动，请在 Cola 中开启 bridge.py 后刷新');
+    console.error(e);
+  }
+  btn.textContent = '🔎 查游戏信息（自动匹配类型）';
+  btn.disabled = false;
 });
 $('#btnScriptSample').addEventListener('click', ()=>{
   const v1 = '最近老刷到夜幕之下\n没忍住下载玩了两天\n直接给我整上头了\n\n先说结论\n这游戏 真的可以\n\n你不当小白花女主\n你直接是掌权的那个\n开局就是一场复仇\n从废弃仓库捡起钥匙那一刻\n故事就开始了\n\n意式风情的背景\n剧情好看到想通宵\n五位风格完全不同的男角色\n温柔的危险的忠犬的\n总有一款戳你\n\n立绘精致 抽卡保底也实在\n不逼氪 慢慢玩也能攒\n反正我这两天是没停下来\n\n也不是打广告\n就是觉得挺好 想跟你们说一声\n闲着也是闲着\n去试试呗 不好玩你来骂我';
