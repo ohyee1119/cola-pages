@@ -311,7 +311,7 @@
     <div class="logo"><span class="dot"></span>编导灵感工作台 <small>编导专用 · 每日手账</small></div>
     <div class="date-line">
       <span id="dateText"></span>
-      <span id="creditBadge" class="badge-live" title="每日赠送 30 积分，生成口播稿每次消耗 2">💎 <b id="creditNum">30</b> 积分</span>
+      <span id="creditBadge" class="badge-live" title="每日赠送 1000 积分，生成口播稿每次消耗 2">💎 <b id="creditNum">1000</b> 积分</span>
       <span id="dataState" class="badge-live">本地模式</span>
       <span class="theme-ctl" title="界面风格">
         <select id="styleSel"><option value="cute">可爱型</option><option value="business">商务型</option><option value="minimal">简约型</option><option value="wechat">微信型</option><option value="feishu">飞书型</option><option value="solid">纯色型</option></select>
@@ -513,7 +513,7 @@
         </div>
         <div class="field"><label>目标人群（可留空，默认用类型画像）</label><input id="sAud" placeholder="例如：三角洲玩家 / 传奇老玩家"></div>
         <button class="btn primary" id="btnGen" style="width:100%;justify-content:center;font-size:14px;padding:12px">⚡ 生成 3 个版本 <span style="opacity:.85">（消耗 2 积分）</span></button>
-        <div class="d" style="margin-top:10px;font-size:12.5px;color:var(--tx3)">每日赠送 30 积分 · 生成一次（3 个版本）扣 2 · 剩余 <b id="creditHint" style="color:var(--deep)">30</b> 积分（每天可写约 15 组）</div>
+        <div class="d" style="margin-top:10px;font-size:12.5px;color:var(--tx3)">每日赠送 1000 积分 · 生成一次（3 个版本）扣 2 · 剩余 <b id="creditHint" style="color:var(--deep)">1000</b> 积分（每天可写约 500 组）</div>
         <button class="btn ghost" id="btnCheckScript" style="width:100%;justify-content:center;margin-top:10px">🚨 检测当前脚本敏感词</button>
         <div class="d" style="margin-top:12px;font-size:12px;color:var(--tx3)">工作流：填好游戏名点「查游戏信息」→ 把复制的请求发我 → 我联网查好游戏类型和卖点、自动帮你定类型 → 你确认后我写稿（也可以自己在网站生成）。</div>
       </div>
@@ -654,13 +654,13 @@ function addItem(type, title, content, tags, source){
 }
 function removeItem(id){ vault = vault.filter(x=>x.id!==id); saveVault(); }
 
-/* ============ 积分系统（本地账本，每日赠送 30，可写 15 条口播稿） ============ */
-const LS_CREDIT = 'ou_credits_v2';
-let credits = 30;
+/* ============ 积分系统（本地账本，每日赠送 1000，可写 500 条口播稿） ============ */
+const LS_CREDIT = 'ou_credits_v3';
+let credits = 1000;
 function loadCredits(){
   let d = null; try{ d = JSON.parse(localStorage.getItem(LS_CREDIT)); }catch(e){}
-  if(!d || d.date !== todayStr()){ credits = 30; }
-  else { credits = (typeof d.bal==='number') ? d.bal : 10; }
+  if(!d || d.date !== todayStr()){ credits = 1000; }
+  else { credits = (typeof d.bal==='number') ? d.bal : 1000; }
   saveCredits(); renderCredits();
 }
 function renderCredits(){
@@ -669,7 +669,7 @@ function renderCredits(){
 }
 function saveCredits(){ try{ localStorage.setItem(LS_CREDIT, JSON.stringify({bal: credits, date: todayStr()})); }catch(e){} }
 function spendCredits(n){
-  if(credits < n){ toast('积分不足：本次需要 '+n+' 积分，明天 0 点自动恢复 30'); return false; }
+  if(credits < n){ toast('积分不足：本次需要 '+n+' 积分，明天 0 点自动恢复 1000'); return false; }
   credits -= n; saveCredits(); renderCredits(); return true;
 }
 
