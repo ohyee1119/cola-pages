@@ -488,7 +488,7 @@
     <h2 class="sec"><span class="bar"></span>今日选题角度 <span class="sub">游戏广告可用梗选题，点卡片可直接去写脚本</span></h2>
     <div class="grid g2" id="dailyIdeas"></div>
 
-    <h2 class="sec"><span class="bar"></span>灵感卡片 <span class="sub">每日轮换，值得反复琢磨的爆款思路</span></h2>
+    <h2 class="sec"><span class="bar"></span>灵感卡片 <span class="sub">每周轮换，值得反复琢磨的爆款思路</span></h2>
     <div class="grid g3" id="dailyCards"></div>
 
     <h2 class="sec"><span class="bar"></span>今日热梗速览 <span class="sub">最新游戏/抽象热梗速览，🔗 直达原帖，完整榜在「热梗雷达」</span></h2>
@@ -497,7 +497,7 @@
 
   <!-- ============ 热梗雷达 ============ -->
   <section class="page" id="page-trend">
-    <h2 class="sec"><span class="bar"></span>游戏梗雷达 <span class="sub">游戏广告可用梗总览：口播句式 / 抽象梗 / 创意模板，全部来自抖音 / 小红书 / B站 原素材，每日定时更新</span></h2>
+    <h2 class="sec"><span class="bar"></span>游戏梗雷达 <span class="sub">游戏广告可用梗总览：口播句式 / 抽象梗 / 创意模板，全部来自抖音 / 小红书 / B站 原素材，每周更新</span></h2>
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
       <button class="btn primary" id="btnRefresh">⟳ 刷新梗库</button>
       <span class="state-badge off" id="trendState">等待同步</span>
@@ -870,7 +870,7 @@ async function fetchWithTimeout(url, ms){
 }
 async function refreshTrends(manual){
   renderTrends();
-  if(manual) toast('梗库已刷新（抖音/小红书/B站原素材由每日定时任务抓取更新）');
+  if(manual) toast('梗库已刷新（抖音/小红书/B站原素材每周更新一批）');
   return true;
 }
 function currentTrends(){ return trendCache ? trendCache.list : OFFLINE_TRENDS.slice(); }
@@ -888,7 +888,7 @@ function renderTrends(){
   $('#trendTime').textContent = '共 '+all.length+' 条 · 当前展示 '+list.length+' 条 · 点「更新热梗库」换一批';
   $('#dataState').textContent = '游戏广告向';
   $('#dataState').className = 'badge-live on';
-  if(!list.length){ el.innerHTML = '<div class="empty">暂无梗，等每日任务更新</div>'; return; }
+  if(!list.length){ el.innerHTML = '<div class="empty">暂无梗，等每周任务更新</div>'; return; }
   el.innerHTML = list.map((t,i)=>`
     <div class="trend-row">
       <div class="rank ${i<3?'top3':''}">${i+1}</div>
@@ -925,7 +925,7 @@ function renderMini(){
 }
 
 /* ============ 游戏热梗 ============ */
-/* 每日由 Cola 定时任务更新：只收游戏广告可用梗（口播句式/配音梗/创意模板），链接只给抖音/B站/小红书原帖，拒绝资讯站 */
+/* 每周由 Cola 定时任务更新：只收游戏广告可用梗（口播句式/配音梗/创意模板），链接只给抖音/B站/小红书原帖，拒绝资讯站 */
 const GAME_MEMES = [
   {
     id:'g1', name:'「omg你吓到我了」', date:'2026-08', type:'口播句式',
@@ -1207,7 +1207,7 @@ const ABSTRACT_MEMES = [
     link:'https://www.douyin.com/search/%E5%A5%B6%E7%BB%BF%E6%B3%A2', linkLabel:'抖音站内搜索·奶绿波' },
   { id:'a6', name:'八月抽象热梗盘点（B站合集热播）', time:'2026年8月', mkey:'2026-08', type:'盘点',
     source:'B站「乌啦解说」8月6日盘点视频（16万播放）等多家盘点号',
-    origin:'8 月初已诞生多批新抽象梗，B站盘点合集热播；具体梗名以盘点视频为准，每日任务持续补全。',
+    origin:'8 月初已诞生多批新抽象梗，B站盘点合集热播；具体梗名以盘点视频为准，每周任务持续补全。',
     usage:'盘点类选题自带流量；跟进 B站/抖音盘点号掌握最新抽象梗。', tags:['盘点','待补全'],
     link:'https://search.bilibili.com/all?keyword=%E5%85%AB%E6%9C%88%E5%9B%9B%E5%A4%A7%E6%8A%BD%E8%B1%A1%E7%83%AD%E6%A2%97', linkLabel:'B站站内搜索·八月抽象热梗' },
   { id:'a7', name:'「龙虾」(OpenClaw)', time:'2026年7月', mkey:'2026-07', type:'科技梗',
@@ -1639,6 +1639,21 @@ const SENSITIVE_WORDS = [
   {w:'好用', cat:'优化表述', lvl:'green', tip:'建议用具体体验描述替代'},
   {w:'全新', cat:'优化表述', lvl:'green', tip:'建议说明具体更新内容'},
 ];
+const SAFE_REPLACE = {
+  '黑手党':'掌权者','黑帮':'家族势力','男主':'男角色','赌博':'概率玩法','赌':'抽',
+  '小学生':'低龄玩家','未成年':'未满十八岁','小朋友':'小玩家',
+  '最强':'很强','无敌':'无解','天花板':'顶尖','第一':'头名','首家':'首批','唯一':'独一份','绝对':'一定','永久':'长期',
+  '免费领':'限时福利','点击领取':'一键获取','仅限今天':'今日','错过就没了':'别错过','手慢无':'数量有限','再不玩就':'早点玩',
+  '氪金':'充值','氪佬':'重氪玩家','戒不掉':'放不下','停不下来':'舍不得放下',
+  '靠':'天哪','特么':'太','屁':'什么','血':'热血','杀':'击败','死':'没了','自杀':'放弃'
+};
+function scrubSensitive(text){
+  let t = String(text||''), n = 0;
+  for(const [w, rep] of Object.entries(SAFE_REPLACE)){
+    if(t.includes(w)){ t = t.split(w).join(rep); n++; }
+  }
+  return { text: t, n };
+}
 function runCheck(){
   const text = $('#checkText').value;
   if(!text.trim()){ toast('先粘贴要检测的文案'); return; }
